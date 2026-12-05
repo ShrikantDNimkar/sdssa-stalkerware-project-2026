@@ -1,0 +1,63 @@
+# Source/sink configuration for the SDSSA 2026 stalkerware static analysis.
+# One regex per line, matched against DEX method signatures of the form
+#   Lclass/name;->method(params)ret
+# Modeled on the categories of FlowDroid's default SourcesAndSinks.txt
+# (Arzt et al., "FlowDroid: Precise Context, Flow, Object, Field and
+#  Life-Cycle Sensitivity for Static Analysis of Android Apps", PLDI 2014),
+# curated here for stalkerware-relevant APIs.
+
+[sources]
+# --- location ---
+Landroid/location/Location;->get(Latitude|Longitude|Accuracy|Altitude|Speed|Bearing|Time|Provider)
+Landroid/location/LocationManager;->getLastKnownLocation
+Landroid/location/LocationManager;->getCurrentLocation
+Landroid/location/LocationManager;->(add|request)[A-Za-z]*LocationUpdates
+Landroid/location/Geocoder;->getFromLocation
+Landroid/location/Address;->get
+# --- device identifiers ---
+Landroid/telephony/TelephonyManager;->get(DeviceId|Imei|Meid|Line1Number|SubscriberId|SimSerialNumber|SimOperator|NetworkOperator|NetworkOperatorName|NetworkCountryIso|CellLocation|AllCellInfo|VoiceMailNumber|VoiceMailAlphaTag)
+Landroid/telephony/SubscriptionManager;->getActiveSubscriptionInfo
+Landroid/provider/Settings\$Secure;->getString
+Landroid/net/wifi/WifiInfo;->get(MacAddress|BSSID|SSID|IpAddress|NetworkId|Rssi)
+Landroid/net/wifi/WifiManager;->get(ScanResults|ConnectionInfo|DhcpInfo)
+Landroid/bluetooth/BluetoothAdapter;->get(Address|Name)
+# --- accounts / contacts / messages / call logs ---
+Landroid/accounts/AccountManager;->getAccounts
+Landroid/content/ContentResolver;->query
+Landroid/database/Cursor;->(getString|getColumnIndex|getColumnIndexOrThrow|getInt|getLong)
+Landroid/provider/(CallLog|ContactsContract|Telephony|Browser);
+Landroid/content/Intent;->(getData|getExtras|getStringExtra)
+Landroid/content/ClipboardManager;->getPrimaryClip
+Landroid/app/ActivityManager;->getRunningAppProcesses
+# --- media / sensors / camera / mic ---
+Landroid/media/MediaRecorder;->(start|setAudioSource|setVideoSource)
+Landroid/media/AudioRecord;->(read|startRecording)
+Landroid/hardware/Camera;->(takePicture|startPreview)
+Landroid/hardware/SensorManager;->(getSensorList|getDefaultSensor)
+# --- installed packages = reconnaissance ---
+Landroid/content/pm/PackageManager;->getInstalled(Packages|Applications)
+# --- shared/external storage ---
+Landroid/os/Environment;->getExternalStorageDirectory
+Landroid/os/Environment;->getExternalStoragePublicDirectory
+
+[sinks]
+# --- network exfiltration ---
+Ljava/net/URL;->openConnection
+Ljava/net/URLConnection;->(connect|getOutputStream|getInputStream)
+Ljava/net/Socket;->(connect|<init>)
+Ljava/net/DatagramSocket;->send
+Ljavax/net/ssl/SSLSocket;
+Lokhttp3/
+Lokio/
+Lorg/apache/http/
+Lcom/android/volley/
+Lcom/google/firebase/
+Landroid/webkit/WebView;->(loadUrl|postUrl|loadData)
+# --- SMS exfiltration ---
+Landroid/telephony/(SmsManager|gsm\.SmsManager);->send
+# --- logging of collected data ---
+Landroid/util/Log;->(d|e|i|w|v)
+# --- writing to shared/external storage ---
+Ljava/io/(FileOutputStream|FileWriter|PrintWriter);->write
+# --- clipboard ---
+Landroid/content/ClipboardManager;->setPrimaryClip
