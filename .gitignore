@@ -1,0 +1,4 @@
+# Safety: never commit the stalkerware samples (sample provider rules: no redistribution, no public upload)
+samples/
+*.apk
+stalkerware_samples_2026/*.apk
