@@ -20,6 +20,7 @@ tools/            analysis tooling (dependency-free Python)
   sources_sinks.txt FlowDroid-style source & sink configuration (documented)
   llm_triage.py     LLM-assisted triage of findings (prompts + answers kept for audit)
   run_analysis.sh   runs the whole pipeline on the three samples
+  make_report_pdf.py renders report.md to report.pdf (embedded LiberationSerif TTF, stdlib only)
 results/          machine-readable results per sample (manifest, IoCs, taint, smali, LLM)
 report/           project report: report.md (Markdown source) + report.pdf
 slides/           10-minute presentation: slides.md + slides.pptx
@@ -38,7 +39,7 @@ disassembly produced by `apkstatic.py disasm` (the analysis sandbox had no JVM,
 so JADX/ApkTool could not be installed; the custom disassembler produces the
 same DEX-level view ApkTool's smali output provides). Key findings were
 verified by reading the disassembled methods directly — see
-`results/<sample>/manual_validation.md`.
+`docs/manual_validation.md`.
 
 ## Reproduce
 
