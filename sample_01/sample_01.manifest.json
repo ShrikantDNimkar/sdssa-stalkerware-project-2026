@@ -1,0 +1,173 @@
+{
+ "apk": "sample_01.apk",
+ "entry_count": 124,
+ "dex_files": [
+  "classes.dex"
+ ],
+ "native_libs": [],
+ "assets": [],
+ "certs": [
+  "META-INF/CERT.RSA"
+ ],
+ "versionCode": 5,
+ "minSdk": 8,
+ "targetSdk": 20,
+ "app_label_raw": "@0x7f06001a",
+ "app_label": null,
+ "package": "pl.lidwin.letmespy",
+ "versionName": null,
+ "permissions": [
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.GET_ACCOUNTS",
+  "android.permission.INTERNET",
+  "android.permission.PROCESS_OUTGOING_CALLS",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.RECEIVE_SMS",
+  "android.permission.RECORD_AUDIO",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "com.google.android.c2dm.permission.RECEIVE",
+  "pl.lidwin.letmespy.permission.C2D_MESSAGE"
+ ],
+ "components": [
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.LunchActivity"
+   },
+   "actions": [
+    "android.intent.action.MAIN"
+   ],
+   "categories": [
+    "android.intent.category.LAUNCHER"
+   ]
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.DashboardActivity"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.LoginActivity"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.AuthorizeActivity"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.RegisterActivity"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.AddActivity"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f06001a",
+    "android:name": "pl.lidwin.letmespy.PhoneActivity"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "pl.lidwin.letmespy.LMSService"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "pl.lidwin.letmespy.SmsIn",
+    "android:permission": "android.permission.BROADCAST_SMS",
+    "enabled": true,
+    "android:exported": true
+   },
+   "actions": [
+    "android.provider.Telephony.SMS_RECEIVED",
+    "android.provider.Telephony.SMS_DELIVER"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "pl.lidwin.letmespy.StartReceiver",
+    "enabled": true,
+    "android:exported": false
+   },
+   "actions": [
+    "android.intent.action.BOOT_COMPLETED"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "pl.lidwin.letmespy.CallReceiver",
+    "android:exported": true
+   },
+   "actions": [
+    "android.intent.action.NEW_OUTGOING_CALL"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "pl.lidwin.letmespy.PushReceiver",
+    "android:permission": "com.google.android.c2dm.permission.SEND"
+   },
+   "actions": [
+    "com.google.android.c2dm.intent.RECEIVE"
+   ],
+   "categories": [
+    "pl.lidwin.letmespy"
+   ]
+  }
+ ],
+ "meta_data": [
+  {
+   "name": "com.google.android.gms.version",
+   "value": null
+  }
+ ],
+ "manifest_attrs": {
+  "android:allowBackup": true
+ }
+}

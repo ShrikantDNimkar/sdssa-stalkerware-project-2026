@@ -1,0 +1,48 @@
+{
+ "urls": [
+  "http://googleads.g.doubleclick.net",
+  "http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js",
+  "http://media.admob.com/mraid/v1/mraid_app_banner.js",
+  "http://media.admob.com/mraid/v1/mraid_app_banner.js)",
+  "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js",
+  "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)",
+  "http://media.admob.com/mraid/v1/mraid_app_interstitial.js",
+  "http://media.admob.com/mraid/v1/mraid_app_interstitial.js)",
+  "http://plus.google.com/",
+  "http://schemas.android.com/apk/lib/com.google.android.gms.plus",
+  "http://www.google.com",
+  "https://letmespy.com/api/",
+  "https://letmespy.com/api/index.php?v=",
+  "https://www.googleapis.com/auth/appstate",
+  "https://www.googleapis.com/auth/games",
+  "https://www.googleapis.com/auth/games.firstparty",
+  "https://www.googleapis.com/auth/plus.login",
+  "https://www.googleapis.com/auth/plus.me"
+ ],
+ "hosts": [
+  "doubleclick.net",
+  "googleads.g.doubleclick.net",
+  "googleadservices.com",
+  "googlesyndication.com",
+  "mobileads.google.com",
+  "popupLocationInfo.top"
+ ],
+ "ips": [],
+ "emails": [
+  "android@android.com"
+ ],
+ "key_like": [],
+ "interesting_paths": [
+  "/google/android/gms/common/data/DataBuffer",
+  "/google/android/gms/common/data/DataBufferUtils",
+  "/google/android/gms/common/data/Freezable",
+  "/google/android/gms/common/data/a",
+  "/google/android/gms/common/data/b",
+  "/google/android/gms/common/data/c",
+  "/google/android/gms/common/data/d",
+  "/google/android/gms/common/data/e",
+  "/google/android/gms/common/data/f",
+  "/support/v4/util/LruCache",
+  "/www.googleapis.com/auth/plus.login"
+ ]
+}
