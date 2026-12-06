@@ -5,11 +5,18 @@ Requires LiberationSerif TTFs (path below); falls back to any .ttf found in the
 presentation-builder bundled font directory."""
 import re, sys, os, glob
 
-FONT_DIR = '/home/user/skills/presentation-builder/runtime/library/.bundled/'
+import os as _os
+_CANDIDATES = [
+    _os.environ.get('SDSSA_FONT_DIR', ''),
+    '/home/user/skills/presentation-builder/runtime/library/.bundled/',
+    _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'fonts'),
+]
 def find(name):
-    g = glob.glob(FONT_DIR + name)
-    if g: return g[0]
-    raise SystemExit('font not found: ' + name)
+    for d in _CANDIDATES:
+        if d:
+            g = glob.glob(_os.path.join(d, name))
+            if g: return g[0]
+    raise SystemExit('font not found: ' + name + ' (set SDSSA_FONT_DIR to a folder containing the LiberationSerif TTFs)')
 FONTS = {
     'reg':  find('LiberationSerif-Regular-*.ttf'),
     'bold': find('LiberationSerif-Bold-*.ttf'),

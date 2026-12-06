@@ -43,13 +43,32 @@ verified by reading the disassembled methods directly — see
 
 ## Reproduce
 
+Linux / macOS / Git Bash:
+
 ```bash
 # place the three APKs in samples/ (not committed), then:
 bash tools/run_analysis.sh samples results
 python3 tools/llm_triage.py prepare results results/llm_prompts
 # answer each prompt with the LLM, save answers to results/llm_answers/
 python3 tools/llm_triage.py merge results/llm_answers results/llm_findings.md results/llm_findings.json
+# render the report PDF (needs the LiberationSerif TTFs, see note below):
+python3 tools/make_report_pdf.py report/report.md report/report.pdf
 ```
+
+Windows PowerShell (`python3` is `python` on Windows; `run_analysis.sh` needs Git Bash or WSL):
+
+```powershell
+# place the three APKs in samples\ (not committed), then:
+bash tools\run_analysis.sh samples results
+python tools\llm_triage.py prepare results results\llm_prompts
+# answer each prompt with the LLM, save answers to results\llm_answers\
+python tools\llm_triage.py merge results\llm_answers results\llm_findings.md results\llm_findings.json
+# render the report PDF; first point SDSSA_FONT_DIR at a folder with the LiberationSerif TTFs:
+$env:SDSSA_FONT_DIR = "C:\path\to\fonts"
+python tools\make_report_pdf.py report\report.md report\report.pdf
+```
+
+Note: `make_report_pdf.py` embeds the LiberationSerif TTFs into the PDF. On any system, set the `SDSSA_FONT_DIR` environment variable to a folder containing `LiberationSerif-*.ttf` (or keep them in `tools/fonts/`).
 
 ## Deliverables
 
