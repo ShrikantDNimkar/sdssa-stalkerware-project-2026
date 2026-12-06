@@ -34,6 +34,8 @@ This distinguishes stalkerware from legitimate parental-control or device-manage
 
 ## 2. Materials and Methods
 
+All source code, tool configurations, LLM prompts/answers and machine-readable results are public in the project repository: https://github.com/ShrikantDNimkar/sdssa-stalkerware-project-2026 (branch `main`). The repository contains no APK binaries, per the sample safety rules.
+
 **Samples and safety handling.** We received three password-protected APK samples (`stalkerware_samples_2026_PASSWD_infected.zip`, password `infected`) through the course. Following the provider's rules we: never executed or installed them; never uploaded them to any public service or multi-scanner; kept them only on local, encrypted storage; and do not redistribute them (the GitHub repository contains only code and text results, no binaries). SHA-256 hashes of the analyzed files:
 
 | Sample | Size (bytes) | SHA-256 (first 16 hex) | Identified app |
