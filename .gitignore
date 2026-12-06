@@ -2,3 +2,8 @@
 samples/
 *.apk
 stalkerware_samples_2026/*.apk
+
+# Regenerable local analysis artifacts (recreate with tools/run_analysis.sh and tools/llm_triage.py)
+__pycache__/
+results/*/smali/
+results/*/*.strings.txt
