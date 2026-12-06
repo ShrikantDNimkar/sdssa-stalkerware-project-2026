@@ -55,6 +55,10 @@ def load_json(p):
         return json.load(f)
 
 
+def safe_name(s):
+    """Make a filesystem-safe (Windows/macOS/Linux) identifier from a DEX method name."""
+    return ''.join('_' if (c in '<>:"\\|?*' or ord(c) < 32) else c for c in s)[:180]
+
 def read_smali_for(results_dir, sample, class_name, method_sig):
     path = os.path.join(results_dir, sample, 'smali', class_name[1:-1].replace('.', '/') + '.smali')
     if not os.path.exists(path):
@@ -95,7 +99,7 @@ def cmd_prepare(results_dir, out_dir, max_per_sample=40):
                 'key_like': iocs.get('key_like', [])[:10],
             }
             pid = '%s__%s__%s' % (sample, m['class'][1:-1].replace('/', '_').replace('.', '_'),
-                                   sig.split('->')[-1].split('(')[0])
+                                   safe_name(sig.split('->')[-1].split('(')[0]))
             pid = pid[:180]
             prompts.append({
                 'id': pid, 'sample': sample, 'class': m['class'], 'method': sig,
