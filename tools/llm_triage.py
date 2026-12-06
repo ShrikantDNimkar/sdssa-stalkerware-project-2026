@@ -17,6 +17,13 @@ used as a triage/classification aid on decompiled code, never as ground truth.
 """
 import sys
 import os
+# --- Windows-safe console/file IO: never crash on cp1252 consoles or control chars ---
+import sys as _sys
+for _s in (_sys.stdout, _sys.stderr):
+    try:
+        _s.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
 import json
 import glob
 import re
@@ -51,7 +58,7 @@ Answer with a JSON object with exactly these keys:
 
 
 def load_json(p):
-    with open(p) as f:
+    with open(p, encoding='utf-8', errors='replace') as f:
         return json.load(f)
 
 
@@ -63,7 +70,7 @@ def read_smali_for(results_dir, sample, class_name, method_sig):
     path = os.path.join(results_dir, sample, 'smali', class_name[1:-1].replace('.', '/') + '.smali')
     if not os.path.exists(path):
         return None
-    with open(path) as f:
+    with open(path, encoding='utf-8', errors='replace') as f:
         text = f.read()
     marker = '.method'
     for b in text.split(marker)[1:]:
@@ -127,9 +134,9 @@ def cmd_prepare(results_dir, out_dir, max_per_sample=40):
                     code='(no code; classify the indicators)'),
             })
     for p in prompts:
-        with open(os.path.join(out_dir, p['id'] + '.json'), 'w') as f:
+        with open(os.path.join(out_dir, p['id'] + '.json'), 'w', encoding='utf-8', errors='replace') as f:
             json.dump(p, f, indent=1)
-    with open(os.path.join(out_dir, 'INDEX.json'), 'w') as f:
+    with open(os.path.join(out_dir, 'INDEX.json'), 'w', encoding='utf-8', errors='replace') as f:
         json.dump([p['id'] for p in prompts], f, indent=1)
     return len(prompts)
 
@@ -143,9 +150,9 @@ def cmd_merge(answers_dir, out_md, out_json):
             continue
         if 'verdict' in a:
             rows.append(a)
-    with open(out_json, 'w') as f:
+    with open(out_json, 'w', encoding='utf-8', errors='replace') as f:
         json.dump(rows, f, indent=1)
-    with open(out_md, 'w') as f:
+    with open(out_md, 'w', encoding='utf-8', errors='replace') as f:
         f.write('# LLM-assisted triage results\n\n')
         f.write('Model: Mistral Large (via Le Chat). Prompts are stored alongside for audit.\n\n')
         for a in rows:

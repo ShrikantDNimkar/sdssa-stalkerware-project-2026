@@ -16,6 +16,13 @@ Sources and sinks are configured in sources_sinks.txt next to this script
 """
 import sys
 import os
+# --- Windows-safe console/file IO: never crash on cp1252 consoles or control chars ---
+import sys as _sys
+for _s in (_sys.stdout, _sys.stderr):
+    try:
+        _s.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
 import re
 import json
 import struct as _s
@@ -31,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def load_sources_sinks():
     src, sink = [], []
     section = None
-    with open(os.path.join(HERE, 'sources_sinks.txt')) as f:
+    with open(os.path.join(HERE, 'sources_sinks.txt'), encoding='utf-8', errors='replace') as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith('#'):
@@ -264,7 +271,7 @@ def cmd_disasm(apk, outdir):
             for cls in dex.classes():
                 path = os.path.join(outdir, cls['class'][1:-1].replace('.', '/') + '.smali')
                 os.makedirs(os.path.dirname(path), exist_ok=True)
-                with open(path, 'w') as f:
+                with open(path, 'w', encoding='utf-8', errors='replace') as f:
                     f.write(disassemble_class(dex, cls))
                 count += 1
     return count
@@ -374,7 +381,7 @@ def cmd_taint(apk, sources, sinks, outjson):
                     if r['sources'] or r['sinks'] or r['flows']:
                         report['methods'].append(r)
     report['methods'].sort(key=lambda r: (not r['flows'], not r['sources'], r['class']))
-    with open(outjson, 'w') as f:
+    with open(outjson, 'w', encoding='utf-8', errors='replace') as f:
         json.dump(report, f, indent=1)
     return report
 
@@ -404,13 +411,13 @@ def main():
         outdir = sys.argv[sys.argv.index('-o') + 1]
         os.makedirs(outdir, exist_ok=True)
         base = os.path.basename(apk).replace('.apk', '')
-        with open(os.path.join(outdir, base + '.manifest.json'), 'w') as f:
+        with open(os.path.join(outdir, base + '.manifest.json'), 'w', encoding='utf-8', errors='replace') as f:
             json.dump(cmd_manifest(apk), f, indent=1, default=str)
-        with open(os.path.join(outdir, base + '.iocs.json'), 'w') as f:
+        with open(os.path.join(outdir, base + '.iocs.json'), 'w', encoding='utf-8', errors='replace') as f:
             json.dump(cmd_iocs(apk), f, indent=1)
-        with open(os.path.join(outdir, base + '.apis.json'), 'w') as f:
+        with open(os.path.join(outdir, base + '.apis.json'), 'w', encoding='utf-8', errors='replace') as f:
             json.dump(cmd_apis(apk), f, indent=1)
-        with open(os.path.join(outdir, base + '.strings.txt'), 'w') as f:
+        with open(os.path.join(outdir, base + '.strings.txt'), 'w', encoding='utf-8', errors='replace') as f:
             for s in cmd_strings(apk):
                 f.write(s.replace('\n', '\\n') + '\n')
         cmd_taint(apk, sources, sinks, os.path.join(outdir, base + '.taint.json'))
