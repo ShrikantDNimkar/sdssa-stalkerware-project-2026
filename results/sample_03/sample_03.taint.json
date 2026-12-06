@@ -1,0 +1,2596 @@
+{
+ "apk": "sample_03.apk",
+ "methods": [
+  {
+   "method": "Lcom/lsdroid/cerberus/BillingService;->onStartCommand(Landroid/content/Intent; I I)I",
+   "class": "Lcom/lsdroid/cerberus/BillingService;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;",
+    "Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;"
+   ],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": [
+      "Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;"
+     ]
+    }
+   ],
+   "flows": [
+    {
+     "from": "Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;",
+     "to": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V"
+    }
+   ],
+   "strings": [
+    "n",
+    "phone",
+    "id",
+    "https://www.cerberusapp.com/comm/getnon.php",
+    "phone",
+    "id",
+    "https://www.cerberusapp.com/comm/getnon.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/TrackService;->onDestroy()V",
+   "class": "Lcom/lsdroid/cerberus/TrackService;",
+   "sources": [
+    "Landroid/location/Address;->getAddressLine(I)Ljava/lang/String;",
+    "Landroid/location/Address;->getMaxAddressLineIndex()I",
+    "Landroid/location/Geocoder;->getFromLocation(D D I)Ljava/util/List;",
+    "Landroid/location/Location;->getAccuracy()F",
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D",
+    "Landroid/location/Location;->getTime()J",
+    "Landroid/telephony/TelephonyManager;->getCellLocation()Landroid/telephony/CellLocation;",
+    "Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": [
+      "Landroid/location/Location;->getLatitude()D",
+      "Landroid/location/Location;->getLongitude()D"
+     ]
+    }
+   ],
+   "flows": [
+    {
+     "from": "Landroid/location/Location;->getLatitude()D",
+     "to": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V"
+    },
+    {
+     "from": "Landroid/location/Location;->getLongitude()D",
+     "to": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V"
+    },
+    {
+     "from": "Landroid/location/Address;->getAddressLine(I)Ljava/lang/String;",
+     "to": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V"
+    }
+   ],
+   "strings": [
+    "",
+    ": ",
+    ",",
+    " ( http://maps.google.com/maps?q=loc:",
+    ",",
+    " )\n",
+    ": ",
+    "m\n",
+    ": ",
+    "\n\n",
+    "",
+    "track",
+    "",
+    "dd MMM HH:mm:ss",
+    " (",
+    "): ",
+    ",",
+    " ",
+    ": ",
+    "m ",
+    ": ",
+    " http://maps.google.com/maps?q=loc:",
+    ",",
+    " ",
+    "",
+    "",
+    "",
+    "MCC: ",
+    " MNC: ",
+    " CID: ",
+    " LAC: ",
+    " ",
+    " "
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/AlarmActivity;->switchLed()V",
+   "class": "Lcom/lsdroid/cerberus/AlarmActivity;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "torch",
+    "off"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/AlarmActivity;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/AlarmActivity;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "power",
+    "SnapPicService",
+    "text"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/AlarmActivity;->onNewIntent(Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/AlarmActivity;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "text"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/BillingReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/BillingReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.android.vending.billing.PURCHASE_STATE_CHANGED",
+    "inapp_signed_data",
+    "inapp_signature",
+    "nonce",
+    "orders",
+    "purchaseState",
+    "productId",
+    "purchaseTime",
+    "orderId",
+    "",
+    "notificationId",
+    "notificationId",
+    "developerPayload",
+    "com.android.vending.billing.RESPONSE_CODE",
+    "request_id",
+    "response_code",
+    "conf",
+    "requestid",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/BootReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/BootReceiver;",
+   "sources": [
+    "Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String; J F Landroid/app/PendingIntent;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "conf",
+    "hash",
+    "",
+    "",
+    "conf",
+    "hidden",
+    "registrationid",
+    "",
+    "",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com",
+    "alarm",
+    "history",
+    "location",
+    "passive",
+    "call"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Buy;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/Buy;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "n",
+    "fromStart",
+    "conf",
+    "user",
+    "",
+    "1",
+    " ",
+    "\n",
+    "device_policy",
+    "",
+    "phone",
+    "Cerberus was not able to determine your username. Please close the app, reopen it and try again.",
+    "r",
+    "n"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/C2DMReceiver;->handleMessage(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/C2DMReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "message",
+    "dd/MM/yy HH:mm:ss",
+    "/log.txt",
+    " ",
+    " message received (web)",
+    "HIDE",
+    "call",
+    "HIDE",
+    "STOP_TRACKING",
+    "UNHIDE",
+    "call",
+    "call",
+    "param",
+    "30",
+    "call",
+    "param",
+    "call",
+    "call",
+    "call",
+    "call",
+    "call",
+    "param",
+    "call",
+    "param",
+    "call",
+    "param",
+    "call",
+    "param",
+    "call",
+    "param",
+    "0,0",
+    "call",
+    "param",
+    "call",
+    "param",
+    "call",
+    "param",
+    "conf",
+    "emergencymode",
+    "param",
+    "1,0",
+    "call",
+    "param",
+    "call",
+    "param",
+    "call",
+    "param",
+    "call",
+    "param",
+    "0,0,30",
+    "call",
+    "param",
+    "call",
+    "call",
+    "param",
+    "call",
+    "param"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/C2DMReceiver;->handleRegistration(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/C2DMReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "registration_id",
+    "error",
+    "unregistered",
+    "phone",
+    "conf",
+    "registrationid",
+    "r"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService$2;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService$2;",
+   "sources": [
+    "Landroid/net/wifi/WifiManager;->getScanResults()Ljava/util/List;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "WEP",
+    "WPA",
+    "WPA2",
+    "00:00:00:00:00:00"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->getSimInfo(Ljava/lang/String; Z)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getCellLocation()Landroid/telephony/CellLocation;",
+    "Landroid/telephony/TelephonyManager;->getLine1Number()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimOperator()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimOperatorName()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimSerialNumber()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    ": ",
+    " ",
+    ": ",
+    " (",
+    ") ",
+    ": ",
+    " IMSI: ",
+    " CID: ",
+    " LAC: ",
+    " ",
+    ": ",
+    "%"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->getSimInfoEmail(Z)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getLine1Number()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getNetworkOperatorName()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimOperator()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimOperatorName()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimSerialNumber()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    "\n\n",
+    ": ",
+    "\n\n",
+    "\n",
+    ": ",
+    " (",
+    ")\n",
+    ": ",
+    "\n\n",
+    "\n",
+    ": ",
+    " (",
+    ")\n",
+    ": ",
+    "\n\n",
+    ": ",
+    "%\n\n",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->replyConnect()V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/location/Location;->getAccuracy()F",
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D",
+    "Landroid/location/Location;->getTime()J",
+    "Landroid/location/LocationManager;->getLastKnownLocation(Ljava/lang/String;)Landroid/location/Location;"
+   ],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "location",
+    "passive",
+    "id",
+    "latitude",
+    "longitude",
+    "accuracy",
+    "time",
+    "battery",
+    "l",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->sendDeviceInfo()V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/net/wifi/WifiInfo;->getSSID()Ljava/lang/String;",
+    "Landroid/net/wifi/WifiManager;->getConnectionInfo()Landroid/net/wifi/WifiInfo;",
+    "Landroid/telephony/TelephonyManager;->getLine1Number()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getNetworkOperatorName()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimOperator()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimOperatorName()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSimSerialNumber()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    ": ",
+    "\n\n",
+    "wifi",
+    ": ",
+    "\n\n",
+    ": ",
+    "\n\n",
+    "\n",
+    ": ",
+    " (",
+    ")\n",
+    ": ",
+    "\n\n",
+    "\n",
+    ": ",
+    " (",
+    ")\n",
+    ": ",
+    "\n",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->simChecker()V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getSimSerialNumber()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "conf",
+    "hash",
+    "",
+    "",
+    "r",
+    "sendlocation",
+    "sendsiminfo",
+    "sendemail",
+    "nosim",
+    "serial1",
+    "",
+    "serial2",
+    "",
+    "serial3",
+    "",
+    "number1",
+    "",
+    "number2",
+    "",
+    "number3",
+    "",
+    "auth",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->wipeSD(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "conf",
+    "wipesd",
+    "",
+    "WIPESD ",
+    "m",
+    "WIPESD ",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->onStartCommand(Landroid/content/Intent; I I)I",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "CerberusService",
+    "call",
+    "params",
+    "param",
+    "",
+    "",
+    "emergencymode",
+    "",
+    "1,0",
+    "0,0",
+    "emergencymode",
+    "",
+    "emergencymode",
+    "emergencymode",
+    "",
+    "emergencymode",
+    "0,0",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Configure;->createPreferenceHierarchy()Landroid/preference/PreferenceScreen;",
+   "class": "Lcom/lsdroid/cerberus/Configure;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getSimSerialNumber()Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "n",
+    " ",
+    " ",
+    "android.intent.action.VIEW",
+    "android.intent.action.VIEW",
+    "https://groups.google.com/forum/#!forum/cerberus-support-forum",
+    "Forum (English only)",
+    "pass",
+    "dialcode",
+    "wipe",
+    "wipe",
+    "wipesd",
+    "wipesd",
+    "screencolor",
+    "picunlock",
+    "picunlock",
+    "unlockno",
+    "picalarm",
+    "picalarm",
+    "picmessage",
+    "picmessage",
+    "serial1",
+    "",
+    "serial2",
+    "",
+    "serial3",
+    "",
+    "",
+    "",
+    "serial1",
+    "serial2",
+    "serial3",
+    "history",
+    "history",
+    "/track",
+    "screenshot",
+    "android.intent.action.VIEW",
+    "http://www.facebook.com/CerberusAndroid",
+    "android.intent.action.VIEW",
+    "http://www.twitter.com/cerberusapp",
+    "android.intent.action.VIEW",
+    "https://plus.google.com/111441929456451548230/posts",
+    "",
+    " ",
+    "android.app.action.ADD_DEVICE_ADMIN",
+    "android.app.extra.DEVICE_ADMIN",
+    "android.app.extra.ADD_EXPLANATION"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Configure;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/Configure;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "type",
+    "l",
+    "n",
+    "device_policy",
+    "phone",
+    "conf",
+    "screenshot",
+    "",
+    "",
+    "A953",
+    "GT-I9100",
+    "GT-I9000",
+    "MB525",
+    "I897",
+    "2",
+    "wipe",
+    "wipe",
+    "wipesd",
+    "wipesd",
+    "picunlock",
+    "picunlock",
+    "picalarm",
+    "picalarm",
+    "picmessage",
+    "picmessage",
+    "history",
+    "history",
+    "unlockno",
+    "unlockno",
+    "1",
+    "screenshot",
+    "screenshot",
+    "dialcode",
+    "dialcode",
+    "23723787",
+    "screencolor",
+    "screencolor",
+    "3",
+    "LG-P500",
+    "X10",
+    "3"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/ConnectivityReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/ConnectivityReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "conf",
+    "networkInfo",
+    "CONNECTED",
+    "registrationid",
+    "",
+    "",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com",
+    "phone",
+    "ping",
+    "nosim",
+    "ping",
+    "pic-",
+    "phone",
+    "pic",
+    "scr-",
+    "phone",
+    "scr",
+    "video-",
+    "phone",
+    "vid",
+    "CONNECTED",
+    "call"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CreateAccount$2;->run()V",
+   "class": "Lcom/lsdroid/cerberus/CreateAccount$2;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "data1"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CreateAccount;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/CreateAccount;",
+   "sources": [
+    "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "phone",
+    "android_id",
+    "",
+    "ac"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/EmergencyMode;->onActivityResult(I I Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/EmergencyMode;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/content/Intent;->getData()Landroid/net/Uri;",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/FirstConfig;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/FirstConfig;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "type",
+    "device_policy",
+    "phone",
+    "/system/bin/su",
+    "/system/xbin/su"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/FirstConfig;->onResume()V",
+   "class": "Lcom/lsdroid/cerberus/FirstConfig;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getSimSerialNumber()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/FirstSimChecker;->saveConfig()V",
+   "class": "Lcom/lsdroid/cerberus/FirstSimChecker;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    "",
+    "",
+    "conf",
+    "hash",
+    "",
+    "registrationid",
+    "",
+    "serial1",
+    "number1",
+    "number2",
+    "number3",
+    "sendlocation",
+    "sendsiminfo",
+    "sendemail",
+    "wipe",
+    "wipesd",
+    "b"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/FirstSimChecker;->onActivityResult(I I Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/FirstSimChecker;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/content/Intent;->getData()Landroid/net/Uri;",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/ForgotPwd$2;->run()V",
+   "class": "Lcom/lsdroid/cerberus/ForgotPwd$2;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "data1"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Login;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/Login;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;",
+    "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "n",
+    "from",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com",
+    "phone",
+    "android_id",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/MessageActivity;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/MessageActivity;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "power",
+    "SnapPicService",
+    "text"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/MessageActivity;->onNewIntent(Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/MessageActivity;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "text",
+    "\\|",
+    "1",
+    "audio"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SimChecker;->onActivityResult(I I Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/SimChecker;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/content/Intent;->getData()Landroid/net/Uri;",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SimChecker;->onResume()V",
+   "class": "Lcom/lsdroid/cerberus/SimChecker;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    ":\n",
+    "\n\n",
+    ":",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "\n",
+    "\n",
+    "\n"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SmsReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/SmsReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "pdus",
+    "##",
+    "##",
+    "**",
+    "\\*\\*",
+    " ",
+    " ",
+    "CERBERUS",
+    "conf",
+    "hash",
+    "",
+    "number1",
+    "",
+    "number2",
+    "",
+    "number3",
+    "",
+    "findnopass",
+    "",
+    "auth",
+    "",
+    "",
+    "call",
+    "params",
+    "dd/MM/yy HH:mm:ss",
+    "/log.txt",
+    " ",
+    " message received (sms)"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity$2;->surfaceChanged(Landroid/view/SurfaceHolder; I I I)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity$2;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "Nexus S",
+    "U20i",
+    "I9001",
+    "I8150",
+    "T679",
+    "on"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity2$1;->handleMessage(Landroid/os/Message;)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity2$1;",
+   "sources": [
+    "Landroid/hardware/Camera;->takePicture(Landroid/hardware/Camera$ShutterCallback; Landroid/hardware/Camera$PictureCallback; Landroid/hardware/Camera$PictureCallback;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.hourdb.volumelocker"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity2$2;->surfaceChanged(Landroid/view/SurfaceHolder; I I I)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity2$2;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "Nexus S",
+    "U20i",
+    "I9001",
+    "I8150",
+    "T679",
+    "on"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity2;->onBackPressed()V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity2;",
+   "sources": [
+    "Landroid/hardware/Camera;->takePicture(Landroid/hardware/Camera$ShutterCallback; Landroid/hardware/Camera$PictureCallback; Landroid/hardware/Camera$PictureCallback;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.hourdb.volumelocker"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity2;->onCreate(Landroid/os/Bundle;)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity2;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "power",
+    "SnapPicActivity",
+    "reason",
+    "unlock"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity2;->onStart()V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity2;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "useflash",
+    "backcamera",
+    "reason",
+    "conf",
+    "screencolor",
+    "3",
+    "2",
+    "audio",
+    "phone",
+    "unlock",
+    " - ",
+    "alarm",
+    " - ",
+    "message",
+    " - "
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity;->onStop()V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity;",
+   "sources": [
+    "Landroid/hardware/Camera;->takePicture(Landroid/hardware/Camera$ShutterCallback; Landroid/hardware/Camera$PictureCallback; Landroid/hardware/Camera$PictureCallback;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.hourdb.volumelocker"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicService$1;->handleMessage(Landroid/os/Message;)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicService$1;",
+   "sources": [
+    "Landroid/hardware/Camera;->takePicture(Landroid/hardware/Camera$ShutterCallback; Landroid/hardware/Camera$PictureCallback; Landroid/hardware/Camera$PictureCallback;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.hourdb.volumelocker"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicService$2;->surfaceChanged(Landroid/view/SurfaceHolder; I I I)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicService$2;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V",
+    "Landroid/location/Address;->getMaxAddressLineIndex()I"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "U20i",
+    "I9001",
+    "I8150",
+    "T679",
+    "on"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicService$2;->surfaceCreated(Landroid/view/SurfaceHolder;)V",
+   "class": "Lcom/lsdroid/cerberus/SnapPicService$2;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicService;->onStartCommand(Landroid/content/Intent; I I)I",
+   "class": "Lcom/lsdroid/cerberus/SnapPicService;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "useflash",
+    "backcamera",
+    "reason",
+    "audio",
+    "phone",
+    "unlock",
+    " - ",
+    "alarm",
+    " - ",
+    "message",
+    " - "
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/StartReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/StartReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.intent.extra.PHONE_NUMBER",
+    "conf",
+    "dialcode",
+    "23723787"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/TrackReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/TrackReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;",
+    "Landroid/location/Location;->getAccuracy()F",
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D",
+    "Landroid/location/Location;->getTime()J"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "location",
+    "",
+    "/last",
+    "/last",
+    "/track",
+    "/track",
+    "",
+    "/track",
+    "|",
+    "|",
+    "|",
+    "/last"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/TrackService$3;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lcom/lsdroid/cerberus/TrackService$3;",
+   "sources": [
+    "Landroid/net/wifi/WifiManager;->getScanResults()Ljava/util/List;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "WEP",
+    "WPA",
+    "WPA2",
+    "00:00:00:00:00:00"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/TrackService$5;->run()V",
+   "class": "Lcom/lsdroid/cerberus/TrackService$5;",
+   "sources": [
+    "Landroid/location/Location;->getAccuracy()F",
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D",
+    "Landroid/location/Location;->getTime()J",
+    "Landroid/net/wifi/WifiInfo;->getNetworkId()I",
+    "Landroid/net/wifi/WifiManager;->getConnectionInfo()Landroid/net/wifi/WifiInfo;"
+   ],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "latitude",
+    "longitude",
+    "accuracy",
+    "time",
+    "battery",
+    "https://www.cerberusapp.com/comm/sendlocation.php",
+    "1"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/TrackService;->isBetterLocation(Landroid/location/Location; Landroid/location/Location;)Z",
+   "class": "Lcom/lsdroid/cerberus/TrackService;",
+   "sources": [
+    "Landroid/location/Location;->getAccuracy()F",
+    "Landroid/location/Location;->getProvider()Ljava/lang/String;",
+    "Landroid/location/Location;->getTime()J"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/TrackService;->onStartCommand(Landroid/content/Intent; I I)I",
+   "class": "Lcom/lsdroid/cerberus/TrackService;",
+   "sources": [
+    "Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String; J F Landroid/location/LocationListener;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "TrackService",
+    "sms",
+    "simchecker",
+    "website",
+    "email",
+    "emergencymode",
+    "gps",
+    "network",
+    "\n\n",
+    "m",
+    "numbers",
+    "network",
+    "gps",
+    "track",
+    "android.net.wifi.SCAN_RESULTS",
+    "\n\n",
+    "track"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/Utils$1;",
+   "sources": [
+    "Landroid/media/MediaRecorder;->setAudioSource(I)V",
+    "Landroid/media/MediaRecorder;->start()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "power",
+    "CerberusService",
+    "MB855",
+    "MB860",
+    "/",
+    "-",
+    ".3gp",
+    "MB855",
+    "MB860",
+    "https://www.cerberusapp.com/comm/sendaudiofile.php",
+    "-",
+    ".3gp",
+    "/",
+    "-",
+    ".3gp",
+    "",
+    "",
+    "",
+    ": ",
+    "https://www.cerberusapp.com/audio/",
+    "-",
+    ".3gp",
+    "",
+    "/",
+    "-",
+    ".mp4",
+    "https://www.cerberusapp.com/comm/sendaudiofile.php",
+    "-",
+    ".mp4",
+    "/",
+    "-",
+    ".mp4",
+    "",
+    "",
+    "",
+    ": ",
+    "https://www.cerberusapp.com/audio/",
+    "-",
+    ".mp4",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->deviceId(Landroid/content/Context; Landroid/telephony/TelephonyManager;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [
+    "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;",
+    "Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android_id",
+    "-",
+    "",
+    "_",
+    "",
+    ".",
+    "",
+    " ",
+    "",
+    "004999010640000",
+    "350305260000001",
+    "000000000000000",
+    "355195000000017",
+    "000000011234564",
+    "000039485642710",
+    "004400152020000",
+    "012345678901234",
+    "012345678901237",
+    "358673013795895",
+    "012345678912345",
+    "003456789012456",
+    "000000000098764",
+    "357814048830015",
+    "3456789",
+    "353801003601740",
+    "352005048247251",
+    "358000043664745",
+    "android_id"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->getContactByAddr(Landroid/content/Context; Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "display_name",
+    "display_name",
+    "",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->viewCallLog(Landroid/content/Context;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getLong(I)J",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "_id",
+    "number",
+    "date",
+    "type",
+    "name",
+    "date DESC",
+    "number",
+    "date",
+    "type",
+    "name",
+    "",
+    "dd/MM/yyyy HH:mm:ss",
+    "   ",
+    "   ",
+    "   ",
+    "\n"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->viewSmsLog(Landroid/content/Context;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getLong(I)J",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "_id",
+    "address",
+    "date",
+    "type",
+    "body",
+    "content://sms",
+    "date DESC",
+    "",
+    "address",
+    "date",
+    "type",
+    "body",
+    "",
+    "",
+    "dd/MM/yyyy HH:mm:ss",
+    "   ",
+    "   ",
+    "   ",
+    "\n",
+    "\n\n"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/VideoActivity$3;->onClick(Landroid/view/View;)V",
+   "class": "Lcom/lsdroid/cerberus/VideoActivity$3;",
+   "sources": [
+    "Landroid/media/MediaRecorder;->start()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/VideoActivity2$2;->surfaceChanged(Landroid/view/SurfaceHolder; I I I)V",
+   "class": "Lcom/lsdroid/cerberus/VideoActivity2$2;",
+   "sources": [
+    "Landroid/media/MediaRecorder;->start()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/VideoActivity2;->prepareVideoRecorder()Z",
+   "class": "Lcom/lsdroid/cerberus/VideoActivity2;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V",
+    "Landroid/media/MediaRecorder;->setAudioSource(I)V",
+    "Landroid/media/MediaRecorder;->setVideoSource(I)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "/video.3gp"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/VideoActivity;->prepareVideoRecorder()Z",
+   "class": "Lcom/lsdroid/cerberus/VideoActivity;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V",
+    "Landroid/media/MediaRecorder;->setAudioSource(I)V",
+    "Landroid/media/MediaRecorder;->setVideoSource(I)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "/video.3gp"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/VideoService$2;->surfaceChanged(Landroid/view/SurfaceHolder; I I I)V",
+   "class": "Lcom/lsdroid/cerberus/VideoService$2;",
+   "sources": [
+    "Landroid/media/MediaRecorder;->start()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/VideoService;->prepareVideoRecorder()Z",
+   "class": "Lcom/lsdroid/cerberus/VideoService;",
+   "sources": [
+    "Landroid/hardware/Camera;->startPreview()V",
+    "Landroid/media/MediaRecorder;->setAudioSource(I)V",
+    "Landroid/media/MediaRecorder;->setVideoSource(I)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "/video.3gp"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/BillingService$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/BillingService$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "username",
+    "nonce",
+    "https://www.cerberusapp.com/comm/c.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService$12;->run()V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService$12;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "sms",
+    "FIND ",
+    " ",
+    "simchecker",
+    "email",
+    "emergencymode",
+    "numbers"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->alarm(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "ALARM ",
+    "text",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->callNumber(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "CALL ",
+    ",",
+    "android.intent.action.CALL",
+    "tel:",
+    "1",
+    "audio",
+    "m",
+    "tel:"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->captureVideo(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    ",",
+    "",
+    "CAPTUREVIDEO ",
+    " ",
+    "1",
+    "conf",
+    "screencolor",
+    "3",
+    "3",
+    "1",
+    "backcamera",
+    "duration",
+    "m",
+    "1",
+    "backcamera",
+    "duration",
+    "1",
+    "backcamera",
+    "duration"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->enableData(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "background_data",
+    "background_data",
+    "android.net.conn.BACKGROUND_DATA_SETTING_CHANGED",
+    "ENABLEDATA ",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com",
+    "ENABLEDATA "
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->enableRoaming(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "data_roaming",
+    "ENABLEROAMING ",
+    "ENABLEROAMING "
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->enableWifi(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ENABLEWIFI ",
+    "wifi",
+    "connectivity",
+    "background_data",
+    "background_data",
+    "android.net.conn.BACKGROUND_DATA_SETTING_CHANGED",
+    "android.net.wifi.SCAN_RESULTS",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->lock(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "LOCK ",
+    "LOCK ",
+    "m",
+    "m",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->message(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "MESSAGE ",
+    "text",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->reboot(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "/system/bin/su",
+    "/system/xbin/su",
+    "",
+    "REBOOT ",
+    "m",
+    "REBOOT ",
+    "su",
+    "reboot\n",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->screenshot(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "/system/bin/su",
+    "/system/xbin/su",
+    "",
+    "SCREENSHOT ",
+    "m",
+    "SCREENSHOT ",
+    "Screenshot",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->sendError(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->sendHistory()V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "/track",
+    "id",
+    "battery",
+    "track",
+    "t"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->sendSms(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "m",
+    "",
+    "",
+    ","
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->speak(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "SPEAK ",
+    "audio"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->stopEmergency(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "STOPEMERGENCY ",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->takePicture(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    ",",
+    "",
+    "TAKEPICTURE ",
+    " ",
+    "1",
+    "conf",
+    "screencolor",
+    "3",
+    "3",
+    "1",
+    "useflash",
+    "1",
+    "backcamera",
+    "m",
+    "1",
+    "useflash",
+    "1",
+    "backcamera",
+    "1",
+    "useflash",
+    "1",
+    "backcamera"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->unlock(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "",
+    "UNLOCK ",
+    "UNLOCK ",
+    "",
+    "m",
+    "m",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->wipe(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "conf",
+    "wipe",
+    "",
+    "WIPE ",
+    "m",
+    "WIPE ",
+    "WIPE ",
+    "m",
+    "m"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CerberusService;->wrongCommand(Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/CerberusService;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/telephony/SmsManager;->sendMultipartTextMessage(Ljava/lang/String; Ljava/lang/String; Ljava/util/ArrayList; Ljava/util/ArrayList; Ljava/util/ArrayList;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    ". ",
+    " "
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/ConnectivityReceiver$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/ConnectivityReceiver$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "msg",
+    "https://www.cerberusapp.com/comm/ping.php",
+    "\\|",
+    "hash",
+    "",
+    "hash",
+    "emergencymode",
+    "emergencymode",
+    "call",
+    "param"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/CreateAccount$3$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/CreateAccount$3$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "android_id",
+    "model",
+    "type",
+    "build",
+    "version",
+    "username",
+    "password2",
+    "email",
+    "language",
+    "https://www.cerberusapp.com/comm/register.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/FakeSocketFactory;->connectSocket(Ljava/net/Socket; Ljava/lang/String; I Ljava/net/InetAddress; I Lorg/apache/http/params/HttpParams;)Ljava/net/Socket;",
+   "class": "Lcom/lsdroid/cerberus/FakeSocketFactory;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->getConnectionTimeout(Lorg/apache/http/params/HttpParams;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->getSoTimeout(Lorg/apache/http/params/HttpParams;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Ljavax/net/ssl/SSLSocket;->bind(Ljava/net/SocketAddress;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Ljavax/net/ssl/SSLSocket;->connect(Ljava/net/SocketAddress; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Ljavax/net/ssl/SSLSocket;->setSoTimeout(I)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/ForgotPwd$3$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/ForgotPwd$3$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "username",
+    "email",
+    "https://www.cerberusapp.com/comm/resetpass.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/ForgotPwd$4$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/ForgotPwd$4$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "d",
+    "https://www.cerberusapp.com/comm/recoveruser.php",
+    ""
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Login$2$1;->run()V",
+   "class": "Lcom/lsdroid/cerberus/Login$2$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "username",
+    "password",
+    "password2",
+    "id",
+    "android_id",
+    "model",
+    "type",
+    "build",
+    "version",
+    "https://www.cerberusapp.com/comm/login.php",
+    "l"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity$SavePhotoTask;->doInBackground([[B)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity$SavePhotoTask;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/io/FileOutputStream;->write([B)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "/pic.jpg",
+    "/pic.jpg",
+    "https://www.cerberusapp.com/comm/sendpicture.php",
+    "pic.jpg",
+    "/pic.jpg",
+    "/pic-",
+    ".jpg"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicActivity2$SavePhotoTask;->doInBackground([[B)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/SnapPicActivity2$SavePhotoTask;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/io/FileOutputStream;->write([B)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "/pic.jpg",
+    "/pic.jpg",
+    "https://www.cerberusapp.com/comm/sendpicture.php",
+    "pic.jpg",
+    "/pic.jpg",
+    "unlock",
+    "/pic-",
+    ".jpg"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/SnapPicService$SavePhotoTask;->doInBackground([[B)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/SnapPicService$SavePhotoTask;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/io/FileOutputStream;->write([B)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "/pic.jpg",
+    "/pic.jpg",
+    "https://www.cerberusapp.com/comm/sendpicture.php",
+    "pic.jpg",
+    "/pic.jpg",
+    "unlock",
+    "/pic-",
+    ".jpg"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/StartActivity$3;->run()V",
+   "class": "Lcom/lsdroid/cerberus/StartActivity$3;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "d",
+    "https://www.cerberusapp.com/comm/s.php",
+    "\\|",
+    "",
+    "l",
+    "n",
+    "0",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/StartActivity2$3;->run()V",
+   "class": "Lcom/lsdroid/cerberus/StartActivity2$3;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "d",
+    "https://www.cerberusapp.com/comm/s.php",
+    "\\|",
+    "",
+    "l",
+    "n",
+    "0",
+    "com.google.android.c2dm.intent.REGISTER",
+    "app",
+    "sender",
+    "admin@cerberusapp.com"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils$2;->run()V",
+   "class": "Lcom/lsdroid/cerberus/Utils$2;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "message",
+    "subject",
+    "https://www.cerberusapp.com/comm/sendemail.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->backupConf(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "hash",
+    "serial1",
+    "serial2",
+    "serial3",
+    "number1",
+    "number2",
+    "number3",
+    "sendlocation",
+    "sendsiminfo",
+    "wipe",
+    "wipesd",
+    "sendemail",
+    "registrationid",
+    "nosim",
+    "picunlock",
+    "picalarm",
+    "picmessage",
+    "screenshot",
+    "https://www.cerberusapp.com/comm/backupconf.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->doHttpGet(Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/params/BasicHttpParams;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setConnectionTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setSoTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/SchemeRegistry;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/PlainSocketFactory;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/Scheme;-><init>(Ljava/lang/String; Lorg/apache/http/conn/scheme/SocketFactory; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/SchemeRegistry;->register(Lorg/apache/http/conn/scheme/Scheme;)Lorg/apache/http/conn/scheme/Scheme;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager;-><init>(Lorg/apache/http/params/HttpParams; Lorg/apache/http/conn/scheme/SchemeRegistry;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;-><init>(Lorg/apache/http/conn/ClientConnectionManager; Lorg/apache/http/params/HttpParams;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpGet;-><init>(Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;->execute(Lorg/apache/http/client/methods/HttpUriRequest;)Lorg/apache/http/HttpResponse;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpResponse;->getEntity()Lorg/apache/http/HttpEntity;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpEntity;->getContent()Ljava/io/InputStream;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "http",
+    "https"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->doHttpPost(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/params/BasicHttpParams;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setConnectionTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setSoTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;-><init>(Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/SchemeRegistry;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/PlainSocketFactory;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/Scheme;-><init>(Ljava/lang/String; Lorg/apache/http/conn/scheme/SocketFactory; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/SchemeRegistry;->register(Lorg/apache/http/conn/scheme/Scheme;)Lorg/apache/http/conn/scheme/Scheme;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager;-><init>(Lorg/apache/http/params/HttpParams; Lorg/apache/http/conn/scheme/SchemeRegistry;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;-><init>(Lorg/apache/http/conn/ClientConnectionManager; Lorg/apache/http/params/HttpParams;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/entity/UrlEncodedFormEntity;-><init>(Ljava/util/List; Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;->setEntity(Lorg/apache/http/HttpEntity;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;->execute(Lorg/apache/http/client/methods/HttpUriRequest;)Lorg/apache/http/HttpResponse;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpResponse;->getEntity()Lorg/apache/http/HttpEntity;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpEntity;->getContent()Ljava/io/InputStream;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "http",
+    "https",
+    "UTF-8"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->postFile(Z Z Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/io/File; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/params/BasicHttpParams;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setConnectionTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setSoTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;-><init>(Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/SchemeRegistry;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/PlainSocketFactory;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/Scheme;-><init>(Ljava/lang/String; Lorg/apache/http/conn/scheme/SocketFactory; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/conn/scheme/SchemeRegistry;->register(Lorg/apache/http/conn/scheme/Scheme;)Lorg/apache/http/conn/scheme/Scheme;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager;-><init>(Lorg/apache/http/params/HttpParams; Lorg/apache/http/conn/scheme/SchemeRegistry;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;-><init>(Lorg/apache/http/conn/ClientConnectionManager; Lorg/apache/http/params/HttpParams;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/entity/FileEntity;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/entity/FileEntity;->setChunked(Z)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;->setEntity(Lorg/apache/http/HttpEntity;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;->addHeader(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;->execute(Lorg/apache/http/client/methods/HttpUriRequest;)Lorg/apache/http/HttpResponse;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpResponse;->getEntity()Lorg/apache/http/HttpEntity;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpEntity;->getContent()Ljava/io/InputStream;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "http",
+    "https",
+    "audio/3gp",
+    "deviceid",
+    "filename",
+    "subject",
+    "UTF-8",
+    "message1",
+    "UTF-8",
+    "message2",
+    "UTF-8",
+    "video/3gp",
+    "image/jpeg"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->restoreConf(Ljava/lang/String; Landroid/content/Context;)Z",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "https://www.cerberusapp.com/comm/restoreconf.php",
+    "\\|",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "conf",
+    "hash",
+    "serial1",
+    "serial2",
+    "serial3",
+    "number1",
+    "number2",
+    "number3",
+    "sendlocation",
+    "sendsiminfo",
+    "wipe",
+    "wipesd",
+    "sendemail",
+    "user",
+    "nosim",
+    "picunlock",
+    "picalarm",
+    "picmessage",
+    "screenshot",
+    "auth"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->sendMessage(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "message",
+    "battery",
+    "https://www.cerberusapp.com/comm/sendmessage.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->sendMessageWithoutBattery(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "message",
+    "https://www.cerberusapp.com/comm/sendmessage.php"
+   ]
+  },
+  {
+   "method": "Lcom/lsdroid/cerberus/Utils;->sendRegId(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/lsdroid/cerberus/Utils;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "id",
+    "registrationid",
+    "https://www.cerberusapp.com/comm/sendregid.php"
+   ]
+  }
+ ]
+}
