@@ -1,0 +1,18 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_CerberusService__onStartCommand",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/CerberusService;->onStartCommand(Intent,int,int)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "call_log",
+  "location",
+  "microphone",
+  "device_id",
+  "sim_info"
+ ],
+ "exfil_channel": "Command intents ('call','params','wipe','lock','unlock','alarm','recordAudio','sendCallLog',...) dispatched locally; results sent to cerberusapp.com/comm/*.php or by SMS",
+ "c2_endpoint": "https://www.cerberusapp.com/comm/s.php (command fetch) + SMS replies",
+ "obfuscation": false,
+ "confidence": 0.98,
+ "rationale": "The giant if/else on intent extras dispatches to wipe, wipeSD, lock, unlock, alarm, startEmergency, sendCallLog, recordAudio and more. This is a remote-control command dispatcher, the core of Cerberus."
+}

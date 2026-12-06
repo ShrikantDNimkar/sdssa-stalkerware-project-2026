@@ -1,0 +1,19 @@
+{
+ "id": "sample_01__global_iocs",
+ "sample": "sample_01",
+ "method": "hardcoded indicators (URLs, keys) found in DEX strings",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "sms",
+  "call_log",
+  "location",
+  "microphone",
+  "files",
+  "device_id"
+ ],
+ "exfil_channel": "HTTPS POST to https://letmespy.com/api/index.php (Apache HttpClient, BasicNameValuePair)",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.95,
+ "rationale": "The DEX hardcodes the vendor API base https://letmespy.com/api/ and index.php?v=, which the Sender class posts collected records to. The package pl.lidwin.letmespy, the SMS_RECEIVED/NEW_OUTGOING_CALL receivers and the broad permission set (READ_SMS, READ_CALL_LOG, RECORD_AUDIO, location) match commercial stalkerware, not a parental-control product."
+}

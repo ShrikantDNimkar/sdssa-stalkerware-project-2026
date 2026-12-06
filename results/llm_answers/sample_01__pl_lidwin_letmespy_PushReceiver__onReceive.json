@@ -1,0 +1,12 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_PushReceiver__onReceive",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/PushReceiver;->onReceive(Context,Intent)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [],
+ "exfil_channel": "C2DM/GCM push messages (com.google.android.c2dm.intent.RECEIVE) used as a remote command channel",
+ "c2_endpoint": "push (C2DM) -> triggers collection/sending actions",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "The manifest registers this receiver for c2dm.intent.RECEIVE with a custom permission; push is used to wake the app and trigger collection cycles remotely, a common stalkerware C2 pattern."
+}

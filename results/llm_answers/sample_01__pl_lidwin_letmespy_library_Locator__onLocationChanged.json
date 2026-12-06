@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_Locator__onLocationChanged",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/Locator;->onLocationChanged(Location)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "Location lat/long persisted via WriterSQL and sent by Sender.sendLoc to https://letmespy.com/api/",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.95,
+ "rationale": "onLocationChanged reads Location.getLatitude/getLongitude and stores them; Locator.getLocation registers requestLocationUpdates. Continuous GPS tracking is the core stalkerware feature here."
+}

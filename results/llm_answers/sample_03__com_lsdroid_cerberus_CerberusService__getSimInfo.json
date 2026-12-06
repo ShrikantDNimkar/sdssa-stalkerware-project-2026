@@ -1,0 +1,16 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_CerberusService__getSimInfo",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/CerberusService;->getSimInfo(String,boolean)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "sim_info",
+  "device_id",
+  "phone_number"
+ ],
+ "exfil_channel": "SIM serial, operator, line1 number, cell location collected and sent via SMS (sendMultipartTextMessage)",
+ "c2_endpoint": "SMS + cerberusapp.com",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "Reads TelephonyManager getSimSerialNumber/getLine1Number/getSubscriberId/getCellLocation/getNetworkOperator and exfiltrates by SMS. SIM/device identity theft is typical anti-theft stalkerware behaviour."
+}

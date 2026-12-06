@@ -1,0 +1,14 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_SmsReceiver__onReceive",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/SmsReceiver;->onReceive(Context,Intent)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "sms"
+ ],
+ "exfil_channel": "Incoming SMS parsed as commands ('##' prefix, split), abortBroadcast() hides them from the user; commands dispatched to CerberusService",
+ "c2_endpoint": "SMS command channel (hidden via abortBroadcast) + https://www.cerberusapp.com/comm/s.php",
+ "obfuscation": false,
+ "confidence": 0.98,
+ "rationale": "The disassembly shows abortBroadcast() first (the user never sees the command SMS), then pdus extraction and String.contains(\"##\")/split(\"##\") command parsing. Hidden SMS-based C2 is a definitive stalkerware indicator."
+}

@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_WriterSQL__getCalls",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getCalls()",
+ "verdict": "suspicious",
+ "collected_data": [
+  "call_log"
+ ],
+ "exfil_channel": "Queued call-log rows read back for upload to letmespy.com/api by Sender.sendCall",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "Same staging pattern for call records; pairs with CallOutIn.logCallLog which fills the table."
+}

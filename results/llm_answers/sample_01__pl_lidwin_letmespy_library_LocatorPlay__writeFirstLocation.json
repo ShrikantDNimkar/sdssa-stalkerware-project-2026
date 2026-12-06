@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_LocatorPlay__writeFirstLocation",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->writeFirstLocation()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "First-fix location written to the local DB for later upload to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.8,
+ "rationale": "Persists an initial GPS fix; consistent with the app reporting the device position as soon as it is available."
+}

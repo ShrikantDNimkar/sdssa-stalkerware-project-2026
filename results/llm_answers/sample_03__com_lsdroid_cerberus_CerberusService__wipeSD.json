@@ -1,0 +1,14 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_CerberusService__wipeSD",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/CerberusService;->wipeSD(String)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "files"
+ ],
+ "exfil_channel": "Wipes external storage (Environment.getExternalStorageDirectory) and confirms by SMS",
+ "c2_endpoint": "remote wipe command via SMS/C2",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "The method targets the external storage directory for deletion and acknowledges by SMS. Remote destructive commands are control-panel features, not user-facing ones."
+}

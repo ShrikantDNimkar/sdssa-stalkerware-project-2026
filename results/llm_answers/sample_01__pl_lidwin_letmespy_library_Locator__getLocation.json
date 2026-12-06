@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_Locator__getLocation",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/Locator;->getLocation()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "LocationManager.requestLocationUpdates with a pending intent; updates exfiltrated to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "The method calls LocationManager.requestLocationUpdates, establishing persistent location collection. ACCESS_FINE_LOCATION is declared in the manifest for exactly this."
+}

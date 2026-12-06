@@ -1,0 +1,14 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_BootReceiver__onReceive",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/BootReceiver;->onReceive(Context,Intent)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "On BOOT_COMPLETED restarts tracking (LocationManager.requestLocationUpdates) so surveillance survives reboots",
+ "c2_endpoint": "persistence via RECEIVE_BOOT_COMPLETED",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "The manifest registers this receiver for android.intent.action.BOOT_COMPLETED and it re-arms location updates. Self-restarting after reboot is a hallmark of stalkerware persistence."
+}

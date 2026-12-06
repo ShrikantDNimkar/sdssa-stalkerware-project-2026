@@ -1,0 +1,12 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_ConnectivityReceiver__onReceive",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/ConnectivityReceiver;->onReceive()",
+ "verdict": "suspicious",
+ "collected_data": [],
+ "exfil_channel": "Periodic connectivity check-in POST to https://www.cerberusapp.com/comm/ping.php",
+ "c2_endpoint": "https://www.cerberusapp.com/comm/ping.php",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "The receiver triggers a background thread that posts to ping.php whenever connectivity changes; a keep-alive/beacon to the C2."
+}

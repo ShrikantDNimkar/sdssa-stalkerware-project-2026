@@ -1,0 +1,12 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_C2DMReceiver__handleMessage",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/C2DMReceiver;->handleMessage()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [],
+ "exfil_channel": "Push (C2DM/GCM) messages fetched and dispatched as remote commands to CerberusService",
+ "c2_endpoint": "push channel -> cerberusapp.com",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "handleMessage processes c2dm push payloads and forwards command intents; combined with the SMS channel this gives the operator two C2 paths."
+}

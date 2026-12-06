@@ -1,0 +1,14 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_CerberusService__replyConnect",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/CerberusService;->replyConnect()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "Current location (lat/long/time/accuracy) posted as 'location' parameter to the vendor server",
+ "c2_endpoint": "https://www.cerberusapp.com/comm/",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "Sources Location.getLatitude/getLongitude/getTime flow into a BasicNameValuePair with the key 'location'; this is the periodic check-in of the device position."
+}

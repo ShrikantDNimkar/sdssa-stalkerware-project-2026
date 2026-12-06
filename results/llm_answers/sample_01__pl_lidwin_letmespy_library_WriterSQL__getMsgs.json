@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_WriterSQL__getMsgs",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getMsgs()",
+ "verdict": "suspicious",
+ "collected_data": [
+  "sms"
+ ],
+ "exfil_channel": "Reads queued SMS records from the local SQLite DB so Sender can POST them to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "The WriterSQL getters are the exfiltration staging area: collected rows are read back and passed to Sender.sendMsg. This confirms the local DB is a queue for the C2 upload."
+}

@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_SmsOut__querySMS",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/SmsOut;->querySMS()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "sms"
+ ],
+ "exfil_channel": "SMS content provider queried via ContentResolver/Cursor, stored locally, later exfiltrated to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.95,
+ "rationale": "The taint tracker shows ContentResolver.query -> Cursor.getInt/getString in the same method that persists messages via WriterSQL. Reading the SMS database wholesale is stalkerware behaviour, not normal app function."
+}

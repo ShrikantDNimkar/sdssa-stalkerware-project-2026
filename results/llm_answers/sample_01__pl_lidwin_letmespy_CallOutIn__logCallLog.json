@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_CallOutIn__logCallLog",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/CallOutIn;->logCallLog()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "call_log"
+ ],
+ "exfil_channel": "ContentResolver.query over the call-log provider, results stored and later sent to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.95,
+ "rationale": "The method queries the system call-log ContentProvider with a Cursor and reads columns (number, date, duration, type) via Cursor.getString/getInt. Bulk call-history harvesting requires READ_CALL_LOG, which the manifest requests."
+}

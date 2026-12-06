@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_SmsIn__onReceive",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/SmsIn;->onReceive(Context,Intent)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "sms"
+ ],
+ "exfil_channel": "SMS body+sender+timestamp written to local SQLite (WriterSQL.addMsg), later POSTed to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/index.php?v=",
+ "obfuscation": false,
+ "confidence": 0.97,
+ "rationale": "The receiver fires on android.provider.Telephony.SMS_RECEIVED, extracts the 'pdus' extra, rebuilds SmsMessage objects and stores getMessageBody()/getOriginatingAddress()/timestamp via WriterSQL.addMsg. Incoming SMS surveillance is a textbook stalkerware capability."
+}

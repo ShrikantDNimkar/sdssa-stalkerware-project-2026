@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_WriterSQL__getCall",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getCall()",
+ "verdict": "suspicious",
+ "collected_data": [
+  "call_log"
+ ],
+ "exfil_channel": "Single queued call row returned for sending",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.8,
+ "rationale": "Per-record getter for call-log rows in the Sender loop."
+}

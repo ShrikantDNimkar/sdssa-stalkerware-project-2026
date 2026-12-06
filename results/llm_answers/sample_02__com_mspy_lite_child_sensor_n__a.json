@@ -1,0 +1,15 @@
+{
+ "id": "sample_02__com_mspy_lite_child_sensor_n__a",
+ "sample": "sample_02",
+ "method": "Lcom/mspy/lite/child/sensor/n;->a(Cursor)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "sms",
+  "call_log"
+ ],
+ "exfil_channel": "Cursor over a content provider (SMS/call log) parsed into model objects stored in the local greenDAO DB, uploaded by DataSenderService via Retrofit2 to cp.mspyonline.com",
+ "c2_endpoint": "https://cp.mspyonline.com/",
+ "obfuscation": true,
+ "confidence": 0.9,
+ "rationale": "The taint flow shows Cursor.getColumnIndex/getInt/getLong/getString feeding Log.d and model construction. DataSenderService reads the SmsItemDao/CallItemDao DAOs and POSTs them with retrofit2 Call.execute(), confirming exfiltration."
+}

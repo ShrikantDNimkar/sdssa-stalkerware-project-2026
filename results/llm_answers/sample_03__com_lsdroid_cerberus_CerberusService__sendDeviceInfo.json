@@ -1,0 +1,16 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_CerberusService__sendDeviceInfo",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/CerberusService;->sendDeviceInfo()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "device_id",
+  "sim_info",
+  "location"
+ ],
+ "exfil_channel": "Device fingerprint (IMEI, SIM, model, location) uploaded to cerberusapp.com/comm/",
+ "c2_endpoint": "https://www.cerberusapp.com/comm/",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "Aggregates Utils.deviceId and SIM info and sends them; standard device-enrollment beacon of the control server."
+}

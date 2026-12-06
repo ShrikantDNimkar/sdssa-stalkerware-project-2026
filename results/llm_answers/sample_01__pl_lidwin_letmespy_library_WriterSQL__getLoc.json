@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_WriterSQL__getLoc",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getLoc()",
+ "verdict": "suspicious",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "Queued location rows read back for upload by Sender.sendLoc to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "Staging getter for GPS fixes; confirms location exfiltration path."
+}

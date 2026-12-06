@@ -1,0 +1,20 @@
+{
+ "id": "sample_02__global_iocs",
+ "sample": "sample_02",
+ "method": "hardcoded indicators (URLs, keys) found in DEX strings",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location",
+  "sms",
+  "call_log",
+  "contacts",
+  "installed_apps",
+  "device_id",
+  "sim_info"
+ ],
+ "exfil_channel": "Retrofit2 HTTPS upload to https://cp.mspyonline.com/ and https://pipe.thd.cc/play/",
+ "c2_endpoint": "https://cp.mspyonline.com/ (control panel), https://pipe.thd.cc/play/ (data pipe)",
+ "obfuscation": true,
+ "confidence": 0.9,
+ "rationale": "The app (com.mspy.lite) hardcodes its vendor control panel cp.mspyonline.com and a data pipe pipe.thd.cc/play. Combined with sensors for installed apps, SMS, calls, contacts, location and SIM identifiers, this is monitoring software; the 'lite/parent/child' packaging shows it is marketed as parental control but behaves like stalkerware on the child device."
+}

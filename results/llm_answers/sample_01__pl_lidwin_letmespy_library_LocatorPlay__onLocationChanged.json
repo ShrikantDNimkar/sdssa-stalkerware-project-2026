@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_LocatorPlay__onLocationChanged",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->onLocationChanged(Location)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location"
+ ],
+ "exfil_channel": "Location stored via WriterSQL, then uploaded to letmespy.com/api by Sender.sendLoc",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.85,
+ "rationale": "Second location listener variant; same pattern of reading getLatitude/getLongitude and persisting. Duplicated listeners suggest aggressive tracking."
+}

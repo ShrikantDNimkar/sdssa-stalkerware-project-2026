@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_Action__runRecord",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/Action;->runRecord(String)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "microphone"
+ ],
+ "exfil_channel": "MediaRecorder audio written to a file on external storage, later uploaded with Sender.sendFile to letmespy.com/api",
+ "c2_endpoint": "https://letmespy.com/api/index.php?v=",
+ "obfuscation": false,
+ "confidence": 0.95,
+ "rationale": "The method configures MediaRecorder (setAudioSource, start) and writes the recording to external storage. Ambient audio recording requires RECORD_AUDIO, which is declared in the manifest; combined with the upload endpoint this is covert surveillance."
+}

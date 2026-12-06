@@ -1,0 +1,20 @@
+{
+ "id": "sample_03__global_iocs",
+ "sample": "sample_03",
+ "method": "hardcoded indicators (URLs, keys) found in DEX strings",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "device_id",
+  "location",
+  "sms",
+  "call_log",
+  "camera",
+  "files",
+  "config"
+ ],
+ "exfil_channel": "HTTPS POST to https://www.cerberusapp.com/comm/*.php (login, ping, sendlocation, sendpicture, sendmessage, backupconf, ...) and SMS-based replies",
+ "c2_endpoint": "https://www.cerberusapp.com/comm/ + SMS command channel",
+ "obfuscation": false,
+ "confidence": 0.98,
+ "rationale": "Dozens of cerberusapp.com/comm/*.php endpoints plus SMS command strings ('##' prefix, LOCK/UNLOCK) show a full remote-control C2. The package com.lsdroid.cerberus with device-admin style permissions (WRITE_SECURE_SETTINGS, SYSTEM_ALERT_WINDOW, CALL_PHONE, SEND_SMS) is unambiguous stalkerware/anti-theft spyware."
+}

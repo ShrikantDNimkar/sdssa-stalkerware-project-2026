@@ -1,0 +1,14 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_WriterSQL__getMsg",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getMsg()",
+ "verdict": "suspicious",
+ "collected_data": [
+  "sms"
+ ],
+ "exfil_channel": "Single queued SMS row returned for sending",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.8,
+ "rationale": "Per-record getter used by the Sender loop; supports the queued-exfiltration model."
+}

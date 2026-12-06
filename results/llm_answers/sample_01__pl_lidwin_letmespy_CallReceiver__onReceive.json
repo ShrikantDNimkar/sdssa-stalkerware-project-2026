@@ -1,0 +1,15 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_CallReceiver__onReceive",
+ "sample": "sample_01",
+ "method": "Lpl/lidwin/letmespy/CallReceiver;->onReceive(Context,Intent)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "call_log",
+  "device_id"
+ ],
+ "exfil_channel": "call event extras read from the NEW_OUTGOING_CALL intent and forwarded to the Sender",
+ "c2_endpoint": "https://letmespy.com/api/",
+ "obfuscation": false,
+ "confidence": 0.9,
+ "rationale": "The receiver is registered for android.intent.action.NEW_OUTGOING_CALL with PROCESS_OUTGOING_CALLS permission; it reads Intent extras (number, duration) and records outgoing calls. This monitors calls without the user's knowledge."
+}

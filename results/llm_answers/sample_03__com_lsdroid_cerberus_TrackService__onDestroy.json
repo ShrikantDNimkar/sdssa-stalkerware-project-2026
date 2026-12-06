@@ -1,0 +1,15 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_TrackService__onDestroy",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/TrackService;->onDestroy()",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "location",
+  "address"
+ ],
+ "exfil_channel": "Location lat/long + geocoded address sent by SmsManager.sendMultipartTextMessage with a maps.google.com/maps?q=loc: link",
+ "c2_endpoint": "SMS exfiltration of location (and https://www.cerberusapp.com/comm/sendlocation.php from TrackService$5)",
+ "obfuscation": false,
+ "confidence": 0.97,
+ "rationale": "The taint tracker caught Location.getLatitude/getLongitude and Address.getAddressLine flowing into SmsManager.sendMultipartTextMessage, with the string ' http://maps.google.com/maps?q=loc:'. Location exfiltration over SMS is confirmed statically."
+}

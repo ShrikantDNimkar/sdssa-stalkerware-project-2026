@@ -1,0 +1,15 @@
+{
+ "id": "sample_03__com_lsdroid_cerberus_BillingService__onStartCommand",
+ "sample": "sample_03",
+ "method": "Lcom/lsdroid/cerberus/BillingService;->onStartCommand(Intent,int,int)",
+ "verdict": "stalkerware_behavior",
+ "collected_data": [
+  "device_id",
+  "sim_info"
+ ],
+ "exfil_channel": "TelephonyManager.getDeviceId (IMEI) put into BasicNameValuePair and POSTed to https://www.cerberusapp.com/comm/getnon.php",
+ "c2_endpoint": "https://www.cerberusapp.com/comm/getnon.php",
+ "obfuscation": false,
+ "confidence": 0.95,
+ "rationale": "The flow deviceId -> BasicNameValuePair -> HttpPost execute is explicit in the disassembly. Sending the IMEI to the vendor server fingerprints the device to the controller."
+}
