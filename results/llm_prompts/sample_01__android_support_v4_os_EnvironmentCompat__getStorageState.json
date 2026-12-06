@@ -1,0 +1,46 @@
+{
+ "id": "sample_01__android_support_v4_os_EnvironmentCompat__getStorageState",
+ "sample": "sample_01",
+ "class": "Landroid/support/v4/os/EnvironmentCompat;",
+ "method": "Landroid/support/v4/os/EnvironmentCompat;->getStorageState(Ljava/io/File;)Ljava/lang/String;",
+ "indicators": {
+  "sources": [
+   "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;"
+  ],
+  "sinks": [
+   "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I"
+  ],
+  "flows": [],
+  "urls": [
+   "http://googleads.g.doubleclick.net",
+   "http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js)",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/lib/com.google.android.gms.plus",
+   "http://www.google.com",
+   "https://letmespy.com/api/",
+   "https://letmespy.com/api/index.php?v=",
+   "https://www.googleapis.com/auth/appstate",
+   "https://www.googleapis.com/auth/games",
+   "https://www.googleapis.com/auth/games.firstparty",
+   "https://www.googleapis.com/auth/plus.login",
+   "https://www.googleapis.com/auth/plus.me"
+  ],
+  "hosts": [
+   "doubleclick.net",
+   "googleads.g.doubleclick.net",
+   "googleadservices.com",
+   "googlesyndication.com",
+   "mobileads.google.com",
+   "popupLocationInfo.top"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x9 Landroid/support/v4/os/EnvironmentCompat;->getStorageState(Ljava/io/File;)Ljava/lang/String;\n    .registers 8\n    0000: binop-60               0046\n    0002: const/16               0013\n    0004: if-34                  0007\n    0006: invoke-static          096c 0007  # Landroid/support/v4/os/EnvironmentCompatKitKat;->getStorageState(Ljava/io/File;)Ljava/lang/String;\n    0009: move-result-object     \n    000a: return-object          \n    000b: invoke-virtual         35b2 0007  # Ljava/io/File;->getCanonicalPath()Ljava/lang/String;\n    000e: move-result-object     \n    000f: invoke-static          0281 0000  # Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;\n    0012: move-result-object     \n    0013: invoke-virtual         35b2 0004  # Ljava/io/File;->getCanonicalPath()Ljava/lang/String;\n    0016: move-result-object     \n    0017: invoke-virtual         365f 0001  # Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n    001a: move-result            \n    001b: ifz-38                 0020\n    001d: invoke-static          0282 0000  # Landroid/os/Environment;->getExternalStorageState()Ljava/lang/String;\n    0020: move-result-object     \n    0021: goto                   020d\n    0023: const-string           0503  # \"EnvironmentCompat\"\n    0025: new-instance           0778\n    0027: invoke-direct          366b 0005  # Ljava/lang/StringBuilder;-><init>()V\n    002a: const-string           0572  # \"Failed to resolve canonical path: \"\n    002c: invoke-virtual         3676 0065  # Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n    002f: move-result-object     \n    0030: invoke-virtual         3675 0025  # Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;\n    0033: move-result-object     \n    0034: invoke-virtual         367b 0005  # Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n    0037: move-result-object     \n    0038: invoke-static          164b 0054  # Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I\n    003b: const-string           321d  # \"unknown\"\n    003d: goto                   000b\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_01\nMethod: Landroid/support/v4/os/EnvironmentCompat;->getStorageState(Ljava/io/File;)Ljava/lang/String;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;\"\n ],\n \"sinks\": [\n  \"Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I\"\n ],\n \"flows\": [],\n \"urls\": [\n  \"http://googleads.g.doubleclick.net\",\n  \"http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js)\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/lib/com.google.android.gms.plus\",\n  \"http://www.google.com\",\n  \"https://letmespy.com/api/\",\n  \"https://letmespy.com/api/index.php?v=\",\n  \"https://www.googleapis.com/auth/appstate\",\n  \"https://www.googleapis.com/auth/games\",\n  \"https://www.googleapis.com/auth/games.firstparty\",\n  \"https://www.googleapis.com/auth/plus.login\",\n  \"https://www.googleapis.com/auth/plus.me\"\n ],\n \"hosts\": [\n  \"doubleclick.net\",\n  \"googleads.g.doubleclick.net\",\n  \"googleadservices.com\",\n  \"googlesyndication.com\",\n  \"mobileads.google.com\",\n  \"popupLocationInfo.top\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x9 Landroid/support/v4/os/EnvironmentCompat;->getStorageState(Ljava/io/File;)Ljava/lang/String;\n    .registers 8\n    0000: binop-60               0046\n    0002: const/16               0013\n    0004: if-34                  0007\n    0006: invoke-static          096c 0007  # Landroid/support/v4/os/EnvironmentCompatKitKat;->getStorageState(Ljava/io/File;)Ljava/lang/String;\n    0009: move-result-object     \n    000a: return-object          \n    000b: invoke-virtual         35b2 0007  # Ljava/io/File;->getCanonicalPath()Ljava/lang/String;\n    000e: move-result-object     \n    000f: invoke-static          0281 0000  # Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;\n    0012: move-result-object     \n    0013: invoke-virtual         35b2 0004  # Ljava/io/File;->getCanonicalPath()Ljava/lang/String;\n    0016: move-result-object     \n    0017: invoke-virtual         365f 0001  # Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n    001a: move-result            \n    001b: ifz-38                 0020\n    001d: invoke-static          0282 0000  # Landroid/os/Environment;->getExternalStorageState()Ljava/lang/String;\n    0020: move-result-object     \n    0021: goto                   020d\n    0023: const-string           0503  # \"EnvironmentCompat\"\n    0025: new-instance           0778\n    0027: invoke-direct          366b 0005  # Ljava/lang/StringBuilder;-><init>()V\n    002a: const-string           0572  # \"Failed to resolve canonical path: \"\n    002c: invoke-virtual         3676 0065  # Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n    002f: move-result-object     \n    0030: invoke-virtual         3675 0025  # Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;\n    0033: move-result-object     \n    0034: invoke-virtual         367b 0005  # Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n    0037: move-result-object     \n    0038: invoke-static          164b 0054  # Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I\n    003b: const-string           321d  # \"unknown\"\n    003d: goto                   000b\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

@@ -1,0 +1,41 @@
+{
+ "id": "sample_02__android_support_v4_b_au__b",
+ "sample": "sample_02",
+ "class": "Landroid/support/v4/b/au;",
+ "method": "Landroid/support/v4/b/au;->b(Landroid/content/Context;)Ljava/util/Set;",
+ "indicators": {
+  "sources": [
+   "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x10008 Landroid/support/v4/b/au;-><clinit>()V\n    .registers 2\n    0000: new-instance           0fe8\n    0002: invoke-direct          6c40 0000  # Ljava/lang/Object;-><init>()V\n    0005: binop-69               0b11\n    0007: new-instance           106f\n    0009: invoke-direct          6e43 0000  # Ljava/util/HashSet;-><init>()V\n    000c: binop-69               0b13\n    000e: new-instance           0fe8\n    0010: invoke-direct          6c40 0000  # Ljava/lang/Object;-><init>()V\n    0013: binop-69               0b16\n    0015: invoke-static          10fe 0000  # Landroid/support/v4/f/c;->a()Z\n    0018: move-result            \n    0019: ifz-38                 0012\n    001b: new-instance           0215\n    001d: invoke-direct          0cec 0000  # Landroid/support/v4/b/au$c;-><init>()V\n    0020: binop-69               0b18\n    0022: binop-62               0b18\n    0024: invoke-interface       0ce9 0000  # Landroid/support/v4/b/au$b;->a()I\n    0027: move-result            \n    0028: binop-67               0b10\n    002a: return-void            \n    002b: binop-60               0075\n    002d: const/16               0013\n    002f: if-34                  000a\n    0031: new-instance           0218\n    0033: invoke-direct          0cf3 0000  # Landroid/support/v4/b/au$f;-><init>()V\n    0036: binop-69               0b18\n    0038: goto                   0060\n    003a: invoke-super/range     0113 000e  # Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;\n    003d: if-34                  000a\n    003f: new-instance           0217\n    0041: invoke-direct          0cf1 0000  # Landroid/support/v4/b/au$e;-><init>()V\n    0044: binop-69               0b18\n    0046: goto                   0022\n    0048: const-wide/16          1070\n    004a: op-ed                  \n    004b: nop                    \n    004c: binop-69               0b18\n    004e: goto                   0000\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Landroid/support/v4/b/au;->b(Landroid/content/Context;)Ljava/util/Set;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x10008 Landroid/support/v4/b/au;-><clinit>()V\n    .registers 2\n    0000: new-instance           0fe8\n    0002: invoke-direct          6c40 0000  # Ljava/lang/Object;-><init>()V\n    0005: binop-69               0b11\n    0007: new-instance           106f\n    0009: invoke-direct          6e43 0000  # Ljava/util/HashSet;-><init>()V\n    000c: binop-69               0b13\n    000e: new-instance           0fe8\n    0010: invoke-direct          6c40 0000  # Ljava/lang/Object;-><init>()V\n    0013: binop-69               0b16\n    0015: invoke-static          10fe 0000  # Landroid/support/v4/f/c;->a()Z\n    0018: move-result            \n    0019: ifz-38                 0012\n    001b: new-instance           0215\n    001d: invoke-direct          0cec 0000  # Landroid/support/v4/b/au$c;-><init>()V\n    0020: binop-69               0b18\n    0022: binop-62               0b18\n    0024: invoke-interface       0ce9 0000  # Landroid/support/v4/b/au$b;->a()I\n    0027: move-result            \n    0028: binop-67               0b10\n    002a: return-void            \n    002b: binop-60               0075\n    002d: const/16               0013\n    002f: if-34                  000a\n    0031: new-instance           0218\n    0033: invoke-direct          0cf3 0000  # Landroid/support/v4/b/au$f;-><init>()V\n    0036: binop-69               0b18\n    0038: goto                   0060\n    003a: invoke-super/range     0113 000e  # Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;\n    003d: if-34                  000a\n    003f: new-instance           0217\n    0041: invoke-direct          0cf1 0000  # Landroid/support/v4/b/au$e;-><init>()V\n    0044: binop-69               0b18\n    0046: goto                   0022\n    0048: const-wide/16          1070\n    004a: op-ed                  \n    004b: nop                    \n    004c: binop-69               0b18\n    004e: goto                   0000\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

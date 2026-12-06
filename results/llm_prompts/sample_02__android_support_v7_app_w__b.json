@@ -1,0 +1,41 @@
+{
+ "id": "sample_02__android_support_v7_app_w__b",
+ "sample": "sample_02",
+ "class": "Landroid/support/v7/app/w;",
+ "method": "Landroid/support/v7/app/w;->b()Landroid/location/Location;",
+ "indicators": {
+  "sources": [
+   "Landroid/location/Location;->getTime()J"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x2 Landroid/support/v7/app/w;->b()Landroid/location/Location;\n    .registers 7\n    0000: const/4                \n    0001: binop-54               14ff\n    0003: const-string           30a5  # \"android.permission.ACCESS_COARSE_LOCATION\"\n    0005: invoke-static          10a0 0020  # Landroid/support/v4/content/k;->a(Landroid/content/Context; Ljava/lang/String;)I\n    0008: move-result            \n    0009: ifz-39                 0030\n    000b: const-string           3db3  # \"network\"\n    000d: invoke-direct          1c89 0006  # Landroid/support/v7/app/w;->a(Ljava/lang/String;)Landroid/location/Location;\n    0010: move-result-object     \n    0011: binop-54               14ff\n    0013: const-string           30a6  # \"android.permission.ACCESS_FINE_LOCATION\"\n    0015: invoke-static          10a0 0032  # Landroid/support/v4/content/k;->a(Landroid/content/Context; Ljava/lang/String;)I\n    0018: move-result            \n    0019: ifz-39                 0008\n    001b: const-string           3a36  # \"gps\"\n    001d: invoke-direct          1c89 0016  # Landroid/support/v7/app/w;->a(Ljava/lang/String;)Landroid/location/Location;\n    0020: move-result-object     \n    0021: ifz-38                 0012\n    0023: ifz-38                 0010\n    0025: invoke-virtual         03c0 0001  # Landroid/location/Location;->getTime()J\n    0028: move-result-wide       \n    0029: invoke-virtual         03c0 0000  # Landroid/location/Location;->getTime()J\n    002c: move-result-wide       \n    002d: cmp-31                 0402\n    002f: ifz-3d                 0003\n    0031: move-object            \n    0032: return-object          \n    0033: ifz-38                 0004\n    0035: move-object            \n    0036: goto                   0107\n    0038: goto                   1007\n    003a: goto                   0000\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Landroid/support/v7/app/w;->b()Landroid/location/Location;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/location/Location;->getTime()J\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x2 Landroid/support/v7/app/w;->b()Landroid/location/Location;\n    .registers 7\n    0000: const/4                \n    0001: binop-54               14ff\n    0003: const-string           30a5  # \"android.permission.ACCESS_COARSE_LOCATION\"\n    0005: invoke-static          10a0 0020  # Landroid/support/v4/content/k;->a(Landroid/content/Context; Ljava/lang/String;)I\n    0008: move-result            \n    0009: ifz-39                 0030\n    000b: const-string           3db3  # \"network\"\n    000d: invoke-direct          1c89 0006  # Landroid/support/v7/app/w;->a(Ljava/lang/String;)Landroid/location/Location;\n    0010: move-result-object     \n    0011: binop-54               14ff\n    0013: const-string           30a6  # \"android.permission.ACCESS_FINE_LOCATION\"\n    0015: invoke-static          10a0 0032  # Landroid/support/v4/content/k;->a(Landroid/content/Context; Ljava/lang/String;)I\n    0018: move-result            \n    0019: ifz-39                 0008\n    001b: const-string           3a36  # \"gps\"\n    001d: invoke-direct          1c89 0016  # Landroid/support/v7/app/w;->a(Ljava/lang/String;)Landroid/location/Location;\n    0020: move-result-object     \n    0021: ifz-38                 0012\n    0023: ifz-38                 0010\n    0025: invoke-virtual         03c0 0001  # Landroid/location/Location;->getTime()J\n    0028: move-result-wide       \n    0029: invoke-virtual         03c0 0000  # Landroid/location/Location;->getTime()J\n    002c: move-result-wide       \n    002d: cmp-31                 0402\n    002f: ifz-3d                 0003\n    0031: move-object            \n    0032: return-object          \n    0033: ifz-38                 0004\n    0035: move-object            \n    0036: goto                   0107\n    0038: goto                   1007\n    003a: goto                   0000\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

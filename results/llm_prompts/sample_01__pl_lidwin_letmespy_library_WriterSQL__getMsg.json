@@ -1,0 +1,45 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_WriterSQL__getMsg",
+ "sample": "sample_01",
+ "class": "Lpl/lidwin/letmespy/library/WriterSQL;",
+ "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getMsg()Lpl/lidwin/letmespy/library/Msg;",
+ "indicators": {
+  "sources": [
+   "Landroid/database/Cursor;->getInt(I)I",
+   "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://googleads.g.doubleclick.net",
+   "http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js)",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/lib/com.google.android.gms.plus",
+   "http://www.google.com",
+   "https://letmespy.com/api/",
+   "https://letmespy.com/api/index.php?v=",
+   "https://www.googleapis.com/auth/appstate",
+   "https://www.googleapis.com/auth/games",
+   "https://www.googleapis.com/auth/games.firstparty",
+   "https://www.googleapis.com/auth/plus.login",
+   "https://www.googleapis.com/auth/plus.me"
+  ],
+  "hosts": [
+   "doubleclick.net",
+   "googleads.g.doubleclick.net",
+   "googleadservices.com",
+   "googlesyndication.com",
+   "mobileads.google.com",
+   "popupLocationInfo.top"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x1 Lpl/lidwin/letmespy/library/WriterSQL;->getMsg()Lpl/lidwin/letmespy/library/Msg;\n    .registers 6\n    0000: new-instance           0823\n    0002: invoke-direct          38c4 0002  # Lpl/lidwin/letmespy/library/Msg;-><init>()V\n    0005: const-string           124d  # \"SELECT  * FROM msg\"\n    0007: invoke-virtual         3919 0005  # Lpl/lidwin/letmespy/library/WriterSQL;->getReadableDatabase()Landroid/database/sqlite/SQLiteDatabase;\n    000a: move-result-object     \n    000b: const/4                \n    000c: invoke-virtual         01af 0431  # Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String; [Ljava/lang/String;)Landroid/database/Cursor;\n    000f: move-result-object     \n    0010: invoke-interface       0186 0000  # Landroid/database/Cursor;->getCount()I\n    0013: move-result            \n    0014: ifz-3d                 002c\n    0016: invoke-interface       018b 0000  # Landroid/database/Cursor;->moveToFirst()Z\n    0019: const/4                \n    001a: invoke-interface       0187 0040  # Landroid/database/Cursor;->getInt(I)I\n    001d: move-result            \n    001e: invoke-static          3621 0004  # Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n    0021: move-result-object     \n    0022: binop-5b               1120\n    0024: const/4                \n    0025: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    0028: move-result-object     \n    0029: binop-5b               1122\n    002b: const/4                \n    002c: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    002f: move-result-object     \n    0030: binop-5b               1121\n    0032: const/4                \n    0033: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    0036: move-result-object     \n    0037: binop-5b               1123\n    0039: const/4                \n    003a: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    003d: move-result-object     \n    003e: binop-5b               1124\n    0040: invoke-interface       0183 0000  # Landroid/database/Cursor;->close()V\n    0043: invoke-virtual         01ab 0001  # Landroid/database/sqlite/SQLiteDatabase;->close()V\n    0046: return-object          \n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_01\nMethod: Lpl/lidwin/letmespy/library/WriterSQL;->getMsg()Lpl/lidwin/letmespy/library/Msg;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/database/Cursor;->getInt(I)I\",\n  \"Landroid/database/Cursor;->getString(I)Ljava/lang/String;\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://googleads.g.doubleclick.net\",\n  \"http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js)\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/lib/com.google.android.gms.plus\",\n  \"http://www.google.com\",\n  \"https://letmespy.com/api/\",\n  \"https://letmespy.com/api/index.php?v=\",\n  \"https://www.googleapis.com/auth/appstate\",\n  \"https://www.googleapis.com/auth/games\",\n  \"https://www.googleapis.com/auth/games.firstparty\",\n  \"https://www.googleapis.com/auth/plus.login\",\n  \"https://www.googleapis.com/auth/plus.me\"\n ],\n \"hosts\": [\n  \"doubleclick.net\",\n  \"googleads.g.doubleclick.net\",\n  \"googleadservices.com\",\n  \"googlesyndication.com\",\n  \"mobileads.google.com\",\n  \"popupLocationInfo.top\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x1 Lpl/lidwin/letmespy/library/WriterSQL;->getMsg()Lpl/lidwin/letmespy/library/Msg;\n    .registers 6\n    0000: new-instance           0823\n    0002: invoke-direct          38c4 0002  # Lpl/lidwin/letmespy/library/Msg;-><init>()V\n    0005: const-string           124d  # \"SELECT  * FROM msg\"\n    0007: invoke-virtual         3919 0005  # Lpl/lidwin/letmespy/library/WriterSQL;->getReadableDatabase()Landroid/database/sqlite/SQLiteDatabase;\n    000a: move-result-object     \n    000b: const/4                \n    000c: invoke-virtual         01af 0431  # Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String; [Ljava/lang/String;)Landroid/database/Cursor;\n    000f: move-result-object     \n    0010: invoke-interface       0186 0000  # Landroid/database/Cursor;->getCount()I\n    0013: move-result            \n    0014: ifz-3d                 002c\n    0016: invoke-interface       018b 0000  # Landroid/database/Cursor;->moveToFirst()Z\n    0019: const/4                \n    001a: invoke-interface       0187 0040  # Landroid/database/Cursor;->getInt(I)I\n    001d: move-result            \n    001e: invoke-static          3621 0004  # Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n    0021: move-result-object     \n    0022: binop-5b               1120\n    0024: const/4                \n    0025: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    0028: move-result-object     \n    0029: binop-5b               1122\n    002b: const/4                \n    002c: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    002f: move-result-object     \n    0030: binop-5b               1121\n    0032: const/4                \n    0033: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    0036: move-result-object     \n    0037: binop-5b               1123\n    0039: const/4                \n    003a: invoke-interface       0189 0040  # Landroid/database/Cursor;->getString(I)Ljava/lang/String;\n    003d: move-result-object     \n    003e: binop-5b               1124\n    0040: invoke-interface       0183 0000  # Landroid/database/Cursor;->close()V\n    0043: invoke-virtual         01ab 0001  # Landroid/database/sqlite/SQLiteDatabase;->close()V\n    0046: return-object          \n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

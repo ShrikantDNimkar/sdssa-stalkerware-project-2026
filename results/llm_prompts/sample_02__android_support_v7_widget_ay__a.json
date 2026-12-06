@@ -1,0 +1,41 @@
+{
+ "id": "sample_02__android_support_v7_widget_ay__a",
+ "sample": "sample_02",
+ "class": "Landroid/support/v7/widget/ay;",
+ "method": "Landroid/support/v7/widget/ay;->a(Landroid/view/View; Landroid/content/Context; Landroid/database/Cursor;)V",
+ "indicators": {
+  "sources": [
+   "Landroid/database/Cursor;->getInt(I)I"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x10001 Landroid/support/v7/widget/ay;-><init>(Landroid/content/Context;Landroid/support/v7/widget/SearchView;Landroid/app/SearchableInfo;Ljava/util/WeakHashMap;)V\n    .registers 9\n    0000: const/4                \n    0001: const/4                \n    0002: invoke-virtual         2576 0006  # Landroid/support/v7/widget/SearchView;->getSuggestionRowLayout()I\n    0005: move-result            \n    0006: const/4                \n    0007: invoke-direct          1a2e 1054  # Landroid/support/v4/widget/u;-><init>(Landroid/content/Context; I Landroid/database/Cursor; Z)V\n    000a: const/4                \n    000b: binop-5c               19d0\n    000d: binop-59               19d1\n    000f: binop-59               19d3\n    0011: binop-59               19d4\n    0013: binop-59               19d5\n    0015: binop-59               19d6\n    0017: binop-59               19d7\n    0019: binop-59               19d8\n    001b: binop-54               19c9\n    001d: const-string           41a0  # \"search\"\n    001f: invoke-virtual         013d 0010  # Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;\n    0022: move-result-object     \n    0023: check-cast             0039\n    0025: binop-5b               19ca\n    0027: binop-5b               19cb\n    0029: binop-5b               19cc\n    002b: invoke-virtual         2575 0006  # Landroid/support/v7/widget/SearchView;->getSuggestionCommitIconResId()I\n    002e: move-result            \n    002f: binop-59               19cf\n    0031: binop-5b               19cd\n    0033: binop-5b               19ce\n    0035: return-void            \n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Landroid/support/v7/widget/ay;->a(Landroid/view/View; Landroid/content/Context; Landroid/database/Cursor;)V\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/database/Cursor;->getInt(I)I\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x10001 Landroid/support/v7/widget/ay;-><init>(Landroid/content/Context;Landroid/support/v7/widget/SearchView;Landroid/app/SearchableInfo;Ljava/util/WeakHashMap;)V\n    .registers 9\n    0000: const/4                \n    0001: const/4                \n    0002: invoke-virtual         2576 0006  # Landroid/support/v7/widget/SearchView;->getSuggestionRowLayout()I\n    0005: move-result            \n    0006: const/4                \n    0007: invoke-direct          1a2e 1054  # Landroid/support/v4/widget/u;-><init>(Landroid/content/Context; I Landroid/database/Cursor; Z)V\n    000a: const/4                \n    000b: binop-5c               19d0\n    000d: binop-59               19d1\n    000f: binop-59               19d3\n    0011: binop-59               19d4\n    0013: binop-59               19d5\n    0015: binop-59               19d6\n    0017: binop-59               19d7\n    0019: binop-59               19d8\n    001b: binop-54               19c9\n    001d: const-string           41a0  # \"search\"\n    001f: invoke-virtual         013d 0010  # Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;\n    0022: move-result-object     \n    0023: check-cast             0039\n    0025: binop-5b               19ca\n    0027: binop-5b               19cb\n    0029: binop-5b               19cc\n    002b: invoke-virtual         2575 0006  # Landroid/support/v7/widget/SearchView;->getSuggestionCommitIconResId()I\n    002e: move-result            \n    002f: binop-59               19cf\n    0031: binop-5b               19cd\n    0033: binop-5b               19ce\n    0035: return-void            \n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

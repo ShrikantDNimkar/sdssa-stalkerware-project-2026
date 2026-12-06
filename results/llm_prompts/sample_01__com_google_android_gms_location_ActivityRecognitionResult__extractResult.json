@@ -1,0 +1,44 @@
+{
+ "id": "sample_01__com_google_android_gms_location_ActivityRecognitionResult__extractResult",
+ "sample": "sample_01",
+ "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+ "method": "Lcom/google/android/gms/location/ActivityRecognitionResult;->extractResult(Landroid/content/Intent;)Lcom/google/android/gms/location/ActivityRecognitionResult;",
+ "indicators": {
+  "sources": [
+   "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://googleads.g.doubleclick.net",
+   "http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js)",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/lib/com.google.android.gms.plus",
+   "http://www.google.com",
+   "https://letmespy.com/api/",
+   "https://letmespy.com/api/index.php?v=",
+   "https://www.googleapis.com/auth/appstate",
+   "https://www.googleapis.com/auth/games",
+   "https://www.googleapis.com/auth/games.firstparty",
+   "https://www.googleapis.com/auth/plus.login",
+   "https://www.googleapis.com/auth/plus.me"
+  ],
+  "hosts": [
+   "doubleclick.net",
+   "googleads.g.doubleclick.net",
+   "googleadservices.com",
+   "googlesyndication.com",
+   "mobileads.google.com",
+   "popupLocationInfo.top"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x9 Lcom/google/android/gms/location/ActivityRecognitionResult;->extractResult(Landroid/content/Intent;)Lcom/google/android/gms/location/ActivityRecognitionResult;\n    .registers 3\n    0000: invoke-static          2c23 0002  # Lcom/google/android/gms/location/ActivityRecognitionResult;->hasResult(Landroid/content/Intent;)Z\n    0003: move-result            \n    0004: ifz-39                 0004\n    0006: const/4                \n    0007: return-object          \n    0008: invoke-virtual         011b 0002  # Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\n    000b: move-result-object     \n    000c: const-string           19cc  # \"com.google.android.location.internal.EXTRA_ACTIVITY_RESULT\"\n    000e: invoke-virtual         025e 0010  # Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;\n    0011: move-result-object     \n    0012: check-cast             061d\n    0014: goto                   0000\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_01\nMethod: Lcom/google/android/gms/location/ActivityRecognitionResult;->extractResult(Landroid/content/Intent;)Lcom/google/android/gms/location/ActivityRecognitionResult;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://googleads.g.doubleclick.net\",\n  \"http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js)\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/lib/com.google.android.gms.plus\",\n  \"http://www.google.com\",\n  \"https://letmespy.com/api/\",\n  \"https://letmespy.com/api/index.php?v=\",\n  \"https://www.googleapis.com/auth/appstate\",\n  \"https://www.googleapis.com/auth/games\",\n  \"https://www.googleapis.com/auth/games.firstparty\",\n  \"https://www.googleapis.com/auth/plus.login\",\n  \"https://www.googleapis.com/auth/plus.me\"\n ],\n \"hosts\": [\n  \"doubleclick.net\",\n  \"googleads.g.doubleclick.net\",\n  \"googleadservices.com\",\n  \"googlesyndication.com\",\n  \"mobileads.google.com\",\n  \"popupLocationInfo.top\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x9 Lcom/google/android/gms/location/ActivityRecognitionResult;->extractResult(Landroid/content/Intent;)Lcom/google/android/gms/location/ActivityRecognitionResult;\n    .registers 3\n    0000: invoke-static          2c23 0002  # Lcom/google/android/gms/location/ActivityRecognitionResult;->hasResult(Landroid/content/Intent;)Z\n    0003: move-result            \n    0004: ifz-39                 0004\n    0006: const/4                \n    0007: return-object          \n    0008: invoke-virtual         011b 0002  # Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\n    000b: move-result-object     \n    000c: const-string           19cc  # \"com.google.android.location.internal.EXTRA_ACTIVITY_RESULT\"\n    000e: invoke-virtual         025e 0010  # Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;\n    0011: move-result-object     \n    0012: check-cast             061d\n    0014: goto                   0000\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

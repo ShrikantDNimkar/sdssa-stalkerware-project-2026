@@ -1,0 +1,47 @@
+{
+ "id": "sample_01__pl_lidwin_letmespy_library_LocatorPlay__onLocationChanged",
+ "sample": "sample_01",
+ "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+ "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->onLocationChanged(Landroid/location/Location;)V",
+ "indicators": {
+  "sources": [
+   "Landroid/location/Location;->getLatitude()D",
+   "Landroid/location/Location;->getLongitude()D"
+  ],
+  "sinks": [
+   "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+  ],
+  "flows": [],
+  "urls": [
+   "http://googleads.g.doubleclick.net",
+   "http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js)",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/lib/com.google.android.gms.plus",
+   "http://www.google.com",
+   "https://letmespy.com/api/",
+   "https://letmespy.com/api/index.php?v=",
+   "https://www.googleapis.com/auth/appstate",
+   "https://www.googleapis.com/auth/games",
+   "https://www.googleapis.com/auth/games.firstparty",
+   "https://www.googleapis.com/auth/plus.login",
+   "https://www.googleapis.com/auth/plus.me"
+  ],
+  "hosts": [
+   "doubleclick.net",
+   "googleads.g.doubleclick.net",
+   "googleadservices.com",
+   "googlesyndication.com",
+   "mobileads.google.com",
+   "popupLocationInfo.top"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x1 Lpl/lidwin/letmespy/library/LocatorPlay;->onLocationChanged(Landroid/location/Location;)V\n    .registers 6\n    0000: const/4                \n    0001: binop-54               111f\n    0003: invoke-virtual         38fb 0001  # Lpl/lidwin/letmespy/library/UserFunctions;->isCollectPhone()Z\n    0006: move-result            \n    0007: ifz-39                 0003\n    0009: return-void            \n    000a: binop-54               111a\n    000c: ifz-39                 003c\n    000e: binop-5b               111a\n    0010: const/4                \n    0011: ifz-38                 fff8\n    0013: const-string           24c5  # \"locplay\"\n    0015: const-string           153d  # \"Zapisuje lokalizacje\"\n    0017: invoke-static          1643 0021  # Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\n    001a: new-instance           0778\n    001c: invoke-direct          366b 0001  # Ljava/lang/StringBuilder;-><init>()V\n    001f: invoke-virtual         0203 0005  # Landroid/location/Location;->getLatitude()D\n    0022: move-result-wide       \n    0023: invoke-virtual         366f 0321  # Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;\n    0026: move-result-object     \n    0027: invoke-virtual         367b 0001  # Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n    002a: move-result-object     \n    002b: binop-5b               111b\n    002d: new-instance           0778\n    002f: invoke-direct          366b 0001  # Ljava/lang/StringBuilder;-><init>()V\n    0032: invoke-virtual         0204 0005  # Landroid/location/Location;->getLongitude()D\n    0035: move-result-wide       \n    0036: invoke-virtual         366f 0321  # Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;\n    0039: move-result-object     \n    003a: invoke-virtual         367b 0001  # Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n    003d: move-result-object     \n    003e: binop-5b               111c\n    0040: binop-54               111b\n    0042: binop-54               111c\n    0044: invoke-direct          38b9 0214  # Lpl/lidwin/letmespy/library/LocatorPlay;->WriteLocation(Ljava/lang/String; Ljava/lang/String;)V\n    0047: goto                   4154\n    0049: const-string           206e  # \"getStorageIntDir\"\n    004b: move                   \n    004c: const/high16           010a\n    004e: const/high16           4248\n    0050: cmp-2d                 0201\n    0052: ifz-3d                 ffbf\n    0054: binop-5b               111a\n    0056: const/4                \n    0057: goto                   0002\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_01\nMethod: Lpl/lidwin/letmespy/library/LocatorPlay;->onLocationChanged(Landroid/location/Location;)V\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/location/Location;->getLatitude()D\",\n  \"Landroid/location/Location;->getLongitude()D\"\n ],\n \"sinks\": [\n  \"Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"\n ],\n \"flows\": [],\n \"urls\": [\n  \"http://googleads.g.doubleclick.net\",\n  \"http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js)\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/lib/com.google.android.gms.plus\",\n  \"http://www.google.com\",\n  \"https://letmespy.com/api/\",\n  \"https://letmespy.com/api/index.php?v=\",\n  \"https://www.googleapis.com/auth/appstate\",\n  \"https://www.googleapis.com/auth/games\",\n  \"https://www.googleapis.com/auth/games.firstparty\",\n  \"https://www.googleapis.com/auth/plus.login\",\n  \"https://www.googleapis.com/auth/plus.me\"\n ],\n \"hosts\": [\n  \"doubleclick.net\",\n  \"googleads.g.doubleclick.net\",\n  \"googleadservices.com\",\n  \"googlesyndication.com\",\n  \"mobileads.google.com\",\n  \"popupLocationInfo.top\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x1 Lpl/lidwin/letmespy/library/LocatorPlay;->onLocationChanged(Landroid/location/Location;)V\n    .registers 6\n    0000: const/4                \n    0001: binop-54               111f\n    0003: invoke-virtual         38fb 0001  # Lpl/lidwin/letmespy/library/UserFunctions;->isCollectPhone()Z\n    0006: move-result            \n    0007: ifz-39                 0003\n    0009: return-void            \n    000a: binop-54               111a\n    000c: ifz-39                 003c\n    000e: binop-5b               111a\n    0010: const/4                \n    0011: ifz-38                 fff8\n    0013: const-string           24c5  # \"locplay\"\n    0015: const-string           153d  # \"Zapisuje lokalizacje\"\n    0017: invoke-static          1643 0021  # Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\n    001a: new-instance           0778\n    001c: invoke-direct          366b 0001  # Ljava/lang/StringBuilder;-><init>()V\n    001f: invoke-virtual         0203 0005  # Landroid/location/Location;->getLatitude()D\n    0022: move-result-wide       \n    0023: invoke-virtual         366f 0321  # Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;\n    0026: move-result-object     \n    0027: invoke-virtual         367b 0001  # Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n    002a: move-result-object     \n    002b: binop-5b               111b\n    002d: new-instance           0778\n    002f: invoke-direct          366b 0001  # Ljava/lang/StringBuilder;-><init>()V\n    0032: invoke-virtual         0204 0005  # Landroid/location/Location;->getLongitude()D\n    0035: move-result-wide       \n    0036: invoke-virtual         366f 0321  # Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;\n    0039: move-result-object     \n    003a: invoke-virtual         367b 0001  # Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\n    003d: move-result-object     \n    003e: binop-5b               111c\n    0040: binop-54               111b\n    0042: binop-54               111c\n    0044: invoke-direct          38b9 0214  # Lpl/lidwin/letmespy/library/LocatorPlay;->WriteLocation(Ljava/lang/String; Ljava/lang/String;)V\n    0047: goto                   4154\n    0049: const-string           206e  # \"getStorageIntDir\"\n    004b: move                   \n    004c: const/high16           010a\n    004e: const/high16           4248\n    0050: cmp-2d                 0201\n    0052: ifz-3d                 ffbf\n    0054: binop-5b               111a\n    0056: const/4                \n    0057: goto                   0002\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "sample_01__android_support_v4_app_NotificationManagerCompat__getEnabledListenerPackages",
+ "sample": "sample_01",
+ "class": "Landroid/support/v4/app/NotificationManagerCompat;",
+ "method": "Landroid/support/v4/app/NotificationManagerCompat;->getEnabledListenerPackages(Landroid/content/Context;)Ljava/util/Set;",
+ "indicators": {
+  "sources": [
+   "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://googleads.g.doubleclick.net",
+   "http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js",
+   "http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js",
+   "http://media.admob.com/mraid/v1/mraid_app_interstitial.js)",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/lib/com.google.android.gms.plus",
+   "http://www.google.com",
+   "https://letmespy.com/api/",
+   "https://letmespy.com/api/index.php?v=",
+   "https://www.googleapis.com/auth/appstate",
+   "https://www.googleapis.com/auth/games",
+   "https://www.googleapis.com/auth/games.firstparty",
+   "https://www.googleapis.com/auth/plus.login",
+   "https://www.googleapis.com/auth/plus.me"
+  ],
+  "hosts": [
+   "doubleclick.net",
+   "googleads.g.doubleclick.net",
+   "googleadservices.com",
+   "googlesyndication.com",
+   "mobileads.google.com",
+   "popupLocationInfo.top"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x9 Landroid/support/v4/app/NotificationManagerCompat;->getEnabledListenerPackages(Landroid/content/Context;)Ljava/util/Set;\n    .registers 11\n    0000: invoke-virtual         00e9 000a  # Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n    0003: move-result-object     \n    0004: const-string           1c2e  # \"enabled_notification_listeners\"\n    0006: invoke-static          02f9 0098  # Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;\n    0009: move-result-object     \n    000a: ifz-38                 0035\n    000c: binop-62               0272\n    000e: invoke-virtual         364e 0084  # Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n    0011: move-result            \n    0012: ifz-39                 002d\n    0014: const-string           0164  # \":\"\n    0016: invoke-virtual         365d 0084  # Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;\n    0019: move-result-object     \n    001a: new-instance           07ab\n    001c: array-length           \n    001d: invoke-direct          36f3 0087  # Ljava/util/HashSet;-><init>(I)V\n    0020: move-object            \n    0021: array-length           \n    0022: const/4                \n    0023: if-35                  0014\n    0025: arrayop-46             0500\n    0027: invoke-static          00d9 0001  # Landroid/content/ComponentName;->unflattenFromString(Ljava/lang/String;)Landroid/content/ComponentName;\n    002a: move-result-object     \n    002b: ifz-38                 0009\n    002d: invoke-virtual         00d8 0002  # Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;\n    0030: move-result-object     \n    0031: invoke-interface       372d 0087  # Ljava/util/Set;->add(Ljava/lang/Object;)Z\n    0034: binoplit-d8            \n    0035: move-wide/from16       ed28\n    0037: binop-62               0273\n    0039: monitor-enter          \n    003a: binop-69               0271\n    003c: binop-69               0272\n    003e: monitor-exit           \n    003f: binop-62               0271\n    0041: return-object          \n    0042: move-exception         \n    0043: monitor-exit           \n    0044: throw                  \n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_01\nMethod: Landroid/support/v4/app/NotificationManagerCompat;->getEnabledListenerPackages(Landroid/content/Context;)Ljava/util/Set;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://googleads.g.doubleclick.net\",\n  \"http://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_expanded_banner.js)\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js\",\n  \"http://media.admob.com/mraid/v1/mraid_app_interstitial.js)\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/lib/com.google.android.gms.plus\",\n  \"http://www.google.com\",\n  \"https://letmespy.com/api/\",\n  \"https://letmespy.com/api/index.php?v=\",\n  \"https://www.googleapis.com/auth/appstate\",\n  \"https://www.googleapis.com/auth/games\",\n  \"https://www.googleapis.com/auth/games.firstparty\",\n  \"https://www.googleapis.com/auth/plus.login\",\n  \"https://www.googleapis.com/auth/plus.me\"\n ],\n \"hosts\": [\n  \"doubleclick.net\",\n  \"googleads.g.doubleclick.net\",\n  \"googleadservices.com\",\n  \"googlesyndication.com\",\n  \"mobileads.google.com\",\n  \"popupLocationInfo.top\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x9 Landroid/support/v4/app/NotificationManagerCompat;->getEnabledListenerPackages(Landroid/content/Context;)Ljava/util/Set;\n    .registers 11\n    0000: invoke-virtual         00e9 000a  # Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n    0003: move-result-object     \n    0004: const-string           1c2e  # \"enabled_notification_listeners\"\n    0006: invoke-static          02f9 0098  # Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;\n    0009: move-result-object     \n    000a: ifz-38                 0035\n    000c: binop-62               0272\n    000e: invoke-virtual         364e 0084  # Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n    0011: move-result            \n    0012: ifz-39                 002d\n    0014: const-string           0164  # \":\"\n    0016: invoke-virtual         365d 0084  # Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;\n    0019: move-result-object     \n    001a: new-instance           07ab\n    001c: array-length           \n    001d: invoke-direct          36f3 0087  # Ljava/util/HashSet;-><init>(I)V\n    0020: move-object            \n    0021: array-length           \n    0022: const/4                \n    0023: if-35                  0014\n    0025: arrayop-46             0500\n    0027: invoke-static          00d9 0001  # Landroid/content/ComponentName;->unflattenFromString(Ljava/lang/String;)Landroid/content/ComponentName;\n    002a: move-result-object     \n    002b: ifz-38                 0009\n    002d: invoke-virtual         00d8 0002  # Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;\n    0030: move-result-object     \n    0031: invoke-interface       372d 0087  # Ljava/util/Set;->add(Ljava/lang/Object;)Z\n    0034: binoplit-d8            \n    0035: move-wide/from16       ed28\n    0037: binop-62               0273\n    0039: monitor-enter          \n    003a: binop-69               0271\n    003c: binop-69               0272\n    003e: monitor-exit           \n    003f: binop-62               0271\n    0041: return-object          \n    0042: move-exception         \n    0043: monitor-exit           \n    0044: throw                  \n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}
