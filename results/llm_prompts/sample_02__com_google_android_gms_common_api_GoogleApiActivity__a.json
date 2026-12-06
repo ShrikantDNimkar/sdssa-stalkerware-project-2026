@@ -1,0 +1,44 @@
+{
+ "id": "sample_02__com_google_android_gms_common_api_GoogleApiActivity__a",
+ "sample": "sample_02",
+ "class": "Lcom/google/android/gms/common/api/GoogleApiActivity;",
+ "method": "Lcom/google/android/gms/common/api/GoogleApiActivity;->a()V",
+ "indicators": {
+  "sources": [
+   "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+  ],
+  "sinks": [
+   "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+   "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I"
+  ],
+  "flows": [],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x10001 Lcom/google/android/gms/common/api/GoogleApiActivity;-><init>()V\n    .registers 2\n    0000: invoke-direct          0038 0001  # Landroid/app/Activity;-><init>()V\n    0003: const/4                \n    0004: binop-59               1dae\n    0006: return-void            \n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Lcom/google/android/gms/common/api/GoogleApiActivity;->a()V\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"\n ],\n \"sinks\": [\n  \"Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I\",\n  \"Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I\"\n ],\n \"flows\": [],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x10001 Lcom/google/android/gms/common/api/GoogleApiActivity;-><init>()V\n    .registers 2\n    0000: invoke-direct          0038 0001  # Landroid/app/Activity;-><init>()V\n    0003: const/4                \n    0004: binop-59               1dae\n    0006: return-void            \n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

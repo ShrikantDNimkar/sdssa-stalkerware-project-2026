@@ -1,0 +1,41 @@
+{
+ "id": "sample_02__com_google_android_gms_internal_cr__C",
+ "sample": "sample_02",
+ "class": "Lcom/google/android/gms/internal/cr;",
+ "method": "Lcom/google/android/gms/internal/cr;->C()Ljava/lang/String;",
+ "indicators": {
+  "sources": [
+   "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+  ],
+  "sinks": [],
+  "flows": [],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x8 Lcom/google/android/gms/internal/cr;->a(Landroid/database/Cursor;I)I\n    .registers 5\n    0000: binop-60               0075\n    0002: const/16               000b\n    0004: if-34                  0007\n    0006: invoke-interface       0231 0043  # Landroid/database/Cursor;->getType(I)I\n    0009: move-result            \n    000a: return                 \n    000b: move-object            \n    000c: check-cast             0076\n    000e: invoke-virtual         0261 0000  # Landroid/database/sqlite/SQLiteCursor;->getWindow()Landroid/database/CursorWindow;\n    0011: move-result-object     \n    0012: invoke-interface       022e 0003  # Landroid/database/Cursor;->getPosition()I\n    0015: move-result            \n    0016: invoke-virtual         024e 0410  # Landroid/database/CursorWindow;->isNull(I I)Z\n    0019: move-result            \n    001a: ifz-38                 0004\n    001c: const/4                \n    001d: goto                   306e\n    001f: arrayop-4d             0410\n    0021: move-result            \n    0022: ifz-38                 0004\n    0024: const/4                \n    0025: goto                   306e\n    0027: arrayop-4c             0410\n    0029: move-result            \n    002a: ifz-38                 0004\n    002c: const/4                \n    002d: goto                   306e\n    002f: arrayop-4f             0410\n    0031: move-result            \n    0032: ifz-38                 0004\n    0034: const/4                \n    0035: goto                   306e\n    0037: arrayop-4b             0410\n    0039: move-result            \n    003a: ifz-38                 0004\n    003c: const/4                \n    003d: goto                   f012\n    003f: goto                   0007\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Lcom/google/android/gms/internal/cr;->C()Ljava/lang/String;\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/database/Cursor;->getString(I)Ljava/lang/String;\"\n ],\n \"sinks\": [],\n \"flows\": [],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x8 Lcom/google/android/gms/internal/cr;->a(Landroid/database/Cursor;I)I\n    .registers 5\n    0000: binop-60               0075\n    0002: const/16               000b\n    0004: if-34                  0007\n    0006: invoke-interface       0231 0043  # Landroid/database/Cursor;->getType(I)I\n    0009: move-result            \n    000a: return                 \n    000b: move-object            \n    000c: check-cast             0076\n    000e: invoke-virtual         0261 0000  # Landroid/database/sqlite/SQLiteCursor;->getWindow()Landroid/database/CursorWindow;\n    0011: move-result-object     \n    0012: invoke-interface       022e 0003  # Landroid/database/Cursor;->getPosition()I\n    0015: move-result            \n    0016: invoke-virtual         024e 0410  # Landroid/database/CursorWindow;->isNull(I I)Z\n    0019: move-result            \n    001a: ifz-38                 0004\n    001c: const/4                \n    001d: goto                   306e\n    001f: arrayop-4d             0410\n    0021: move-result            \n    0022: ifz-38                 0004\n    0024: const/4                \n    0025: goto                   306e\n    0027: arrayop-4c             0410\n    0029: move-result            \n    002a: ifz-38                 0004\n    002c: const/4                \n    002d: goto                   306e\n    002f: arrayop-4f             0410\n    0031: move-result            \n    0032: ifz-38                 0004\n    0034: const/4                \n    0035: goto                   306e\n    0037: arrayop-4b             0410\n    0039: move-result            \n    003a: ifz-38                 0004\n    003c: const/4                \n    003d: goto                   f012\n    003f: goto                   0007\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

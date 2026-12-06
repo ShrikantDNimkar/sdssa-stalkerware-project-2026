@@ -1,0 +1,50 @@
+{
+ "id": "sample_02__com_google_firebase_messaging_FirebaseMessagingService__d",
+ "sample": "sample_02",
+ "class": "Lcom/google/firebase/messaging/FirebaseMessagingService;",
+ "method": "Lcom/google/firebase/messaging/FirebaseMessagingService;->d(Landroid/content/Intent;)V",
+ "indicators": {
+  "sources": [
+   "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+  ],
+  "sinks": [
+   "Lcom/google/firebase/messaging/FirebaseMessagingService;->b(Landroid/os/Bundle;)Z",
+   "Lcom/google/firebase/messaging/d;->b(Landroid/content/Context; Landroid/content/Intent;)V",
+   "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I"
+  ],
+  "flows": [
+   {
+    "from": "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;",
+    "to": "Lcom/google/firebase/messaging/FirebaseMessagingService;->b(Landroid/os/Bundle;)Z"
+   }
+  ],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x8 Lcom/google/firebase/messaging/FirebaseMessagingService;->a(Landroid/os/Bundle;)V\n    .registers 4\n    0000: invoke-virtual         0411 0003  # Landroid/os/Bundle;->keySet()Ljava/util/Set;\n    0003: move-result-object     \n    0004: invoke-interface       6ea8 0000  # Ljava/util/Set;->iterator()Ljava/util/Iterator;\n    0007: move-result-object     \n    0008: invoke-interface       6e4a 0001  # Ljava/util/Iterator;->hasNext()Z\n    000b: move-result            \n    000c: ifz-38                 0016\n    000e: invoke-interface       6e4b 0001  # Ljava/util/Iterator;->next()Ljava/lang/Object;\n    0011: move-result-object     \n    0012: check-cast             0ff2\n    0014: ifz-38                 fff4\n    0016: const-string           3a1a  # \"google.c.\"\n    0018: invoke-virtual         6c83 0020  # Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n    001b: move-result            \n    001c: ifz-38                 ffec\n    001e: invoke-interface       6e4c 0001  # Ljava/util/Iterator;->remove()V\n    0021: goto                   000e\n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Lcom/google/firebase/messaging/FirebaseMessagingService;->d(Landroid/content/Intent;)V\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"\n ],\n \"sinks\": [\n  \"Lcom/google/firebase/messaging/FirebaseMessagingService;->b(Landroid/os/Bundle;)Z\",\n  \"Lcom/google/firebase/messaging/d;->b(Landroid/content/Context; Landroid/content/Intent;)V\",\n  \"Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I\"\n ],\n \"flows\": [\n  {\n   \"from\": \"Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\",\n   \"to\": \"Lcom/google/firebase/messaging/FirebaseMessagingService;->b(Landroid/os/Bundle;)Z\"\n  }\n ],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x8 Lcom/google/firebase/messaging/FirebaseMessagingService;->a(Landroid/os/Bundle;)V\n    .registers 4\n    0000: invoke-virtual         0411 0003  # Landroid/os/Bundle;->keySet()Ljava/util/Set;\n    0003: move-result-object     \n    0004: invoke-interface       6ea8 0000  # Ljava/util/Set;->iterator()Ljava/util/Iterator;\n    0007: move-result-object     \n    0008: invoke-interface       6e4a 0001  # Ljava/util/Iterator;->hasNext()Z\n    000b: move-result            \n    000c: ifz-38                 0016\n    000e: invoke-interface       6e4b 0001  # Ljava/util/Iterator;->next()Ljava/lang/Object;\n    0011: move-result-object     \n    0012: check-cast             0ff2\n    0014: ifz-38                 fff4\n    0016: const-string           3a1a  # \"google.c.\"\n    0018: invoke-virtual         6c83 0020  # Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n    001b: move-result            \n    001c: ifz-38                 ffec\n    001e: invoke-interface       6e4c 0001  # Ljava/util/Iterator;->remove()V\n    0021: goto                   000e\n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

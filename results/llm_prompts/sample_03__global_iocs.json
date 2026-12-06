@@ -1,0 +1,59 @@
+{
+ "id": "sample_03__global_iocs",
+ "sample": "sample_03",
+ "class": "(global)",
+ "method": "hardcoded indicators (URLs, keys) found in DEX strings",
+ "indicators": {
+  "urls": [
+   "http://maps.google.com/maps?q=loc:",
+   "http://www.cerberusapp.com/download/version",
+   "http://www.facebook.com/CerberusAndroid",
+   "http://www.google.com/search?q=000000000000000+imei+android",
+   "http://www.google.com/search?q=000000000098764",
+   "http://www.google.com/search?q=000000011234564+android",
+   "http://www.google.com/search?q=000039485642710+android",
+   "http://www.google.com/search?q=004400152020000+android",
+   "http://www.google.com/search?q=004999010640000+android",
+   "http://www.google.com/search?q=012345678901234+android",
+   "http://www.google.com/search?q=350305260000001+android",
+   "http://www.google.com/search?q=355195000000017+android",
+   "http://www.google.com/search?q=358673013795895+android",
+   "http://www.google.com/search?q=9774d56d682e549c+android",
+   "http://www.twitter.com/cerberusapp",
+   "https://groups.google.com/forum/#!forum/cerberus-support-forum",
+   "https://plus.google.com/111441929456451548230/posts",
+   "https://www.cerberusapp.com/audio/",
+   "https://www.cerberusapp.com/comm/",
+   "https://www.cerberusapp.com/comm/backupconf.php",
+   "https://www.cerberusapp.com/comm/c.php",
+   "https://www.cerberusapp.com/comm/getnon.php",
+   "https://www.cerberusapp.com/comm/login.php",
+   "https://www.cerberusapp.com/comm/ping.php",
+   "https://www.cerberusapp.com/comm/recoveruser.php",
+   "https://www.cerberusapp.com/comm/register.php",
+   "https://www.cerberusapp.com/comm/resetpass.php",
+   "https://www.cerberusapp.com/comm/restoreconf.php",
+   "https://www.cerberusapp.com/comm/s.php",
+   "https://www.cerberusapp.com/comm/sendaudiofile.php",
+   "https://www.cerberusapp.com/comm/sendemail.php",
+   "https://www.cerberusapp.com/comm/sendlocation.php",
+   "https://www.cerberusapp.com/comm/sendmessage.php",
+   "https://www.cerberusapp.com/comm/sendpicture.php",
+   "https://www.cerberusapp.com/comm/sendregid.php",
+   "https://www.cerberusapp.com/comm/sendtrack.php",
+   "https://www.cerberusapp.com/comm/sendvideo2.php",
+   "https://www.cerberusapp.com/download.php"
+  ],
+  "hosts": [
+   "cerberusapp.com"
+  ],
+  "ips": [],
+  "emails": [
+   "admin@cerberusapp.com",
+   "support@cerberusapp.com"
+  ],
+  "key_like": []
+ },
+ "code": "",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_03\nMethod: hardcoded indicators (URLs, keys) in DEX strings\nIndicators already detected by the non-LLM scanner:\n{\n \"urls\": [\n  \"http://maps.google.com/maps?q=loc:\",\n  \"http://www.cerberusapp.com/download/version\",\n  \"http://www.facebook.com/CerberusAndroid\",\n  \"http://www.google.com/search?q=000000000000000+imei+android\",\n  \"http://www.google.com/search?q=000000000098764\",\n  \"http://www.google.com/search?q=000000011234564+android\",\n  \"http://www.google.com/search?q=000039485642710+android\",\n  \"http://www.google.com/search?q=004400152020000+android\",\n  \"http://www.google.com/search?q=004999010640000+android\",\n  \"http://www.google.com/search?q=012345678901234+android\",\n  \"http://www.google.com/search?q=350305260000001+android\",\n  \"http://www.google.com/search?q=355195000000017+android\",\n  \"http://www.google.com/search?q=358673013795895+android\",\n  \"http://www.google.com/search?q=9774d56d682e549c+android\",\n  \"http://www.twitter.com/cerberusapp\",\n  \"https://groups.google.com/forum/#!forum/cerberus-support-forum\",\n  \"https://plus.google.com/111441929456451548230/posts\",\n  \"https://www.cerberusapp.com/audio/\",\n  \"https://www.cerberusapp.com/comm/\",\n  \"https://www.cerberusapp.com/comm/backupconf.php\",\n  \"https://www.cerberusapp.com/comm/c.php\",\n  \"https://www.cerberusapp.com/comm/getnon.php\",\n  \"https://www.cerberusapp.com/comm/login.php\",\n  \"https://www.cerberusapp.com/comm/ping.php\",\n  \"https://www.cerberusapp.com/comm/recoveruser.php\",\n  \"https://www.cerberusapp.com/comm/register.php\",\n  \"https://www.cerberusapp.com/comm/resetpass.php\",\n  \"https://www.cerberusapp.com/comm/restoreconf.php\",\n  \"https://www.cerberusapp.com/comm/s.php\",\n  \"https://www.cerberusapp.com/comm/sendaudiofile.php\",\n  \"https://www.cerberusapp.com/comm/sendemail.php\",\n  \"https://www.cerberusapp.com/comm/sendlocation.php\",\n  \"https://www.cerberusapp.com/comm/sendmessage.php\",\n  \"https://www.cerberusapp.com/comm/sendpicture.php\",\n  \"https://www.cerberusapp.com/comm/sendregid.php\",\n  \"https://www.cerberusapp.com/comm/sendtrack.php\",\n  \"https://www.cerberusapp.com/comm/sendvideo2.php\",\n  \"https://www.cerberusapp.com/download.php\"\n ],\n \"hosts\": [\n  \"cerberusapp.com\"\n ],\n \"ips\": [],\n \"emails\": [\n  \"admin@cerberusapp.com\",\n  \"support@cerberusapp.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n(no code; classify the indicators)\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}

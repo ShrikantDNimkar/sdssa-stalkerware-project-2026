@@ -1,0 +1,55 @@
+{
+ "id": "sample_02__com_mspy_lite_child_sensor_n__a",
+ "sample": "sample_02",
+ "class": "Lcom/mspy/lite/child/sensor/n;",
+ "method": "Lcom/mspy/lite/child/sensor/n;->a(Landroid/database/Cursor;)V",
+ "indicators": {
+  "sources": [
+   "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+   "Landroid/database/Cursor;->getInt(I)I",
+   "Landroid/database/Cursor;->getLong(I)J",
+   "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+  ],
+  "sinks": [
+   "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+  ],
+  "flows": [
+   {
+    "from": "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "to": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+   },
+   {
+    "from": "Landroid/database/Cursor;->getLong(I)J",
+    "to": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+   }
+  ],
+  "urls": [
+   "http://localhost/",
+   "http://mliteapp.com/eula/gpa/en/eula.html",
+   "http://plus.google.com/",
+   "http://schemas.android.com/apk/res/android",
+   "https://app-measurement.com/a",
+   "https://app.adjust.com",
+   "https://cp.mspyonline.com/",
+   "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+   "https://goo.gl/NAOOOI",
+   "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+   "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "https://pipe.thd.cc/play/",
+   "https://play.google.com/store/apps/details?id=",
+   "https://www.google.com"
+  ],
+  "hosts": [
+   "app-measurement.com",
+   "app.adjust.com",
+   "butterknife.internal",
+   "debug.firebase.analytics.app",
+   "gcm.googleapis.com",
+   "google.com",
+   "mspyonline.com"
+  ],
+  "key_like": []
+ },
+ "code": ".method 0x10001 Lcom/mspy/lite/child/sensor/n;-><init>(Landroid/os/Handler;)V\n    .registers 2\n    0000: invoke-direct          0220 0010  # Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V\n    0003: binop-5b               2f8a\n    0005: return-void            \n.end method",
+ "prompt": "You are a security analyst reviewing a decompiled Android app suspected of\nstalkerware behaviour. Analyse the method below and answer STRICTLY as JSON.\n\nSample: sample_02\nMethod: Lcom/mspy/lite/child/sensor/n;->a(Landroid/database/Cursor;)V\nIndicators already detected by the non-LLM scanner:\n{\n \"sources\": [\n  \"Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I\",\n  \"Landroid/database/Cursor;->getInt(I)I\",\n  \"Landroid/database/Cursor;->getLong(I)J\",\n  \"Landroid/database/Cursor;->getString(I)Ljava/lang/String;\"\n ],\n \"sinks\": [\n  \"Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"\n ],\n \"flows\": [\n  {\n   \"from\": \"Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I\",\n   \"to\": \"Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"\n  },\n  {\n   \"from\": \"Landroid/database/Cursor;->getLong(I)J\",\n   \"to\": \"Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"\n  }\n ],\n \"urls\": [\n  \"http://localhost/\",\n  \"http://mliteapp.com/eula/gpa/en/eula.html\",\n  \"http://plus.google.com/\",\n  \"http://schemas.android.com/apk/res/android\",\n  \"https://app-measurement.com/a\",\n  \"https://app.adjust.com\",\n  \"https://cp.mspyonline.com/\",\n  \"https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch\",\n  \"https://goo.gl/NAOOOI\",\n  \"https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=\",\n  \"https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps\",\n  \"https://pipe.thd.cc/play/\",\n  \"https://play.google.com/store/apps/details?id=\",\n  \"https://www.google.com\"\n ],\n \"hosts\": [\n  \"app-measurement.com\",\n  \"app.adjust.com\",\n  \"butterknife.internal\",\n  \"debug.firebase.analytics.app\",\n  \"gcm.googleapis.com\",\n  \"google.com\",\n  \"mspyonline.com\"\n ],\n \"key_like\": []\n}\n\nDisassembled code (smali-style, from the APK's DEX):\n```smali\n.method 0x10001 Lcom/mspy/lite/child/sensor/n;-><init>(Landroid/os/Handler;)V\n    .registers 2\n    0000: invoke-direct          0220 0010  # Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V\n    0003: binop-5b               2f8a\n    0005: return-void            \n.end method\n```\n\nAnswer with a JSON object with exactly these keys:\n  \"verdict\": one of \"stalkerware_behavior\", \"suspicious\", \"benign\", \"unclear\"\n  \"collected_data\": list of data categories the method appears to collect\n                    (e.g. location, sms, call_log, contacts, microphone, camera,\n                     installed_apps, device_id, browser_history, files)\n  \"exfil_channel\": how/where the data goes (URL, SMS, logcat, file, none)\n  \"c2_endpoint\": any command-and-control endpoint found, or null\n  \"obfuscation\": signs of obfuscation/anti-analysis (reflection, native code,\n                 encrypted strings, root/debugger checks), true/false\n  \"confidence\": 0-1\n  \"rationale\": 2-4 sentences justifying the verdict\n"
+}
