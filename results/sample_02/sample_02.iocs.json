@@ -1,0 +1,41 @@
+{
+ "urls": [
+  "http://localhost/",
+  "http://mliteapp.com/eula/gpa/en/eula.html",
+  "http://plus.google.com/",
+  "http://schemas.android.com/apk/res/android",
+  "https://app-measurement.com/a",
+  "https://app.adjust.com",
+  "https://cp.mspyonline.com/",
+  "https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch",
+  "https://goo.gl/NAOOOI",
+  "https://mobilecrashreporting.googleapis.com/v1/crashes:batchCreate?key=",
+  "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+  "https://pipe.thd.cc/play/",
+  "https://play.google.com/store/apps/details?id=",
+  "https://www.google.com"
+ ],
+ "hosts": [
+  "app-measurement.com",
+  "app.adjust.com",
+  "butterknife.internal",
+  "debug.firebase.analytics.app",
+  "gcm.googleapis.com",
+  "google.com",
+  "mspyonline.com"
+ ],
+ "ips": [],
+ "emails": [
+  "android@android.com",
+  "support@mspyonline.com"
+ ],
+ "key_like": [],
+ "interesting_paths": [
+  "/google/android/gms/common/data/DataHolder",
+  "/google/android/gms/common/data/a",
+  "/google/android/gms/common/data/b",
+  "/google/android/gms/common/data/c",
+  "/google/android/gms/common/data/d",
+  "/google/android/gms/common/data/e"
+ ]
+}

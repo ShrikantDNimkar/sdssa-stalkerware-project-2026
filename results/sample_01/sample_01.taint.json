@@ -1,0 +1,3970 @@
+{
+ "apk": "sample_01.apk",
+ "methods": [
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat;->getEnabledListenerPackages(Landroid/content/Context;)Ljava/util/Set;",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat;",
+   "sources": [
+    "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "enabled_notification_listeners",
+    ":"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/RemoteInputCompatJellybean;->getResultsFromIntent(Landroid/content/Intent;)Landroid/os/Bundle;",
+   "class": "Landroid/support/v4/app/RemoteInputCompatJellybean;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "text/vnd.android.intent",
+    "android.remoteinput.results",
+    "android.remoteinput.resultsData"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ShareCompat$IntentReader;->getHtmlText()Ljava/lang/String;",
+   "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.intent.extra.HTML_TEXT"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ShareCompat$IntentReader;->getSubject()Ljava/lang/String;",
+   "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.intent.extra.SUBJECT"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ShareCompat;->getCallingPackage(Landroid/app/Activity;)Ljava/lang/String;",
+   "class": "Landroid/support/v4/app/ShareCompat;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.support.v4.app.EXTRA_CALLING_PACKAGE"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/content/CursorLoader;->loadInBackground()Landroid/database/Cursor;",
+   "class": "Landroid/support/v4/content/CursorLoader;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Landroid/support/v4/content/FileProvider;->parsePathStrategy(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+   "class": "Landroid/support/v4/content/FileProvider;",
+   "sources": [
+    "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.support.FILE_PROVIDER_PATHS",
+    "Missing android.support.FILE_PROVIDER_PATHS meta-data",
+    "name",
+    "path",
+    "root-path"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/content/LocalBroadcastManager;->sendBroadcast(Landroid/content/Intent;)Z",
+   "class": "Landroid/support/v4/content/LocalBroadcastManager;",
+   "sources": [
+    "Landroid/content/Intent;->getData()Landroid/net/Uri;"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocalBroadcastManager",
+    "Resolving type ",
+    " scheme ",
+    " of intent ",
+    "LocalBroadcastManager",
+    "Action list: ",
+    "LocalBroadcastManager",
+    "Matching against filter ",
+    "LocalBroadcastManager",
+    "  Filter's target already added",
+    "LocalBroadcastManager",
+    "LocalBroadcastManager",
+    "  Filter matched!  match=0x",
+    "unknown reason",
+    "LocalBroadcastManager",
+    "  Filter did not match: ",
+    "category"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/os/EnvironmentCompat;->getStorageState(Ljava/io/File;)Ljava/lang/String;",
+   "class": "Landroid/support/v4/os/EnvironmentCompat;",
+   "sources": [
+    "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "EnvironmentCompat",
+    "Failed to resolve canonical path: ",
+    "unknown"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/CursorAdapter;->getItemId(I)J",
+   "class": "Landroid/support/v4/widget/CursorAdapter;",
+   "sources": [
+    "Landroid/database/Cursor;->getLong(I)J"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Landroid/support/v4/widget/CursorAdapter;->init(Landroid/content/Context; Landroid/database/Cursor; I)V",
+   "class": "Landroid/support/v4/widget/CursorAdapter;",
+   "sources": [
+    "Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "_id"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/CursorAdapter;->swapCursor(Landroid/database/Cursor;)Landroid/database/Cursor;",
+   "class": "Landroid/support/v4/widget/CursorAdapter;",
+   "sources": [
+    "Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "_id"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SimpleCursorAdapter;->findColumns([Ljava/lang/String;)V",
+   "class": "Landroid/support/v4/widget/SimpleCursorAdapter;",
+   "sources": [
+    "Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Landroid/support/v4/widget/SimpleCursorAdapter;->bindView(Landroid/view/View; Landroid/content/Context; Landroid/database/Cursor;)V",
+   "class": "Landroid/support/v4/widget/SimpleCursorAdapter;",
+   "sources": [
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    " is not a ",
+    " view that can be bounds by this SimpleCursorAdapter"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SimpleCursorAdapter;->convertToString(Landroid/database/Cursor;)Ljava/lang/CharSequence;",
+   "class": "Landroid/support/v4/widget/SimpleCursorAdapter;",
+   "sources": [
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/google/android/gms/gcm/GoogleCloudMessaging;->getMessageType(Landroid/content/Intent;)Ljava/lang/String;",
+   "class": "Lcom/google/android/gms/gcm/GoogleCloudMessaging;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.google.android.c2dm.intent.RECEIVE",
+    "message_type",
+    "gcm"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/gcm/GoogleCloudMessaging;->register([Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lcom/google/android/gms/gcm/GoogleCloudMessaging;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "MAIN_THREAD",
+    "SERVICE_NOT_AVAILABLE",
+    "registration_id",
+    "error",
+    "error",
+    "SERVICE_NOT_AVAILABLE"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/gcm/GoogleCloudMessaging;->unregister()V",
+   "class": "Lcom/google/android/gms/gcm/GoogleCloudMessaging;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "MAIN_THREAD",
+    "SERVICE_NOT_AVAILABLE",
+    "unregistered",
+    "error",
+    "SERVICE_NOT_AVAILABLE"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ca;->a(Ljava/util/HashMap; Landroid/location/Location;)V",
+   "class": "Lcom/google/android/gms/internal/ca;",
+   "sources": [
+    "Landroid/location/Location;->getAccuracy()F",
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D",
+    "Landroid/location/Location;->getTime()J"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "radius",
+    "lat",
+    "long",
+    "time",
+    "loc"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cd;-><init>(Landroid/content/Context;)V",
+   "class": "Lcom/google/android/gms/internal/cd;",
+   "sources": [
+    "Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "audio",
+    "connectivity",
+    "phone",
+    "geo:0,0?q=donuts",
+    "http://www.google.com"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cm;->l(Landroid/content/Context;)Ljava/lang/String;",
+   "class": "Lcom/google/android/gms/internal/cm;",
+   "sources": [
+    "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android_id",
+    "emulator"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/location/ActivityRecognitionResult;->extractResult(Landroid/content/Intent;)Lcom/google/android/gms/location/ActivityRecognitionResult;",
+   "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "com.google.android.location.internal.EXTRA_ACTIVITY_RESULT"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/plus/PlusShare$Builder;->getIntent()Landroid/content/Intent;",
+   "class": "Lcom/google/android/gms/plus/PlusShare$Builder;",
+   "sources": [
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.intent.action.SEND_MULTIPLE",
+    "com.google.android.apps.plus.GOOGLE_INTERACTIVE_POST",
+    "Call-to-action buttons are only available for URLs.",
+    "com.google.android.apps.plus.CONTENT_URL",
+    "The content URL is required for interactive posts.",
+    "com.google.android.apps.plus.CONTENT_URL",
+    "com.google.android.apps.plus.CONTENT_DEEP_LINK_ID",
+    "Must set content URL or content deep-link ID to use a call-to-action button.",
+    "com.google.android.apps.plus.CONTENT_DEEP_LINK_ID",
+    "com.google.android.apps.plus.CONTENT_DEEP_LINK_ID",
+    "The specified deep-link ID was malformed.",
+    "android.intent.action.SEND",
+    "android.intent.extra.STREAM",
+    "android.intent.action.SEND_MULTIPLE",
+    "android.intent.extra.STREAM",
+    "com.google.android.gms.plus.action.SHARE_INTERNAL_GOOGLE",
+    "com.google.android.gms",
+    "android.intent.extra.STREAM",
+    "com.google.android.gms.plus.action.SHARE_GOOGLE",
+    "com.google.android.gms"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/plus/PlusShare;->getDeepLinkId(Landroid/content/Intent;)Ljava/lang/String;",
+   "class": "Lcom/google/android/gms/plus/PlusShare;",
+   "sources": [
+    "Landroid/content/Intent;->getData()Landroid/net/Uri;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "deep_link_id"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/CallOutIn;->logCallLog()V",
+   "class": "Lpl/lidwin/letmespy/CallOutIn;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "_id",
+    "number",
+    "date",
+    "duration",
+    "name",
+    "type",
+    "content://call_log/calls",
+    "_id DESC",
+    "_id",
+    "number",
+    "name",
+    "date",
+    "duration",
+    "type"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/CallReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lpl/lidwin/letmespy/CallReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;",
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.intent.extra.PHONE_NUMBER",
+    "123456#"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/PushReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lpl/lidwin/letmespy/PushReceiver;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;",
+    "Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "send_error",
+    "deleted_messages",
+    "gcm",
+    "",
+    "",
+    "message",
+    "idaction"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/SmsIn;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Lpl/lidwin/letmespy/SmsIn;",
+   "sources": [
+    "Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "android.provider.Telephony.SMS_RECEIVED",
+    "pdus",
+    "0"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/SmsOut;->querySMS()V",
+   "class": "Lpl/lidwin/letmespy/SmsOut;",
+   "sources": [
+    "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+    "Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I",
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "content://sms",
+    "protocol",
+    "type",
+    "SMS OUT",
+    "body",
+    "address",
+    "1"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Action;->runRecord(Ljava/lang/String;)V",
+   "class": "Lpl/lidwin/letmespy/library/Action;",
+   "sources": [
+    "Landroid/media/MediaRecorder;->setAudioSource(I)V",
+    "Landroid/media/MediaRecorder;->start()V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "",
+    "/failure_dump.dbx",
+    ""
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Locator;->getLocation()V",
+   "class": "Lpl/lidwin/letmespy/library/Locator;",
+   "sources": [
+    "Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String; J F Landroid/location/LocationListener;)V"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Locator;->onLocationChanged(Landroid/location/Location;)V",
+   "class": "Lpl/lidwin/letmespy/library/Locator;",
+   "sources": [
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->writeFirstLocation()V",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay",
+    "Pobieram pierwszalokalizacje"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->onLocationChanged(Landroid/location/Location;)V",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [
+    "Landroid/location/Location;->getLatitude()D",
+    "Landroid/location/Location;->getLongitude()D"
+   ],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay",
+    "Zapisuje lokalizacje",
+    "getStorageIntDir"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getCall()Lpl/lidwin/letmespy/library/Call;",
+   "class": "Lpl/lidwin/letmespy/library/WriterSQL;",
+   "sources": [
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "SELECT  * FROM call"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getCalls()[Lpl/lidwin/letmespy/library/Call;",
+   "class": "Lpl/lidwin/letmespy/library/WriterSQL;",
+   "sources": [
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "SELECT  * FROM call"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getLoc()Lpl/lidwin/letmespy/library/Loc;",
+   "class": "Lpl/lidwin/letmespy/library/WriterSQL;",
+   "sources": [
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "SELECT  * FROM loc"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getMsg()Lpl/lidwin/letmespy/library/Msg;",
+   "class": "Lpl/lidwin/letmespy/library/WriterSQL;",
+   "sources": [
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "SELECT  * FROM msg"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/WriterSQL;->getMsgs()[Lpl/lidwin/letmespy/library/Msg;",
+   "class": "Lpl/lidwin/letmespy/library/WriterSQL;",
+   "sources": [
+    "Landroid/database/Cursor;->getInt(I)I",
+    "Landroid/database/Cursor;->getString(I)Ljava/lang/String;"
+   ],
+   "sinks": [],
+   "flows": [],
+   "strings": [
+    "SELECT  * FROM msg"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ActionBarDrawerToggleHoneycomb;->setActionBarDescription(Ljava/lang/Object; Landroid/app/Activity; I)Ljava/lang/Object;",
+   "class": "Landroid/support/v4/app/ActionBarDrawerToggleHoneycomb;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ActionBarDrawerToggleHoneycomb",
+    "Couldn't set content description via JB-MR2 API"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ActionBarDrawerToggleHoneycomb;->setActionBarUpIndicator(Ljava/lang/Object; Landroid/app/Activity; Landroid/graphics/drawable/Drawable; I)Ljava/lang/Object;",
+   "class": "Landroid/support/v4/app/ActionBarDrawerToggleHoneycomb;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ActionBarDrawerToggleHoneycomb",
+    "Couldn't set home-as-up indicator via JB-MR2 API"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/BackStackRecord;->bumpBackStackNesting(I)V",
+   "class": "Landroid/support/v4/app/BackStackRecord;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Bump nesting in ",
+    " by ",
+    "FragmentManager",
+    "Bump nesting of ",
+    " to ",
+    "FragmentManager",
+    "Bump nesting of ",
+    " to "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/BackStackRecord;->commitInternal(Z)I",
+   "class": "Landroid/support/v4/app/BackStackRecord;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "commit already called",
+    "FragmentManager",
+    "Commit: ",
+    "FragmentManager",
+    "  "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/BackStackRecord;->popFromBackStack(Z)V",
+   "class": "Landroid/support/v4/app/BackStackRecord;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "popFromBackStack: ",
+    "FragmentManager",
+    "  ",
+    "Unknown cmd: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/BackStackRecord;->run()V",
+   "class": "Landroid/support/v4/app/BackStackRecord;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Run: ",
+    "addToBackStack() called after commit()",
+    "Unknown cmd: ",
+    "FragmentManager",
+    "OP_REPLACE: adding=",
+    " old=",
+    "FragmentManager",
+    "Bump nesting of ",
+    " to "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/BackStackState;->instantiate(Landroid/support/v4/app/FragmentManagerImpl;)Landroid/support/v4/app/BackStackRecord;",
+   "class": "Landroid/support/v4/app/BackStackState;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Instantiate ",
+    " op #",
+    " base fragment #",
+    "FragmentManager",
+    "Instantiate ",
+    " set remove fragment #"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentActivity;->onActivityResult(I I Landroid/content/Intent;)V",
+   "class": "Landroid/support/v4/app/FragmentActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentActivity",
+    "Activity result fragment index out of range: 0x",
+    "FragmentActivity",
+    "Activity result no fragment exists for index: 0x"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentActivity;->onCreateView(Ljava/lang/String; Landroid/content/Context; Landroid/util/AttributeSet;)Landroid/view/View;",
+   "class": "Landroid/support/v4/app/FragmentActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "fragment",
+    "class",
+    ": Must specify unique android:id, android:tag, or have a parent with an id for ",
+    "FragmentActivity",
+    "onCreateView: id=0x",
+    " fname=",
+    " existing=",
+    "Fragment ",
+    " did not create a view.",
+    ": Duplicate id 0x",
+    ", tag ",
+    ", or parent id 0x",
+    " with another fragment for "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->throwException(Ljava/lang/RuntimeException;)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "FragmentManager",
+    "Activity state:",
+    "FragmentManager",
+    "  ",
+    "FragmentManager",
+    "Failed dumping state",
+    "FragmentManager",
+    "Failed dumping state"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->addFragment(Landroid/support/v4/app/Fragment; Z)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "add: ",
+    "Fragment already added: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->allocBackStackIndex(Landroid/support/v4/app/BackStackRecord;)I",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Setting back stack index ",
+    " to ",
+    "FragmentManager",
+    "Adding back stack index ",
+    " with "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->attachFragment(Landroid/support/v4/app/Fragment; I I)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "attach: ",
+    "Fragment already added: ",
+    "FragmentManager",
+    "add from attach: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->detachFragment(Landroid/support/v4/app/Fragment; I I)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "detach: ",
+    "FragmentManager",
+    "remove from detach: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->freeBackStackIndex(I)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Freeing back stack index "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->hideFragment(Landroid/support/v4/app/Fragment; I I)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "hide: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->makeActive(Landroid/support/v4/app/Fragment;)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Allocated fragment index "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->makeInactive(Landroid/support/v4/app/Fragment;)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Freeing fragment index "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->moveToState(Landroid/support/v4/app/Fragment; I I I Z)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "  Filter did not match: ",
+    "moveto CREATED: ",
+    "android:view_state",
+    "android:target_state",
+    "android:target_req_state",
+    "android:user_visible_hint",
+    "Fragment ",
+    " did not call through to super.onAttach()",
+    "FragmentManager",
+    "moveto ACTIVITY_CREATED: ",
+    "No view found for id 0x",
+    " (",
+    ") for fragment ",
+    "FragmentManager",
+    "moveto STARTED: ",
+    "FragmentManager",
+    "moveto RESUMED: ",
+    "FragmentManager",
+    "movefrom RESUMED: ",
+    "FragmentManager",
+    "movefrom STARTED: ",
+    "FragmentManager",
+    "movefrom STOPPED: ",
+    "FragmentManager",
+    "movefrom ACTIVITY_CREATED: ",
+    "  Filter did not match: ",
+    "movefrom CREATED: ",
+    "Fragment ",
+    " did not call through to super.onDetach()"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->popBackStackState(Landroid/os/Handler; Ljava/lang/String; I I)Z",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Popping back stack state: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->removeFragment(Landroid/support/v4/app/Fragment; I I)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "remove: ",
+    " nesting="
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->restoreAllState(Landroid/os/Parcelable; Ljava/util/ArrayList;)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "restoreAllState: re-attaching retained ",
+    "android:view_state",
+    "FragmentManager",
+    "restoreAllState: active #",
+    ": ",
+    "FragmentManager",
+    "restoreAllState: avail #",
+    "Re-attaching retained fragment ",
+    " target no longer exists: ",
+    "No instantiated fragment for index #",
+    "FragmentManager",
+    "restoreAllState: added #",
+    ": ",
+    "Already added!",
+    "FragmentManager",
+    "restoreAllState: back stack #",
+    " (index ",
+    "): ",
+    "FragmentManager",
+    "  "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->retainNonConfig()Ljava/util/ArrayList;",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "retainNonConfig: keeping retained "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->saveAllState()Landroid/os/Parcelable;",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Failure saving state: active ",
+    " has cleared index: ",
+    "Failure saving state: ",
+    " has target not in fragment manager: ",
+    "android:target_state",
+    "android:target_req_state",
+    "FragmentManager",
+    "Saved state of ",
+    ": ",
+    "FragmentManager",
+    "saveAllState: no fragments!",
+    "Failure saving state: active ",
+    " has cleared index: ",
+    "FragmentManager",
+    "saveAllState: adding fragment #",
+    ": ",
+    "FragmentManager",
+    "saveAllState: adding back stack #",
+    ": "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->setBackStackIndex(I Landroid/support/v4/app/BackStackRecord;)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Setting back stack index ",
+    " to ",
+    "FragmentManager",
+    "Adding available back stack index "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentManagerImpl;->showFragment(Landroid/support/v4/app/Fragment; I I)V",
+   "class": "Landroid/support/v4/app/FragmentManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "show: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentState;->instantiate(Landroid/support/v4/app/FragmentActivity; Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/Fragment;",
+   "class": "Landroid/support/v4/app/FragmentState;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "FragmentManager",
+    "Instantiated fragment "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/FragmentStatePagerAdapter;->restoreState(Landroid/os/Parcelable; Ljava/lang/ClassLoader;)V",
+   "class": "Landroid/support/v4/app/FragmentStatePagerAdapter;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "states",
+    "f"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->callOnLoadFinished(Landroid/support/v4/content/Loader; Ljava/lang/Object;)V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "onLoadFinished",
+    "LoaderManager",
+    "  onLoadFinished in ",
+    ": "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->destroy()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "  Destroying: ",
+    "LoaderManager",
+    "  Reseting: ",
+    "onLoaderReset"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->finishRetain()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "  Finished Retaining: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->onLoadComplete(Landroid/support/v4/content/Loader; Ljava/lang/Object;)V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "onLoadComplete: ",
+    "LoaderManager",
+    "  Ignoring load complete -- destroyed",
+    "LoaderManager",
+    "  Ignoring load complete -- not active",
+    "ACTION_HOVER_ENTER",
+    "  Switching to pending loader: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->retain()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "  Retaining: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->start()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "  Starting: ",
+    "Object returned from onCreateLoader must not be a non-static inner member class: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;->stop()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl$LoaderInfo;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "  Stopping: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->destroyLoader(I)V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Called while creating a loader",
+    "LoaderManager",
+    "destroyLoader in ",
+    " of "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->doDestroy()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "Destroying Active in ",
+    "LoaderManager",
+    "Destroying Inactive in "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->doRetain()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "Retaining in ",
+    "here",
+    "LoaderManager",
+    "Called doRetain when not started: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->doStart()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "Starting in ",
+    "here",
+    "LoaderManager",
+    "Called doStart when already started: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->doStop()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "Stopping in ",
+    "here",
+    "LoaderManager",
+    "Called doStop when not started: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->finishRetain()V",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoaderManager",
+    "Finished Retaining in "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->initLoader(I Landroid/os/Bundle; Landroid/support/v4/app/LoaderManager$LoaderCallbacks;)Landroid/support/v4/content/Loader;",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Called while creating a loader",
+    "LoaderManager",
+    "initLoader in ",
+    ": args=",
+    "LoaderManager",
+    "  Created new loader ",
+    "LoaderManager",
+    "  Re-using existing loader "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/LoaderManagerImpl;->restartLoader(I Landroid/os/Bundle; Landroid/support/v4/app/LoaderManager$LoaderCallbacks;)Landroid/support/v4/content/Loader;",
+   "class": "Landroid/support/v4/app/LoaderManagerImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Called while creating a loader",
+    "LoaderManager",
+    "restartLoader in ",
+    ": args=",
+    "LoaderManager",
+    "  Removing last inactive loader: ",
+    "LoaderManager",
+    "  Current loader is stopped; replacing",
+    "LoaderManager",
+    "  Removing pending loader: ",
+    "LoaderManager",
+    "  Enqueuing as new pending loader",
+    "ACTION_HOVER_ENTER",
+    "  Making last loader inactive: "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NavUtils$NavUtilsImplBase;->getParentActivityIntent(Landroid/app/Activity;)Landroid/content/Intent;",
+   "class": "Landroid/support/v4/app/NavUtils$NavUtilsImplBase;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "NavUtils",
+    "getParentActivityIntent: bad parentActivityName '",
+    "' in manifest"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationCompatJellybean;->ensureActionReflectionReadyLocked()Z",
+   "class": "Landroid/support/v4/app/NotificationCompatJellybean;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "android.app.Notification$Action",
+    "icon",
+    "title",
+    "actionIntent",
+    "actions",
+    "NotificationCompat",
+    "Unable to access notification actions",
+    "NotificationCompat",
+    "Unable to access notification actions"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationCompatJellybean;->getAction(Landroid/app/Notification; I Landroid/support/v4/app/NotificationCompatBase$Action$Factory; Landroid/support/v4/app/RemoteInputCompatBase$RemoteInput$Factory;)Landroid/support/v4/app/NotificationCompatBase$Action;",
+   "class": "Landroid/support/v4/app/NotificationCompatJellybean;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "android.support.actionExtras",
+    "NotificationCompat",
+    "Unable to access notification actions"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationCompatJellybean;->getActionObjectsLocked(Landroid/app/Notification;)[Ljava/lang/Object;",
+   "class": "Landroid/support/v4/app/NotificationCompatJellybean;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "NotificationCompat",
+    "Unable to access notification actions"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationCompatJellybean;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;",
+   "class": "Landroid/support/v4/app/NotificationCompatJellybean;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "extras",
+    "NotificationCompat",
+    "Notification.extras field is not of type Bundle",
+    "NotificationCompat",
+    "Unable to access notification extras",
+    "NotificationCompat",
+    "Unable to access notification extras"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;->ensureServiceBound(Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager$ListenerRecord;)Z",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "android.support.BIND_NOTIFICATION_SIDE_CHANNEL",
+    "Unable to bind to listener "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;->processListenerQueue(Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager$ListenerRecord;)V",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "NotifManCompat",
+    "NotifManCompat",
+    "Processing component ",
+    ", ",
+    " queued tasks",
+    "NotifManCompat",
+    "Sending task ",
+    "NotifManCompat",
+    "NotifManCompat",
+    "Remote service has died: ",
+    "NotifManCompat",
+    "RemoteException communicating with "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;->scheduleListenerRetry(Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager$ListenerRecord;)V",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "NotifManCompat",
+    "Giving up on delivering ",
+    " tasks to ",
+    " after ",
+    " retries",
+    "NotifManCompat",
+    "NotifManCompat",
+    "Scheduling retry for ",
+    " ms"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;->updateListenerMap()V",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "android.support.BIND_NOTIFICATION_SIDE_CHANNEL",
+    "NotifManCompat",
+    "Permission present on component ",
+    ", not adding listener record.",
+    "NotifManCompat",
+    "NotifManCompat",
+    "Adding listener record for ",
+    "NotifManCompat",
+    "NotifManCompat",
+    "Removing listener record for "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;->onServiceConnected(Landroid/content/ComponentName; Landroid/os/IBinder;)V",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "NotifManCompat",
+    "NotifManCompat",
+    "Connected to service "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;->onServiceDisconnected(Landroid/content/ComponentName;)V",
+   "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "NotifManCompat",
+    "NotifManCompat",
+    "Disconnected from service "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/RemoteInput$ImplBase;->addResultsToIntent([Landroid/support/v4/app/RemoteInput; Landroid/content/Intent; Landroid/os/Bundle;)V",
+   "class": "Landroid/support/v4/app/RemoteInput$ImplBase;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "RemoteInput",
+    "RemoteInput is only supported from API Level 16"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/RemoteInput$ImplBase;->getResultsFromIntent(Landroid/content/Intent;)Landroid/os/Bundle;",
+   "class": "Landroid/support/v4/app/RemoteInput$ImplBase;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "RemoteInput",
+    "RemoteInput is only supported from API Level 16"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ShareCompat$IntentReader;->getCallingActivityIcon()Landroid/graphics/drawable/Drawable;",
+   "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "IntentReader",
+    "Could not retrieve icon for calling activity"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ShareCompat$IntentReader;->getCallingApplicationIcon()Landroid/graphics/drawable/Drawable;",
+   "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "IntentReader",
+    "Could not retrieve icon for calling application"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/ShareCompat$IntentReader;->getCallingApplicationLabel()Ljava/lang/CharSequence;",
+   "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "IntentReader",
+    "Could not retrieve label for calling application"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/app/TaskStackBuilder;->addParentStack(Landroid/content/ComponentName;)Landroid/support/v4/app/TaskStackBuilder;",
+   "class": "Landroid/support/v4/app/TaskStackBuilder;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "TaskStackBuilder",
+    "Bad ComponentName while traversing activity parent metadata"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/content/ModernAsyncTask$3;->done()V",
+   "class": "Landroid/support/v4/content/ModernAsyncTask$3;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AsyncTask",
+    "An error occured while executing doInBackground()",
+    "An error occured while executing doInBackground()"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/content/WakefulBroadcastReceiver;->completeWakefulIntent(Landroid/content/Intent;)Z",
+   "class": "Landroid/support/v4/content/WakefulBroadcastReceiver;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "android.support.content.wakelockid",
+    "No active wake lock id #"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/media/TransportMediatorJellybeanMR2$3;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+   "class": "Landroid/support/v4/media/TransportMediatorJellybeanMR2$3;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "android.intent.extra.KEY_EVENT",
+    "TransportController"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/print/PrintHelperKitkat$1;->onWrite([Landroid/print/PageRange; Landroid/os/ParcelFileDescriptor; Landroid/os/CancellationSignal; Landroid/print/PrintDocumentAdapter$WriteResultCallback;)V",
+   "class": "Landroid/support/v4/print/PrintHelperKitkat$1;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "PrintHelperKitkat",
+    "Error writing printed content"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/print/PrintHelperKitkat$2;->onWrite([Landroid/print/PageRange; Landroid/os/ParcelFileDescriptor; Landroid/os/CancellationSignal; Landroid/print/PrintDocumentAdapter$WriteResultCallback;)V",
+   "class": "Landroid/support/v4/print/PrintHelperKitkat$2;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "PrintHelperKitkat",
+    "Error writing printed content"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/print/PrintHelperKitkat;->loadBitmap(Landroid/net/Uri; Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;",
+   "class": "Landroid/support/v4/print/PrintHelperKitkat;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "bad argument to loadBitmap",
+    "PrintHelperKitkat",
+    "close fail ",
+    "PrintHelperKitkat",
+    "close fail "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/text/ICUCompatIcs;-><clinit>()V",
+   "class": "Landroid/support/v4/text/ICUCompatIcs;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "libcore.icu.ICU",
+    "getScript",
+    "addLikelySubtags",
+    "ICUCompatIcs"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/text/ICUCompatIcs;->addLikelySubtags(Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Landroid/support/v4/text/ICUCompatIcs;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ICUCompatIcs",
+    "ICUCompatIcs"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/text/ICUCompatIcs;->getScript(Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Landroid/support/v4/text/ICUCompatIcs;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ICUCompatIcs",
+    "ICUCompatIcs"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/util/AtomicFile;->failWrite(Ljava/io/FileOutputStream;)V",
+   "class": "Landroid/support/v4/util/AtomicFile;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AtomicFile",
+    "failWrite: Got exception:"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/util/AtomicFile;->finishWrite(Ljava/io/FileOutputStream;)V",
+   "class": "Landroid/support/v4/util/AtomicFile;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AtomicFile",
+    "finishWrite: Got exception:"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/util/AtomicFile;->startWrite()Ljava/io/FileOutputStream;",
+   "class": "Landroid/support/v4/util/AtomicFile;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AtomicFile",
+    "Couldn't rename file ",
+    " to backup file ",
+    "Couldn't create directory ",
+    "Couldn't create "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/util/LogWriter;->flushBuilder()V",
+   "class": "Landroid/support/v4/util/LogWriter;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Landroid/support/v4/view/ActionProvider;->setVisibilityListener(Landroid/support/v4/view/ActionProvider$VisibilityListener;)V",
+   "class": "Landroid/support/v4/view/ActionProvider;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ActionProvider(support)",
+    "setVisibilityListener: Setting a new ActionProvider.VisibilityListener when one is already set. Are you reusing this ",
+    " instance while it is still in use somewhere else?"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/MenuItemCompat;->getActionProvider(Landroid/view/MenuItem;)Landroid/support/v4/view/ActionProvider;",
+   "class": "Landroid/support/v4/view/MenuItemCompat;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "MenuItemCompat",
+    "getActionProvider: item does not implement SupportMenuItem; returning null"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/MenuItemCompat;->setActionProvider(Landroid/view/MenuItem; Landroid/support/v4/view/ActionProvider;)Landroid/view/MenuItem;",
+   "class": "Landroid/support/v4/view/MenuItemCompat;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "MenuItemCompat",
+    "setActionProvider: item does not implement SupportMenuItem; ignoring"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/ViewCompat$BaseViewCompatImpl;->bindTempDetach()V",
+   "class": "Landroid/support/v4/view/ViewCompat$BaseViewCompatImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "dispatchStartTemporaryDetach",
+    "dispatchFinishTemporaryDetach",
+    "ViewCompat",
+    "Couldn't find method"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/ViewCompat$BaseViewCompatImpl;->dispatchFinishTemporaryDetach(Landroid/view/View;)V",
+   "class": "Landroid/support/v4/view/ViewCompat$BaseViewCompatImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ViewCompat",
+    "Error calling dispatchFinishTemporaryDetach"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/ViewCompat$BaseViewCompatImpl;->dispatchStartTemporaryDetach(Landroid/view/View;)V",
+   "class": "Landroid/support/v4/view/ViewCompat$BaseViewCompatImpl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ViewCompat",
+    "Error calling dispatchStartTemporaryDetach"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/ViewPager;->arrowScroll(I)Z",
+   "class": "Landroid/support/v4/view/ViewPager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    " => ",
+    "arrowScroll tried to find focus based on non-child current focused view "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/ViewPager;->setChildrenDrawingOrderEnabledCompat(Z)V",
+   "class": "Landroid/support/v4/view/ViewPager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "setChildrenDrawingOrderEnabled",
+    "ViewPager",
+    "Can't find setChildrenDrawingOrderEnabled",
+    "ViewPager",
+    "Error changing children drawing order"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/view/ViewPager;->setOffscreenPageLimit(I)V",
+   "class": "Landroid/support/v4/view/ViewPager;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "ViewPager",
+    "Requested offscreen page limit ",
+    " too small; defaulting to "
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SlidingPaneLayout$SlidingPanelLayoutImplJB;-><init>()V",
+   "class": "Landroid/support/v4/widget/SlidingPaneLayout$SlidingPanelLayoutImplJB;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "getDisplayList",
+    "mRecreateDisplayList",
+    "SlidingPaneLayout",
+    "Couldn't fetch getDisplayList method; dimming won't work right.",
+    "SlidingPaneLayout",
+    "Couldn't fetch mRecreateDisplayList field; dimming will be slow."
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SlidingPaneLayout$SlidingPanelLayoutImplJB;->invalidateChildRegion(Landroid/support/v4/widget/SlidingPaneLayout; Landroid/view/View;)V",
+   "class": "Landroid/support/v4/widget/SlidingPaneLayout$SlidingPanelLayoutImplJB;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "SlidingPaneLayout",
+    "Error refreshing display list state"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SlidingPaneLayout;->drawChild(Landroid/graphics/Canvas; Landroid/view/View; J)Z",
+   "class": "Landroid/support/v4/widget/SlidingPaneLayout;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "drawChild: child view ",
+    " returned null drawing cache"
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SlidingPaneLayout;->onMeasure(I I)V",
+   "class": "Landroid/support/v4/widget/SlidingPaneLayout;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "SlidingPaneLayout",
+    "onMeasure: More than two child views are not supported."
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SwipeRefreshLayout;->onInterceptTouchEvent(Landroid/view/MotionEvent;)Z",
+   "class": "Landroid/support/v4/widget/SwipeRefreshLayout;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Got ACTION_MOVE event but don't have an active pointer id.",
+    "Got ACTION_MOVE event but have an invalid active pointer id."
+   ]
+  },
+  {
+   "method": "Landroid/support/v4/widget/SwipeRefreshLayout;->onTouchEvent(Landroid/view/MotionEvent;)Z",
+   "class": "Landroid/support/v4/widget/SwipeRefreshLayout;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Got ACTION_MOVE event but have an invalid active pointer id."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;->getAdvertisingIdInfo(Landroid/content/Context;)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;",
+   "class": "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Calling this from your main thread can lead to deadlock",
+    "AdvertisingIdClient",
+    "GMS remote exception ",
+    "Remote exception",
+    "Interrupted exception"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/auth/GoogleAuthUtil;->getToken(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String; Landroid/os/Bundle;)Ljava/lang/String;",
+   "class": "Lcom/google/android/gms/auth/GoogleAuthUtil;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Calling this from your main thread can lead to deadlock",
+    "clientPackageName",
+    "authtoken",
+    "userRecoveryIntent",
+    "GoogleAuthUtil",
+    "GMS remote exception ",
+    "remote exception",
+    "Interrupted",
+    "Could not bind to service with the given context."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/GooglePlayServicesUtil;->a(I Landroid/app/Activity; I Landroid/content/DialogInterface$OnCancelListener; I)Landroid/app/Dialog;",
+   "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GooglePlayServicesUtil",
+    "Unexpected error code ",
+    "Google Play services is invalid. Cannot recover.",
+    "Network error occurred. Please retry request later.",
+    "Internal error occurred. Please see logs for detailed information",
+    "Developer error occurred. Please see logs for detailed information",
+    "An invalid account was specified when connecting. Please provide a valid account.",
+    "The application is not licensed to the user.",
+    "The date of the device is not valid."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/GooglePlayServicesUtil;->a(Landroid/content/pm/PackageInfo; [[B)[B",
+   "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "X509",
+    "GooglePlayServicesUtil",
+    "Package has more than one signature.",
+    "GooglePlayServicesUtil",
+    "Could not get certificate instance.",
+    "GooglePlayServicesUtil",
+    "Could not generate certificate.",
+    "GooglePlayServicesUtil",
+    "Certificate has expired.",
+    "GooglePlayServicesUtil",
+    "Certificate is not yet valid."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/GooglePlayServicesUtil;->isGooglePlayServicesAvailable(Landroid/content/Context;)I",
+   "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GooglePlayServicesUtil",
+    "The Google Play services resources were not found. Check your project configuration to ensure that the resources are included.",
+    "GooglePlayServicesUtil",
+    "Google Play Store signature invalid.",
+    "GooglePlayServicesUtil",
+    "Google Play Store is missing.",
+    "GooglePlayServicesUtil",
+    "Google Play services signature invalid.",
+    "GooglePlayServicesUtil",
+    "Google Play services is missing.",
+    "GooglePlayServicesUtil",
+    "Google Play services out of date.  Requires 4030500 but found ",
+    "GooglePlayServicesUtil",
+    "Google Play services missing when getting application info."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/GooglePlayServicesUtil;->m(Landroid/content/Context;)V",
+   "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GooglePlayServicesUtil",
+    "GooglePlayServices not available due to error ",
+    "Google Play Services not available"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/GooglePlayServicesUtil;->n(Landroid/content/Context;)V",
+   "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "com.google.android.gms.version",
+    "GooglePlayServicesUtil",
+    "This should never happen.",
+    ".  You must have the",
+    " following declaration within the <application> element: ",
+    "    <meta-data android:name=\"",
+    "com.google.android.gms.version",
+    "\" android:value=\"@integer/google_play_services_version\" />",
+    "A required meta-data tag in your app's AndroidManifest.xml does not exist.  You must have the following declaration within the <application> element:     <meta-data android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/SignInButton;->p(Landroid/content/Context;)V",
+   "class": "Lcom/google/android/gms/common/SignInButton;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "SignInButton",
+    "Sign in button not found, using placeholder instead"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/data/d;->a(Lcom/google/android/gms/common/data/d$a;)[Landroid/database/CursorWindow;",
+   "class": "Lcom/google/android/gms/common/data/d;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "DataHolder",
+    "Allocating additional cursor window for large data set (row ",
+    ")",
+    "DataHolder",
+    "Unable to allocate row to hold data.",
+    ": ",
+    "DataHolder",
+    "Couldn't populate window data for row ",
+    " - allocating new window."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/data/d;->finalize()V",
+   "class": "Lcom/google/android/gms/common/data/d;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "internal object: ",
+    "DataHolder",
+    "Internal data leak within a DataBuffer object detected!  Be sure to explicitly call close() on all DataBuffer extending objects when you are done with them. (",
+    ")"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/common/images/ImageManager$c;->run()V",
+   "class": "Lcom/google/android/gms/common/images/ImageManager$c;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LoadBitmapFromDiskRunnable can't be executed in the main thread",
+    "ImageManager",
+    "OOM while loading bitmap for uri: ",
+    "ImageManager",
+    "closed failed",
+    "ImageManager",
+    "Latch interrupted while posting "
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/bz;->a(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)Lcom/google/android/gms/internal/bw;",
+   "class": "Lcom/google/android/gms/internal/bz;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Location",
+    "No location header to follow redirect.",
+    "Too many redirects.",
+    "Received error HTTP response code: ",
+    "Error while connecting to ad server: "
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cl;->ac()V",
+   "class": "Lcom/google/android/gms/internal/cl;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Pinging URL: ",
+    "Received non-success response code ",
+    " from pinging URL: ",
+    "Error while pinging URL: ",
+    ". "
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->a(Ljava/lang/String; Ljava/lang/Throwable;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->b(Ljava/lang/String; Ljava/lang/Throwable;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->k(I)Z",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->m(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->n(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->o(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->p(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->v(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cn;->q(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/cn;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Ads"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ct;->b(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)Landroid/webkit/WebResourceResponse;",
+   "class": "Lcom/google/android/gms/internal/ct;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "application/javascript",
+    "UTF-8",
+    "UTF-8"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->a(Lcom/google/android/gms/appstate/OnStateLoadedListener; I [B)V",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->deleteState(Lcom/google/android/gms/appstate/OnStateDeletedListener; I)V",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->getMaxNumKeys()I",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->getMaxStateSize()I",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->listStates(Lcom/google/android/gms/appstate/OnStateListLoadedListener;)V",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->loadState(Lcom/google/android/gms/appstate/OnStateLoadedListener; I)V",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->resolveState(Lcom/google/android/gms/appstate/OnStateLoadedListener; I Ljava/lang/String; [B)V",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/cw;->signOut(Lcom/google/android/gms/appstate/OnSignOutCompleteListener;)V",
+   "class": "Lcom/google/android/gms/internal/cw;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "AppStateClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/db;->w(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/db;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Asserts",
+    "checkMainThread: current thread ",
+    " IS NOT the main thread ",
+    "!"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/db;->x(Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/db;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Asserts",
+    "checkNotMainThread: current thread ",
+    " IS the main thread ",
+    "!"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dc;->onClick(Landroid/content/DialogInterface; I)V",
+   "class": "Lcom/google/android/gms/internal/dc;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "SettingsRedirect",
+    "Can't redirect to app settings for Google Play services"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de$a;->handleMessage(Landroid/os/Message;)V",
+   "class": "Lcom/google/android/gms/internal/de$a;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Don't know how to handle this message."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de$b;->be()V",
+   "class": "Lcom/google/android/gms/internal/de$b;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "Callback proxy ",
+    " being reused. This is not safe."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de;->connect()V",
+   "class": "Lcom/google/android/gms/internal/de;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "Calling connect() while still connected, missing disconnect().",
+    "GmsClient",
+    "unable to connect to service: "
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de;->registerConnectionCallbacks(Lcom/google/android/gms/common/GooglePlayServicesClient$ConnectionCallbacks;)V",
+   "class": "Lcom/google/android/gms/internal/de;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "registerConnectionCallbacks(): listener ",
+    " is already registered"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de;->registerConnectionFailedListener(Lcom/google/android/gms/common/GooglePlayServicesClient$OnConnectionFailedListener;)V",
+   "class": "Lcom/google/android/gms/internal/de;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "registerConnectionFailedListener(): listener ",
+    " is already registered"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de;->u(Landroid/os/IBinder;)V",
+   "class": "Lcom/google/android/gms/internal/de;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "service died"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de;->unregisterConnectionCallbacks(Lcom/google/android/gms/common/GooglePlayServicesClient$ConnectionCallbacks;)V",
+   "class": "Lcom/google/android/gms/internal/de;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "unregisterConnectionCallbacks(): listener ",
+    " not found"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/de;->unregisterConnectionFailedListener(Lcom/google/android/gms/common/GooglePlayServicesClient$OnConnectionFailedListener;)V",
+   "class": "Lcom/google/android/gms/internal/de;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GmsClient",
+    "unregisterConnectionFailedListener(): listener ",
+    " not found"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dh;->a(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)V",
+   "class": "Lcom/google/android/gms/internal/dh;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dh;->b(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/dh;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dh;->c(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/dh;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dh;->d(Ljava/lang/String; Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/dh;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dh;->x(I)Z",
+   "class": "Lcom/google/android/gms/internal/dh;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": []
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/dp;->a(Ljava/lang/String; Ljava/lang/String; Landroid/content/Context; Landroid/util/AttributeSet; Z Z Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lcom/google/android/gms/internal/dp;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "@string/",
+    "@string/",
+    ":string/",
+    "Required XML attribute \"",
+    "\" missing",
+    "Could not find resource for ",
+    ": ",
+    "Resource ",
+    " was not a string: "
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ey$a;->handleMessage(Landroid/os/Message;)V",
+   "class": "Lcom/google/android/gms/internal/ey$a;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocationClientHelper",
+    "unknown message in LocationHandler.handleMessage"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ey$b;->onLocationChanged(Landroid/location/Location;)V",
+   "class": "Lcom/google/android/gms/internal/ey$b;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocationClientHelper",
+    "Received a location in client after calling removeLocationUpdates."
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ez$b;->onAddGeofencesResult(I [Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/ez$b;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocationClientImpl",
+    "onAddGeofenceResult called multiple times"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ez$b;->onRemoveGeofencesByPendingIntentResult(I Landroid/app/PendingIntent;)V",
+   "class": "Lcom/google/android/gms/internal/ez$b;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocationClientImpl",
+    "onRemoveGeofencesByPendingIntentResult called multiple times"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ez$b;->onRemoveGeofencesByRequestIdsResult(I [Ljava/lang/String;)V",
+   "class": "Lcom/google/android/gms/internal/ez$b;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocationClientImpl",
+    "onRemoveGeofencesByRequestIdsResult called multiple times"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/ez$d;->a(Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+   "class": "Lcom/google/android/gms/internal/ez$d;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->wtf(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "LocationClientImpl",
+    "Unsupported action: "
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/f;->e(Landroid/content/Context;)V",
+   "class": "Lcom/google/android/gms/internal/f;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/io/FileOutputStream;->write([B I I)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "dex",
+    "ads",
+    ".jar",
+    ".jar",
+    ".dex"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj$a;->a(I Lcom/google/android/gms/wallet/FullWallet; Landroid/os/Bundle;)V",
+   "class": "Lcom/google/android/gms/internal/gj$a;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "com.google.android.gms.wallet.EXTRA_PENDING_INTENT",
+    "WalletClientImpl",
+    "Exception starting pending intent",
+    "com.google.android.gms.wallet.EXTRA_FULL_WALLET",
+    "WalletClientImpl",
+    "Exception setting pending result",
+    "com.google.android.gms.wallet.EXTRA_ERROR_CODE"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj$a;->a(I Lcom/google/android/gms/wallet/MaskedWallet; Landroid/os/Bundle;)V",
+   "class": "Lcom/google/android/gms/internal/gj$a;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "com.google.android.gms.wallet.EXTRA_PENDING_INTENT",
+    "WalletClientImpl",
+    "Exception starting pending intent",
+    "com.google.android.gms.wallet.EXTRA_MASKED_WALLET",
+    "WalletClientImpl",
+    "Exception setting pending result",
+    "com.google.android.gms.wallet.EXTRA_ERROR_CODE"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj$a;->a(I Z Landroid/os/Bundle;)V",
+   "class": "Lcom/google/android/gms/internal/gj$a;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "com.google.android.gm.wallet.EXTRA_IS_USER_PREAUTHORIZED",
+    "WalletClientImpl",
+    "Exception setting pending result"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj;->changeMaskedWallet(Ljava/lang/String; Ljava/lang/String; I)V",
+   "class": "Lcom/google/android/gms/internal/gj;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "WalletClientImpl",
+    "RemoteException changing masked wallet"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj;->checkForPreAuthorization(I)V",
+   "class": "Lcom/google/android/gms/internal/gj;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "WalletClientImpl",
+    "RemoteException during checkForPreAuthorization"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj;->loadFullWallet(Lcom/google/android/gms/wallet/FullWalletRequest; I)V",
+   "class": "Lcom/google/android/gms/internal/gj;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "WalletClientImpl",
+    "RemoteException getting full wallet"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/internal/gj;->loadMaskedWallet(Lcom/google/android/gms/wallet/MaskedWalletRequest; I)V",
+   "class": "Lcom/google/android/gms/internal/gj;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "WalletClientImpl",
+    "RemoteException getting masked wallet"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/maps/internal/q;->w(Landroid/content/Context;)Lcom/google/android/gms/maps/internal/c;",
+   "class": "Lcom/google/android/gms/maps/internal/q;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "Making Creator statically",
+    "com.google.android.gms.maps.internal.CreatorImpl"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/plus/PlusOneButtonWithPopup;->cT()Lcom/google/android/gms/internal/fj;",
+   "class": "Lcom/google/android/gms/plus/PlusOneButtonWithPopup;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->isLoggable(Ljava/lang/String; I)Z",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "PlusOneButtonWithPopup",
+    "PlusOneButtonWithPopup",
+    "Failed to get PlusOneDelegate"
+   ]
+  },
+  {
+   "method": "Lcom/google/android/gms/plus/PlusShare;->V(Ljava/lang/String;)Z",
+   "class": "Lcom/google/android/gms/plus/PlusShare;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "GooglePlusPlatform",
+    "The provided deep-link ID is empty.",
+    " ",
+    "GooglePlusPlatform",
+    "Spaces are not allowed in deep-link IDs."
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/AddActivity;->addPhone()V",
+   "class": "Lpl/lidwin/letmespy/AddActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "phoneadd",
+    "lang",
+    "u",
+    "h",
+    "pname"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/AuthorizeActivity;->authoriseUser()V",
+   "class": "Lpl/lidwin/letmespy/AuthorizeActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "1",
+    "a",
+    "2",
+    "a",
+    "3",
+    "a",
+    "4",
+    "a",
+    "5",
+    "a",
+    "6",
+    "a",
+    "7"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/DashboardActivity;->checkCollectPhone()V",
+   "class": "Lpl/lidwin/letmespy/DashboardActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "iscollect",
+    "lang",
+    "u",
+    "h",
+    "p",
+    "ph"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/DashboardActivity;->collectPhone()V",
+   "class": "Lpl/lidwin/letmespy/DashboardActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "collect",
+    "lang",
+    "u",
+    "h",
+    "p"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/LoginActivity;->loginUser()V",
+   "class": "Lpl/lidwin/letmespy/LoginActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "login",
+    "lang",
+    "email",
+    "password"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/PhoneActivity;->loadPhones()V",
+   "class": "Lpl/lidwin/letmespy/PhoneActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "phone",
+    "lang",
+    "u",
+    "h"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/RegisterActivity;->registerUser()V",
+   "class": "Lpl/lidwin/letmespy/RegisterActivity;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "register",
+    "lang",
+    "email",
+    "password",
+    "pname"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Action;->sendFile(Ljava/lang/String;)V",
+   "class": "Lpl/lidwin/letmespy/library/Action;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "Res",
+    "wysy\u0142am plik",
+    "",
+    "",
+    "Res",
+    "erro "
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/JSONParser;->getJSONFromString(Ljava/lang/String;)Lorg/json/JSONObject;",
+   "class": "Lpl/lidwin/letmespy/library/JSONParser;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "JSON Parser",
+    "Error parsing data: "
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->Connect()V",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->onConnected(Landroid/os/Bundle;)V",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay",
+    "Connected"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->onConnectionFailed(Lcom/google/android/gms/common/ConnectionResult;)V",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay",
+    "Connection failed"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->onDisconnected()V",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay",
+    "Disconnected"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/LocatorPlay;->servicesConnected()Z",
+   "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "locplay",
+    "Google Play services is available.",
+    "locplay",
+    "Google Play services is NOT available."
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/MyIO;->PostFile(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lpl/lidwin/letmespy/library/MyIO;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "\r\n",
+    "--",
+    "*****",
+    "POST",
+    "Connection",
+    "Keep-Alive",
+    "Content-Type",
+    "multipart/form-data;boundary=",
+    "Content-Disposition: form-data; name=\"uploadedfile\";filename=\"",
+    "\"",
+    "ERROR1",
+    "ERROR2",
+    "ERROR3",
+    "ERROR4",
+    "ERROR5",
+    "ERROR5"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/MyIO;->PostString(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;",
+   "class": "Lpl/lidwin/letmespy/library/MyIO;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;-><init>(Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/entity/UrlEncodedFormEntity;-><init>(Ljava/util/List; Ljava/lang/String;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/client/methods/HttpPost;->setEntity(Lorg/apache/http/HttpEntity;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/BasicHttpParams;-><init>()V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setConnectionTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/params/HttpConnectionParams;->setSoTimeout(Lorg/apache/http/params/HttpParams; I)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;-><init>(Lorg/apache/http/params/HttpParams;)V",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/impl/client/DefaultHttpClient;->execute(Lorg/apache/http/client/methods/HttpUriRequest;)Lorg/apache/http/HttpResponse;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpResponse;->getEntity()Lorg/apache/http/HttpEntity;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Lorg/apache/http/HttpEntity;->getContent()Ljava/io/InputStream;",
+     "tainted_args": []
+    },
+    {
+     "sink": "Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "UTF-8",
+    "UTF-8",
+    "IO Error",
+    "Error: ",
+    "",
+    "n",
+    "Buffer Error",
+    "Error: "
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender$sendLogTask;->doInBackground([Ljava/util/List;)Ljava/lang/String;",
+   "class": "Lpl/lidwin/letmespy/library/Sender$sendLogTask;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "v",
+    "ts",
+    "https://letmespy.com/api/",
+    "NF",
+    ""
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendCall(Lpl/lidwin/letmespy/library/Call;)V",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "call",
+    "u",
+    "h",
+    "p",
+    "ph",
+    "m_n",
+    "m_na",
+    "m_d",
+    "m_du",
+    "m_t",
+    "call"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendLoc(Lpl/lidwin/letmespy/library/Loc;)I",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "loc",
+    "u",
+    "h",
+    "p",
+    "ph",
+    "l_lon",
+    "l_lat",
+    "l_d",
+    "loc"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendMsg(Lpl/lidwin/letmespy/library/Msg;)V",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "msg",
+    "u",
+    "h",
+    "p",
+    "ph",
+    "m_n",
+    "m_m",
+    "m_d",
+    "m_t",
+    "msg"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendDebug(Ljava/lang/String;)V",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "debug",
+    "message",
+    "debug"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendFile(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "",
+    "a",
+    "file",
+    "error",
+    "idaction",
+    "u",
+    "h",
+    "p",
+    "ph",
+    "file",
+    "OK",
+    "",
+    "https://letmespy.com/api/index.php?v=",
+    "&ts=",
+    "&a=",
+    "file",
+    "&error=",
+    "&idaction=",
+    "&u=",
+    "&h=",
+    "&p=",
+    "&ph=",
+    "OK",
+    "NF"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendPing()V",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "ping",
+    "u",
+    "h",
+    "p",
+    "ph",
+    "ping"
+   ]
+  },
+  {
+   "method": "Lpl/lidwin/letmespy/library/Sender;->sendReg(Ljava/lang/String;)V",
+   "class": "Lpl/lidwin/letmespy/library/Sender;",
+   "sources": [],
+   "sinks": [
+    {
+     "sink": "Lorg/apache/http/message/BasicNameValuePair;-><init>(Ljava/lang/String; Ljava/lang/String;)V",
+     "tainted_args": []
+    }
+   ],
+   "flows": [],
+   "strings": [
+    "a",
+    "regid",
+    "regid",
+    "u",
+    "h",
+    "p",
+    "ph",
+    "regid"
+   ]
+  }
+ ]
+}

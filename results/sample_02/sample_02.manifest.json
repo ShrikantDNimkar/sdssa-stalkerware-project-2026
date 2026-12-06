@@ -1,0 +1,634 @@
+{
+ "apk": "sample_02.apk",
+ "entry_count": 1071,
+ "dex_files": [
+  "classes.dex"
+ ],
+ "native_libs": [],
+ "assets": [
+  "assets/eula/eula.html",
+  "assets/eula/eula/css/main.css",
+  "assets/eula/eula/css/normalize.min.css",
+  "assets/eula/eula/js/jquery-1.11.1.min.js",
+  "assets/eula/eula/js/main.js"
+ ],
+ "certs": [
+  "META-INF/CERT.RSA"
+ ],
+ "versionCode": 2017013112,
+ "minSdk": 15,
+ "targetSdk": 25,
+ "app_label_raw": "@0x7f090033",
+ "app_label": null,
+ "package": "com.mspy.lite",
+ "versionName": null,
+ "permissions": [
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.CAMERA",
+  "android.permission.INTERNET",
+  "android.permission.READ_CALL_LOG",
+  "android.permission.READ_CONTACTS",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.READ_SMS",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.VIBRATE",
+  "android.permission.WAKE_LOCK",
+  "com.android.launcher.permission.INSTALL_SHORTCUT",
+  "com.android.launcher.permission.UNINSTALL_SHORTCUT",
+  "com.android.vending.BILLING",
+  "com.google.android.c2dm.permission.RECEIVE",
+  "com.mspy.lite.permission.C2D_MESSAGE"
+ ],
+ "components": [
+  {
+   "type": "activity",
+   "attrs": {
+    "android:theme": "@0x7f0c013d",
+    "android:name": "com.mspy.lite.common.ui.SplashActivity",
+    "android:screenOrientation": 1,
+    "noHistory": true
+   },
+   "actions": [
+    "android.intent.action.MAIN",
+    "android.intent.action.VIEW"
+   ],
+   "categories": [
+    "android.intent.category.LAUNCHER",
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ]
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f090083",
+    "android:name": "com.mspy.lite.parent.ui.AccountsViewActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:theme": "@0x7f0c00e8",
+    "android:label": "@0x7f0900d3",
+    "android:name": "com.mspy.lite.parent.ui.AppSettingsActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900f1",
+    "android:name": "com.mspy.lite.common.ui.SelectProfileActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.ui.GrantPermissionsActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900f8",
+    "android:name": "com.mspy.lite.common.ui.LicenseActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900f3",
+    "android:name": "com.mspy.lite.parent.ui.RegisterOrLoginActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900c1",
+    "android:name": "com.mspy.lite.parent.ui.RegisterActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900d5",
+    "android:name": "com.mspy.lite.parent.ui.LoginActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900de",
+    "android:name": "com.mspy.lite.parent.ui.PurchaseSubscriptionActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900f9",
+    "android:name": "com.mspy.lite.child.ui.PairChildActivity",
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900fb",
+    "android:name": "com.mspy.lite.child.ui.ChildCongratulationsActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900fa",
+    "android:name": "com.mspy.lite.parent.ui.PairParentActivity",
+    "android:exported": false,
+    "android:screenOrientation": 1,
+    "windowSoftInputMode": "0x00000002(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.ui.BarcodeCaptureActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.ui.SensorsViewActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.ui.WelcomeActivity",
+    "android:screenOrientation": 1,
+    "noHistory": true
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f090080",
+    "android:name": "com.mspy.lite.parent.ui.ManageSubscriptionActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.ui.UninstallScreenActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900cd",
+    "android:name": "com.mspy.lite.parent.ui.GeoFencingViewActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900f7",
+    "android:name": "com.mspy.lite.parent.ui.panic.PanicActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:label": "@0x7f0900f7",
+    "android:name": "com.mspy.lite.parent.ui.panic.PanicTutorialActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.ui.NewGeoAreaActivity",
+    "android:screenOrientation": 1
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:theme": "@0x7f0c013d",
+    "android:name": "com.mspy.lite.child.ui.PanicStartActivity",
+    "android:exported": true,
+    "noHistory": true
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.service.ChildForegroundService",
+    "enabled": true,
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.controller.DataFlowController",
+    "android:exported": false
+   },
+   "actions": [
+    "com.mspy.lite.parent.controller.CHANGE_PUSH"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.common.controller.NetworkAvailabilityService",
+    "android:permission": "com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.android.gms.gcm.ACTION_TASK_READY"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.common.push.PushNotificationService",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.firebase.MESSAGING_EVENT"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.common.push.InstanceIdChangeService",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.firebase.INSTANCE_ID_EVENT"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.service.DataSenderService",
+    "android:permission": "com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.android.gms.gcm.ACTION_TASK_READY"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.iab.PurchaseNotifierService",
+    "android:permission": "com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.android.gms.gcm.ACTION_TASK_READY"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.controller.LocationAddressesLoader",
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.controller.GeoFenceSyncService",
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.common.push.RegTokenServerNotificationService"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.service.PanicModeService",
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.sensor.InstalledAppsSensor"
+   },
+   "actions": [
+    "android.intent.action.PACKAGE_ADDED",
+    "android.intent.action.PACKAGE_REMOVED",
+    "com.mspy.lite.child.sensor.GATHER_ALL_APPS"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.notifications.NotificationsController",
+    "android:exported": false
+   },
+   "actions": [
+    "com.mspy.lite.parent.controller.CHANGED_BROADCAST",
+    "com.mspy.lite.parent.controller.GEO_FENCING_ACTION"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.mspy.lite.child.receiver.ChildFlowController"
+   },
+   "actions": [
+    "android.intent.action.MY_PACKAGE_REPLACED",
+    "android.intent.action.BOOT_COMPLETED",
+    "com.mspy.lite.push.PAIR_CONFIRMED_PUSH",
+    "com.mspy.lite.push.UNLINK_PUSH",
+    "com.mspy.lite.push.WAKEUP_PUSH",
+    "com.mspy.lite.push.PANIC_START_ACTION",
+    "com.mspy.lite.push.PANIC_STOP_ACTION"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.controller.AppStartReceiver"
+   },
+   "actions": [
+    "android.intent.action.MY_PACKAGE_REPLACED",
+    "android.intent.action.BOOT_COMPLETED"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.adjust.sdk.AdjustReferrerReceiver",
+    "android:exported": true
+   },
+   "actions": [
+    "com.android.vending.INSTALL_REFERRER"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.controller.PanicLocationAddressReceiver",
+    "android:exported": false
+   },
+   "actions": [
+    "com.mspy.lite.parent.controller.PANIC_LOCATION_ADDRESS_RESULT"
+   ],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.mspy.lite.parent.notifications.PushNotificationHandler",
+    "android:exported": false
+   },
+   "actions": [
+    "com.mspy.lite.parent.notifications.HANDLE_PUSH_NOTIFICATION"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.google.firebase.messaging.FirebaseMessagingService",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.firebase.MESSAGING_EVENT"
+   ],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:theme": "@0x7f0c0136",
+    "android:name": "com.google.android.gms.appinvite.PreviewActivity",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.android.gms.appinvite.ACTION_PREVIEW"
+   ],
+   "categories": [
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:theme": "@0x01030010",
+    "android:name": "com.google.android.gms.common.api.GoogleApiActivity",
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "activity",
+   "attrs": {
+    "android:theme": "@0x7f0c0025",
+    "android:name": "com.journeyapps.barcodescanner.CaptureActivity",
+    "clearTaskOnLaunch": true,
+    "stateNotNeeded": true,
+    "android:screenOrientation": 6,
+    "windowSoftInputMode": "0x00000003(t17)"
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.google.android.gms.measurement.AppMeasurementReceiver",
+    "enabled": true,
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.google.android.gms.measurement.AppMeasurementInstallReferrerReceiver",
+    "android:permission": "android.permission.INSTALL_PACKAGES",
+    "enabled": true
+   },
+   "actions": [
+    "com.android.vending.INSTALL_REFERRER"
+   ],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.google.android.gms.measurement.AppMeasurementService",
+    "enabled": true,
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+    "android:permission": "com.google.android.c2dm.permission.SEND",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.android.c2dm.intent.RECEIVE",
+    "com.google.android.c2dm.intent.REGISTRATION"
+   ],
+   "categories": [
+    "com.mspy.lite"
+   ]
+  },
+  {
+   "type": "receiver",
+   "attrs": {
+    "android:name": "com.google.firebase.iid.FirebaseInstanceIdInternalReceiver",
+    "android:exported": false
+   },
+   "actions": [],
+   "categories": []
+  },
+  {
+   "type": "service",
+   "attrs": {
+    "android:name": "com.google.firebase.iid.FirebaseInstanceIdService",
+    "android:exported": true
+   },
+   "actions": [
+    "com.google.firebase.INSTANCE_ID_EVENT"
+   ],
+   "categories": []
+  },
+  {
+   "type": "provider",
+   "attrs": {
+    "android:name": "com.google.firebase.provider.FirebaseInitProvider",
+    "android:exported": false,
+    "android:readPermission": "com.mspy.lite.firebaseinitprovider",
+    "initOrder": 100
+   },
+   "actions": [],
+   "categories": []
+  }
+ ],
+ "meta_data": [
+  {
+   "name": "com.google.android.gms.version",
+   "value": null
+  },
+  {
+   "name": "com.google.android.gms.vision.DEPENDENCIES",
+   "value": null
+  },
+  {
+   "name": "com.google.android.geo.API_KEY",
+   "value": null
+  }
+ ],
+ "manifest_attrs": {
+  "android:allowBackup": false,
+  "android:name": "com.mspy.lite.ParentalApplication"
+ }
+}
