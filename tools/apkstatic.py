@@ -65,6 +65,8 @@ def cmd_manifest(apk):
         permissions = []
         components = []
         manifest_attrs = {}
+        meta = []
+        current = None
         for e in doc['elements']:
             a = {x['name']: (x['raw'] if x['raw'] is not None else x['value']) for x in e['attrs']}
             if e['tag'] == 'manifest':
@@ -85,7 +87,16 @@ def cmd_manifest(apk):
                     if k in a:
                         manifest_attrs[k] = a[k]
             elif e['tag'] in ('activity', 'activity-alias', 'service', 'receiver', 'provider'):
-                components.append({'type': e['tag'], 'attrs': a})
+                comp = {'type': e['tag'], 'attrs': a, 'actions': [], 'categories': []}
+                components.append(comp)
+                current = comp
+            elif e['tag'] == 'action' and current is not None:
+                current['actions'].append(a.get('android:name'))
+            elif e['tag'] == 'category' and current is not None:
+                current['categories'].append(a.get('android:name'))
+            elif e['tag'] == 'meta-data':
+                meta.append({'name': a.get('android:name'),
+                             'value': a.get('android:value') or a.get('android:resource')})
             elif e['tag'] == 'uses-sdk':
                 out['minSdk'] = a.get('android:minSdkVersion')
                 out['targetSdk'] = a.get('android:targetSdkVersion')
@@ -93,6 +104,7 @@ def cmd_manifest(apk):
         out['versionName'] = ver
         out['permissions'] = sorted(set(p for p in permissions if p))
         out['components'] = components
+        out['meta_data'] = meta
         out['manifest_attrs'] = manifest_attrs
     return out
 
@@ -171,7 +183,10 @@ def cmd_apis(apk):
                         continue
                     code = dex.code_item(m['code_off'])
                     for off, op, size in iter_instructions(dex, code):
-                        sig, regs = method_ref_at(dex, code, off)
+                        try:
+                            sig, regs = method_ref_at(dex, code, off)
+                        except IndexError:
+                            sig = None
                         if sig:
                             census[sig] = census.get(sig, 0) + 1
     return dict(sorted(census.items(), key=lambda kv: -kv[1]))
@@ -216,15 +231,21 @@ def disassemble_class(dex, cls):
         lines.append('    .registers %d' % code['registers'])
         for off, op, size in iter_instructions(dex, code):
             base = code['insns_off']
-            raw = _s.unpack_from('<%dH' % size, dex.data, base + off * 2)
+            raw = _s.unpack_from('<%dH' % min(size, 16), dex.data, base + off * 2)
             opname = OPNAME.get(op, 'op-%02x' % op) if isinstance(op, int) else op
             extra = ''
             if isinstance(op, int):
-                sig, regs = method_ref_at(dex, code, off)
+                try:
+                    sig, regs = method_ref_at(dex, code, off)
+                except IndexError:
+                    sig = None
                 if sig:
                     extra = '  # %s' % sig
                 elif op in (0x1a, 0x1b):
-                    sv = string_ref_at(dex, code, off, op)
+                    try:
+                        sv = string_ref_at(dex, code, off, op)
+                    except IndexError:
+                        sv = None
                     if sv is not None:
                         extra = '  # "%s"' % sv.replace('\\', '\\\\').replace('"', '\\"')[:200]
             lines.append('    %04x: %-22s %s%s' % (off, opname,
@@ -278,7 +299,10 @@ def analyze_method_taint(dex, cls, m, sources, sinks):
         u0 = _s.unpack_from('<H', data, base + off * 2)[0]
         aa = u0 >> 8
         if op in INVOKE_OPS:
-            sig, argregs = method_ref_at(dex, code, off)
+            try:
+                sig, argregs = method_ref_at(dex, code, off)
+            except IndexError:
+                continue
             if not sig:
                 continue
             argsets = [regs[r % nregs] for r in argregs]
@@ -292,7 +316,10 @@ def analyze_method_taint(dex, cls, m, sources, sinks):
                     res['flows'].append({'from': s, 'to': sig})
             continue
         if op in (0x1a, 0x1b):
-            sv = string_ref_at(dex, code, off, op)
+            try:
+                sv = string_ref_at(dex, code, off, op)
+            except IndexError:
+                sv = None
             if sv is not None:
                 res['strings'].append(sv)
             regs[aa % nregs] = frozenset()

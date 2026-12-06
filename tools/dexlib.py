@@ -79,6 +79,8 @@ class DexFile:
         self._classes = None
 
     def string(self, idx):
+        if not (0 <= idx < (self.string_ids_size if self._strings is None else len(self._strings))):
+            raise IndexError('string idx %d out of range' % idx)
         if self._strings is None:
             offs = struct.unpack_from('<%dI' % self.string_ids_size, self.data, self.string_ids_off)
             vals = []
@@ -92,7 +94,7 @@ class DexFile:
     def type(self, idx):
         if self._types is None:
             offs = struct.unpack_from('<%dI' % self.type_ids_size, self.data, self.type_ids_off)
-            self._types = [self.string(struct.unpack_from('<I', self.data, o)[0]) for o in offs]
+            self._types = [self.string(o) for o in offs]
         return self._types[idx]
 
     def proto(self, idx):
@@ -120,6 +122,8 @@ class DexFile:
         return self._fields[idx]
 
     def method(self, idx):
+        if not (0 <= idx < (self.method_ids_size if self._methods is None else len(self._methods))):
+            raise IndexError('method idx %d out of range' % idx)
         if self._methods is None:
             vals = []
             for i in range(self.method_ids_size):
@@ -152,14 +156,26 @@ class DexFile:
                 dm, off = uleb128(self.data, off)
                 vm, off = uleb128(self.data, off)
                 fidx = 0
-                for _ in range(sf + inf):
+                for _ in range(sf):
                     d, off = uleb128(self.data, off)
                     a, off = uleb128(self.data, off)
-                    c, off = uleb128(self.data, off)
+                    fidx += d
+                    cls.setdefault('fields', []).append((self.field(fidx), a))
+                fidx = 0
+                for _ in range(inf):
+                    d, off = uleb128(self.data, off)
+                    a, off = uleb128(self.data, off)
                     fidx += d
                     cls.setdefault('fields', []).append((self.field(fidx), a))
                 midx = 0
-                for _ in range(dm + vm):
+                for _ in range(dm):
+                    d, off = uleb128(self.data, off)
+                    a, off = uleb128(self.data, off)
+                    c, off = uleb128(self.data, off)
+                    midx += d
+                    cls['methods'].append({'sig': self.method(midx), 'access': a, 'code_off': c})
+                midx = 0
+                for _ in range(vm):
                     d, off = uleb128(self.data, off)
                     a, off = uleb128(self.data, off)
                     c, off = uleb128(self.data, off)
@@ -178,41 +194,43 @@ class DexFile:
 # ------------------------------------------------------- instruction walking
 
 def _init_opcodes():
+    # Canonical Dalvik opcode sizes in 16-bit code units (formats per
+    # https://source.android.com/docs/core/runtime/instruction-formats).
     sizes = {}
-    for op in range(0x00, 0x0e):
-        sizes[op] = 1
-    sizes[0x0e] = 1
-    for op in range(0x0f, 0x13):
-        sizes[op] = 1
+    def rng(a, b, n):
+        for op in range(a, b + 1):
+            sizes[op] = n
+    rng(0x00, 0x01, 1)          # nop, move
+    sizes[0x02] = 2; sizes[0x03] = 3      # move/from16, move/16
+    rng(0x04, 0x04, 1); sizes[0x05] = 2; sizes[0x06] = 3
+    rng(0x07, 0x07, 1); sizes[0x08] = 2; sizes[0x09] = 3
+    rng(0x0a, 0x12, 1)          # move-result*, move-exception, returns, const/4
     sizes[0x13] = 2; sizes[0x14] = 3; sizes[0x15] = 2
     sizes[0x16] = 2; sizes[0x17] = 3; sizes[0x18] = 5; sizes[0x19] = 2
-    for op in range(0x1a, 0x28):
-        sizes[op] = 2
-    sizes[0x27] = 1
-    sizes[0x28] = 1; sizes[0x29] = 2; sizes[0x2a] = 3
-    sizes[0x2b] = 3; sizes[0x2c] = 3
-    for op in range(0x2d, 0x44):
-        sizes[op] = 2
-    for op in range(0x44, 0x52):
-        sizes[op] = 2
-    for op in range(0x52, 0x6e):
-        sizes[op] = 2
-    for op in range(0x6e, 0x73):
-        sizes[op] = 3
-    sizes[0x73] = 1
-    for op in range(0x74, 0x79):
-        sizes[op] = 3
-    for op in range(0x79, 0x90):
-        sizes[op] = 1
-    for op in range(0x90, 0xd0):
-        sizes[op] = 1 if op < 0xb0 else 2
-    for op in range(0xd0, 0xe3):
-        sizes[op] = 2
-    for op in range(0xe3, 0xfa):
-        sizes[op] = 1
-    sizes[0xfa] = 4; sizes[0xfb] = 4
-    for op in range(0xfc, 0x100):
-        sizes[op] = 3 if op < 0xfe else 2
+    rng(0x1a, 0x1c, 2)          # const-string(+jumbo=3), const-class
+    sizes[0x1b] = 3
+    rng(0x1d, 0x1e, 1)          # monitor-enter/exit
+    rng(0x1f, 0x20, 2)          # check-cast, instance-of
+    sizes[0x21] = 1             # array-length (12x)
+    rng(0x22, 0x23, 2)          # new-instance, new-array
+    rng(0x24, 0x26, 3)          # filled-new-array(+range), fill-array-data
+    sizes[0x27] = 1             # throw
+    sizes[0x28] = 2; sizes[0x29] = 3; sizes[0x2a] = 5   # goto family
+    sizes[0x2b] = 3; sizes[0x2c] = 3   # packed/sparse-switch
+    rng(0x2d, 0x3d, 2)          # cmp*, if-*
+    rng(0x3e, 0x43, 1)          # unused
+    rng(0x44, 0x6d, 2)          # array ops, instance ops, static ops
+    rng(0x6e, 0x72, 3)          # invoke-*
+    sizes[0x73] = 1             # unused
+    rng(0x74, 0x78, 3)          # invoke-*/range
+    rng(0x79, 0x7a, 1)          # unused
+    rng(0x7b, 0x8f, 1)          # unary ops (12x)
+    rng(0x90, 0xaf, 2)          # binary ops (23x)
+    rng(0xb0, 0xcf, 1)          # binary/2addr (12x)
+    rng(0xd0, 0xf9, 1)          # unused
+    sizes[0xfa] = 4; sizes[0xfb] = 4   # invoke-polymorphic(+range)
+    sizes[0xfc] = 3; sizes[0xfd] = 3   # invoke-custom(+range)
+    sizes[0xfe] = 2; sizes[0xff] = 2   # const-method-handle/type
     return sizes
 
 OP_SIZE = _init_opcodes()
@@ -264,6 +282,8 @@ def iter_instructions(dex, code):
                 width = struct.unpack_from('<H', data, base + (off + 1) * 2)[0]
                 cnt = struct.unpack_from('<I', data, base + (off + 2) * 2)[0]
                 n = 4 + (cnt * width + 1) // 2
+            if n > size - off:      # desync guard: clamp to remaining insns
+                n = size - off
             yield (off, 'payload-%02x' % ident, n)
             off += n
             continue
@@ -341,7 +361,7 @@ def parse_string_pool(data, off):
     (typ, hdr_size, size) = struct.unpack_from('<HHI', data, off)
     (str_count, style_count, flags, strings_start, styles_start) = struct.unpack_from('<IIIII', data, off + 8)
     utf8 = bool(flags & 0x100)
-    offsets = struct.unpack_from('<%dI' % str_count, data, off + 20)
+    offsets = struct.unpack_from('<%dI' % str_count, data, off + 28)
     pool = []
     for o in offsets:
         p = off + strings_start + o

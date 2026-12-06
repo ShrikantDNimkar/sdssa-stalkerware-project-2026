@@ -19,6 +19,7 @@ import sys
 import os
 import json
 import glob
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -76,10 +77,15 @@ def cmd_prepare(results_dir, out_dir, max_per_sample=40):
         taint = load_json(tj)
         ioc_path = os.path.join(results_dir, sample, sample + '.iocs.json')
         iocs = load_json(ioc_path) if os.path.exists(ioc_path) else {}
+        NETRE = re.compile(r'HttpPost|HttpGet|HttpClient|execute|openConnection|sendMultipartTextMessage|'
+                           r'sendTextMessage|OutputStream|URLConnection|Socket|BasicNameValuePair|retrofit|Call;', re.I)
         ranked = [m for m in taint['methods'] if m['flows']] + \
-                 [m for m in taint['methods'] if m['sources'] and not m['flows']]
+                 [m for m in taint['methods'] if m['sources'] and not m['flows']] + \
+                 [m for m in taint['methods'] if not m['sources'] and not m['flows'] and
+                  any(NETRE.search(s['sink'] if isinstance(s, dict) else s) for s in m.get('sinks', []))]
         for m in ranked[:max_per_sample]:
-            code = read_smali_for(results_dir, sample, m['class'], m['sig']) or '(code unavailable)'
+            sig = m.get('sig') or m.get('method')
+            code = read_smali_for(results_dir, sample, m['class'], sig) or '(code unavailable)'
             indicators = {
                 'sources': m.get('sources', []),
                 'sinks': [s['sink'] for s in m.get('sinks', [])],
@@ -89,12 +95,12 @@ def cmd_prepare(results_dir, out_dir, max_per_sample=40):
                 'key_like': iocs.get('key_like', [])[:10],
             }
             pid = '%s__%s__%s' % (sample, m['class'][1:-1].replace('/', '_').replace('.', '_'),
-                                   m['sig'].split('->')[-1].split('(')[0])
+                                   sig.split('->')[-1].split('(')[0])
             pid = pid[:180]
             prompts.append({
-                'id': pid, 'sample': sample, 'class': m['class'], 'method': m['sig'],
+                'id': pid, 'sample': sample, 'class': m['class'], 'method': sig,
                 'indicators': indicators, 'code': code[:6000],
-                'prompt': PROMPT_TEMPLATE.format(sample=sample, method=m['sig'],
+                'prompt': PROMPT_TEMPLATE.format(sample=sample, method=sig,
                                                 indicators=json.dumps(indicators, indent=1)[:2000],
                                                 code=code[:6000]),
             })
