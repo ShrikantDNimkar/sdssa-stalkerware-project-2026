@@ -4,7 +4,7 @@
 
 The three Android APKs analysed in this project are potentially harmful software. They were supplied by the course for the Static and Dynamic Software Security Analysis (SDSSA) project.
 
-**Private course repository only — do not redistribute.** The sample provider's rules (`README.txt` in this folder) forbid public redistribution or uploading to online scanners. The APKs are stored here strictly for private academic evaluation and must not be published. Point the tools at this folder, for example:
+**The APK files are not stored in this repository.** The sample provider's rules (`README.txt` in this folder) forbid redistribution or uploading publicly. Obtain the samples from the course, keep them locally outside Git tracking, and point the tools at their folder, for example:
 
 ```bash
 python3 tools/verify/verify_findings.py --apk-dir /path/to/samples --repo .

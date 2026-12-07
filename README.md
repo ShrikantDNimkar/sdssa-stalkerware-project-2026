@@ -21,7 +21,7 @@ All three apps collect and upload SMS, call logs and location. What separates th
 
 ### Safety and scope
 
-- APK binaries are kept strictly inside this **private** course repository for academic submission (`stalkerware_samples_2026/`); the sample provider forbids public redistribution (`stalkerware_samples_2026/README.txt`). Do not make this repository public, and do not install or execute the APKs.
+- APK binaries and sample archives are **not** stored in this public repository: the sample provider forbids redistribution (`stalkerware_samples_2026/README.txt`), and `.gitignore` blocks `*.apk`. Obtain the samples from the course, keep them outside Git tracking, and do not install or execute them.
 - Do not upload the samples to public multi-scanner services.
 - The sample provider requires the archive to be encrypted at rest and not redistributed. `.gitignore` does not encrypt anything.
 - The analysis is static only. No app was executed, and no vendor server was contacted. Setting up the tools did use network access, so the environment was not fully offline.

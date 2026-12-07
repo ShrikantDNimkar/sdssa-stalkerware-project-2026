@@ -24,7 +24,7 @@ The difference between stalkerware and a legitimate parental-control or anti-the
 
 ## 2.1 Samples and handling
 
-The course supplied three APKs with neutral names. We never installed or executed them, never uploaded them to online scanners, and kept them strictly inside our private project repository without redistribution. Identifying the apps was part of the exercise. Table 1 shows what we found; full SHA-256 hashes are in Appendix B. We refer to the samples as S01–S03.
+The course supplied three APKs with neutral names. We never installed or executed them, never uploaded them to online scanners, and kept them out of the project repository. Identifying the apps was part of the exercise. Table 1 shows what we found; full SHA-256 hashes are in Appendix B. We refer to the samples as S01–S03.
 
 | Sample | Identified app (package, version) | Target SDK | Size (bytes) |
 |:-------|:----------------------------------------------------|:-----------|----------:|
