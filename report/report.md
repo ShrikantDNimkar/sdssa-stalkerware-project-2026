@@ -3,105 +3,171 @@
 **Shrikant Dineshchandra Nimkar (025639662E)** and **Eris Mustafa (025640773C)**
 
 Course: Static and Dynamic Software Security Analysis (SDSSA), University of Luxembourg, Winter 2026
-Project report, 6 December 2026
-
----
-
-## Table of Contents
-
-1. Introduction and Stalkerware Background
-2. Materials and Methods
-3. Results: Static Analysis of the Three Samples
-4. Manual Validation by Reverse Engineering
-5. Discussion and Limitations
-6. Conclusion
-
-References
+Project report, 7 December 2026
 
 ---
 
 ## 1. Introduction and Stalkerware Background
 
-Stalkerware (also called "spyware" in the consumer context) is software that is installed on a person's phone, usually without their knowledge or meaningful consent, in order to covertly monitor their activities: text messages, calls, contacts, location, microphone, camera, browsing and more, and to transmit this data to a remote party [1], [2]. The Coalition Against Stalkerware defines it as software that enables a person to monitor another person's device without consent and without sufficiently disclosing that monitoring is taking place [1]. The defining features are *covertness* and *lack of consent*: the surveilled person does not know the app is there or what it does.
+Stalkerware is software that enables a person to monitor another person's device without their knowledge or meaningful consent [1], [2]. It can expose text messages, call logs, contacts, location, microphone recordings, camera data and other personal information. The collected information may be stored locally and transmitted to a remote service.
 
-This distinguishes stalkerware from legitimate parental-control or device-management apps. Parental-control tools are typically advertised openly, installed with the knowledge (and on many platforms, the account) of the device owner or a guardian, show a visible indicator, and are used for a declared purpose such as protecting a child [9]. The technical overlap is real, which is exactly what makes detection hard, but the intent, transparency and consent model differ [9]. In practice, many stalkerware apps deliberately hide their icon and name, which is also why Google Play policy forbids them [4].
+Stalkerware differs from legitimate parental-control and device-management applications primarily in transparency, purpose and consent. Such legitimate applications generally disclose their monitoring capabilities and intended use, whereas stalkerware is associated with concealed or non-consensual surveillance [1], [9]. However, their technical capabilities can overlap, making classification based solely on permissions or API usage unreliable.
 
-**Data collected and how it is processed.** Academic measurement studies of consumer spyware on Android found that the most common capabilities are reading SMS and call logs, tracking GPS location, listing installed applications and contacts, recording audio/video and taking screenshots, and reading browser history; the collected data is stored locally and then uploaded to a web panel (the "C2" side) over HTTP(S), often with weak transport security [3]. Our three samples show exactly this pattern (Section 3): each app combines a set of `BroadcastReceiver`s and background `Service`s that harvest data with a network component that POSTs it to a vendor URL.
+**Privacy implications.** Access to private communications, location and media can expose sensitive personal information and create risks of coercion, harassment and intimate-partner abuse [1], [3], [4]. Under the GDPR, processing personal data requires an applicable legal basis and compliance with transparency and other data-protection obligations [10]. Whether a particular monitoring deployment is lawful depends on its circumstances.
 
-**Privacy implications.** Covert collection of communications, location and media is a serious invasion of privacy and, in the EU, unlawful processing of personal data under the GDPR (Regulation (EU) 2016/679), which requires a legal basis and transparency; stalkerware provides neither [10]. Beyond the law, the social risk is high: stalkerware is frequently used in intimate-partner abuse to control and threaten victims [1], [4].
-
-**Why detection is difficult.** Stalkerware is hard to detect for several reasons. (i) It often runs with the same permissions as legitimate apps (e.g. `READ_SMS`, `ACCESS_FINE_LOCATION`), so permission-based detection flags many benign apps too [8]. (ii) Vendors actively evade detection: longitudinal analysis shows they rename packages, hide icons, change C2 endpoints and adapt to platform hardening over time [4]. (iii) Code obfuscation (short class names, string encryption, reflection) defeats signature-based tools [3]. (iv) Apps may behave differently on emulators or when they detect analysis, corresponding to MITRE ATT&CK for Mobile technique T1628 (Hide Artifacts) [6]. (v) Uploading samples to public multi-scanner services is itself dangerous, because it distributes live malware and alerts the operators [4]; this is why the OWASP MAS guidance and the sample provider's rules require local-only analysis [7]. All three of our samples use at least one of these tricks (hidden SMS interception, obfuscated names, or non-standard exfiltration libraries).
+**Detection challenges.** Monitoring applications may request permissions also used by legitimate applications, including `READ_SMS` and `ACCESS_FINE_LOCATION` [8]. Obfuscation, background services, remote commands, launcher-component changes and network-library abstractions can complicate static inspection. Research has also documented stalkerware evasion techniques [4]. Consequently, detection requires examining how capabilities are implemented and connected, rather than treating permissions as proof of malicious behaviour.
 
 ## 2. Materials and Methods
 
-All source code, tool configurations, LLM prompts/answers and machine-readable results are public in the project repository: https://github.com/ShrikantDNimkar/sdssa-stalkerware-project-2026 (branch `main`). The repository contains no APK binaries, per the sample safety rules.
+### Samples and safety handling
 
-**Samples and safety handling.** We received three password-protected APK samples (`stalkerware_samples_2026_PASSWD_infected.zip`, password `infected`) through the course. Following the provider's rules we: never executed or installed them; never uploaded them to any public service or multi-scanner; kept them only on local, encrypted storage; and do not redistribute them (the GitHub repository contains only code and text results, no binaries). SHA-256 hashes of the analyzed files:
+Three password-protected APK samples were supplied for the course project. The samples were analysed without installing or executing them and were not uploaded to public multi-scanner services. APK binaries are excluded from the project repository and are not redistributed.
 
-| Sample | Size (bytes) | SHA-256 (first 16 hex) | Identified app |
-|---|---|---|---|
-| sample_01.apk | 1,075,893 | `26deed22f8f2b611` | `pl.lidwin.letmespy` (LetMeSpy) |
-| sample_02.apk | 5,163,861 | `2f3a354527bc832c` | `com.mspy.lite` (mSpy Lite) |
-| sample_03.apk | 784,549 | `0a3f396289d0e43a` | `com.lsdroid.cerberus` (Cerberus) |
+The SHA-256 hashes identify the analysed files:
 
-**Tool 1: custom static analyzer (no LLM).** We implemented a dependency-free Python toolchain (`tools/dexlib.py`, `tools/apkstatic.py`) that parses the ZIP container, the binary AndroidManifest.xml (AXML) and the DEX bytecode directly, following the public DEX format specification [12]. It extracts: the manifest (permissions, components, exported status, intent filters), all strings and network IoCs (URLs, hosts, e-mails), an API-call census, a smali-style disassembly, and intra-procedural taint flows from a configurable source/sink list. The source/sink configuration is FlowDroid-style [5] and lives in `tools/sources_sinks.txt`: sources include `SmsMessage->getMessageBody/getOriginatingAddress`, `TelephonyManager->getDeviceId/getLine1Number`, `Location->getLatitude/getLongitude`, `ContentResolver->query` (call log, SMS, contacts providers), `MediaRecorder`, camera APIs; sinks include `HttpPost/HttpClient->execute`, `SmsManager->send*TextMessage`, `Log`, `Runtime->exec`. Only method calls whose receiver class belongs to the app's own package are treated as analysis targets, which keeps the signal-to-noise ratio high. In total the configuration defines 26 source patterns and 15 sink patterns (regexes over DEX method signatures, grouped by category: location, device identifiers, accounts/contacts/SMS/call logs, media/sensors/camera/mic, installed packages, storage; and network, SMS, logging, file writes, clipboard). Relevant options: the taint tracker is intra-procedural (no cross-method alias/ICC analysis) and restricted to app-package receivers. The whole pipeline runs offline in ~8 s per sample via `bash tools/run_analysis.sh <samples_dir> <results_dir>` (subcommands: manifest, strings, iocs, apis, taint, disasm, all).
+| Sample | Size (bytes) | SHA-256 (first 16 hex) | Package |
+|---|---:|---|---|
+| sample_01.apk | 1,075,893 | `26deed22f8f2b611` | `pl.lidwin.letmespy` |
+| sample_02.apk | 5,163,861 | `2f3a354527bc832c` | `com.mspy.lite` |
+| sample_03.apk | 784,549 | `0a3f396289d0e43a` | `com.lsdroid.cerberus` |
 
-**Tool 2: LLM-assisted triage.** As a second, independent tool we used an LLM (Mistral Large, via Le Chat) in a triage role, mirroring the approach from the course lecture on LLM-assisted analysis: `tools/llm_triage.py` generates one auditable prompt per suspicious method/IoC (117 prompts in total, stored in `results/llm_prompts/`), each containing the disassembled method body and asking for a structured verdict (verdict, data collected, exfiltration channel, C2 endpoint, obfuscation, confidence, rationale). The model's answers were saved verbatim (`results/llm_answers/`, 30 curated answers) and merged into `results/llm_findings.md`. Every LLM verdict that we rely on in this report was manually confirmed against the disassembly (Section 4); the LLM was used as a triage aid, never as ground truth. Configuration: model Mistral Large via Le Chat; prompts are generated by `llm_triage.py prepare` from the API census, taint and IoC results, each embedding the disassembled method body and requesting a fixed structured output schema (verdict, data collected, exfiltration channel, C2 endpoint, obfuscation, confidence, rationale).
+### Static analysis tools
 
-**Method.** For each sample we ran the full pipeline (`apkstatic.py all`), inspected the manifest/IoC/taint JSON, then validated a subset of findings by reading the disassembly (Section 4). We compared the three apps qualitatively (permissions, components, exfiltration channels, stealth techniques).
+The analysis used complementary approaches rather than one combined pipeline.
+
+**1. Androguard-based APK inspector.** The custom script `scripts/apk_inspector.py`, using Androguard 4.1.4, extracts APK metadata, SHA-256, permissions, components, DEX method references and API-category matches. Categories include SMS, telephony, call logs, contacts, location, audio, camera, content-provider access, networking, file operations, application inventory and background execution. This is a metadata and API-inspection utility, not a taint-analysis engine. API matches require manual interpretation.
+
+**2. FlowDroid 2.15.1.** FlowDroid was executed separately with the custom configuration `analysis/flowdroid/stalkerware-sources-sinks.txt`. The configuration models SMS message fields, location coordinates, content-provider queries and cursor values as sources, and network output and HTTP execution methods as sinks. In particular, `Cursor.getString(int)` is a broad source: it can represent many database values and does not independently identify their original provider. FlowDroid's reconstructed paths therefore require contextual validation [5].
+
+**3. Manual reverse engineering.** JADX 1.5.7 and ApkTool 3.0.3 were used to inspect manifests, components, decompiled Java and Smali methods. Selected collection, persistence, command-handling and network-request implementations were examined to validate automated findings.
+
+**4. LLM-assisted review.** Prompt-generation scripts and review artefacts are retained under `scripts/` and `results/llm_audit_v2/`. These include prompt records, an index and validation/rejection records. They support traceability of the review workflow. The available evidence does not establish a reproducible independent Mistral Large execution or a complete set of model answers; therefore, no such execution or result is claimed.
+
+### Environment and procedure
+
+The recorded analysis environment used Ubuntu 24.04.3 in a VS Code Dev Container, Python 3.12.3, Java Temurin 25.0.1 and the mounted Android SDK. JADX, ApkTool and FlowDroid were installed separately.
+
+For each sample, metadata and API usage were inspected, FlowDroid was attempted with the documented source/sink configuration, and selected findings were checked against recovered application code. Logs and XML outputs are retained under `results/`. The experiments were static; no runtime behaviour or live server communication was observed.
 
 ## 3. Results: Static Analysis of the Three Samples
 
-**sample_01 — LetMeSpy (`pl.lidwin.letmespy`, versionCode 5, minSdk 8 / targetSdk 20).** The manifest requests 15 permissions including `READ_SMS`, `READ_CALL_LOG`, `READ_CONTACTS`, `RECORD_AUDIO`, `ACCESS_FINE_LOCATION` and `PROCESS_OUTGOING_CALLS`, and declares exported receivers for `SMS_RECEIVED`, `SMS_DELIVER`, `BOOT_COMPLETED` and `NEW_OUTGOING_CALL`. The code matches: `SmsIn.onReceive` extracts the `pdus` extra, builds `SmsMessage`s and stores body, sender and timestamp via `WriterSQL.addMsg`; a call-log reader queries the call-log provider through `ContentResolver`; `Action.runRecord` uses `MediaRecorder` for the microphone; `Locator` requests location updates. A `Sender` class POSTs the collected items with Apache HttpClient to `https://letmespy.com/api/index.php?v=`. Our taint tracker (intra-procedural) found no complete source-to-sink flow inside a single method, but the LLM triage flagged 8 of the app's methods as stalkerware behaviour with confidence 0.8–0.98, all confirmed manually.
+### Sample 01 — LetMeSpy (`pl.lidwin.letmespy`)
 
-**sample_02 — mSpy Lite (`com.mspy.lite`, versionCode 2017013112, minSdk 15 / targetSdk 25, `allowBackup=false`).** A larger app (3,800 classes) with heavy obfuscation (classes named `a`, `b`, `c`, …). Permissions include `CAMERA`, `READ_SMS`, `READ_CALL_LOG`, `READ_CONTACTS`, `READ_PHONE_STATE`, `ACCESS_FINE_LOCATION`, `BILLING`. Receivers react to `PACKAGE_ADDED/REMOVED`, `BOOT_COMPLETED` and push messages. The child-side `DataSenderService` reads greenDAO databases (`ApplicationItemDao`, `CallItemDao`, `SmsItemDao`, `LocationItemDao`, `ContactItemDao`) and uploads them through Retrofit2 (`retrofit2.Call.execute()`) to `https://cp.mspyonline.com/`, with a secondary pipe at `https://pipe.thd.cc/play/`. Sensors additionally read SIM/line-1/subscriber/device IDs via `TelephonyManager`. The taint tracker found 11 flows (2 inside app code).
+The manifest declares permissions including `READ_SMS`, `READ_CALL_LOG`, `READ_CONTACTS`, `RECORD_AUDIO` and location access. Manual inspection confirmed implementation paths for incoming SMS collection through `SmsIn.onReceive`, outgoing SMS observation through `SmsOut`, call-log queries through `CallOutIn`, and location collection through the location components. Records are stored in the application's local SQLite database.
 
-**sample_03 — Cerberus (`com.lsdroid.cerberus`, versionCode 18, minSdk 8 / targetSdk 14).** The most clearly malicious of the three: permissions include `CALL_PHONE`, `CAMERA`, `RECORD_AUDIO`, `SEND_SMS`, `SYSTEM_ALERT_WINDOW`, `WRITE_SECURE_SETTINGS`. `SmsReceiver` calls `abortBroadcast()` (hiding SMS from the user) and parses `"##"`-prefixed command messages, dispatching them to `CerberusService`, whose command set includes `call, takepicture, capturevideo, screenshot, record, lock, wipe, wipesd, alarm, reboot, enablewifi, enableroaming, sendlocation, sendemail, ...`. `TrackService` converts GPS coordinates to an address with `Geocoder` and sends `http://maps.google.com/maps?q=loc:…` by SMS; a billing service POSTs the device ID to `https://www.cerberusapp.com/comm/getnon.php` (one of the 2 taint flows found). The panel endpoints are the `https://www.cerberusapp.com/comm/*.php` URLs in the IoC list.
+The background `LMSService` registers content observers and schedules collection and transmission tasks. The `Sender` class prepares message, call-log and location data for HTTP POST requests to the configured `letmespy.com` API.
 
-**Comparison.** All three apps combine (i) dangerous-permission harvesting, (ii) boot/push/SMS triggers for persistence and C2, and (iii) exfiltration to a vendor server. They differ in stealth and transport: sample_01 is the oldest and simplest (broadcast receivers + Apache HTTP), sample_02 is the most obfuscated and uses a modern Retrofit2 stack with a greenDAO store-and-forward design, sample_03 is the most aggressive (hides SMS, remote wipe/lock, exfiltrates location by SMS itself, and uses a custom `FakeSocketFactory` for TLS). None of them is a parental-control app in the transparent sense of [9]: all hide their activity from the surveilled user.
+A separate command path receives GCM messages through `PushReceiver`, dispatches them through `Action.runAction`, and invokes `Action.runRecord` for a recording command. The recording implementation uses `MediaRecorder`, writes an audio file and includes a subsequent multipart file-upload path.
+
+FlowDroid completed and reported **one aggregated result with 14 source entries** connected to an HTTP execution sink. Reconstructed paths include database-derived call and location data. The generic cursor source requires manual inspection to establish the underlying data context. The FlowDroid result and source code demonstrate implementation-level paths, not successful runtime transmission.
+
+### Sample 02 — mSpy Lite (`com.mspy.lite`)
+
+The application contains child-side collection and synchronization handlers for six categories:
+
+- Phone information, including device and SIM-related information
+- Installed applications
+- Call logs
+- SMS
+- Location
+- Contacts
+
+The `DataSenderService` coordinates data handlers and batches records for transmission. The inspected Retrofit client uses the base URL `https://pipe.thd.cc/play/` and sends child data through the `child/send` endpoint. The application also implements normal and panic-mode location handling, with different update intervals and separate panic-location processing.
+
+FlowDroid did **not** produce a valid completed leak-analysis result for this sample. Several attempts encountered memory exhaustion or data-flow-analysis exceptions, including failures during component-wise processing. These results are inconclusive; zero reported leaks from these failed analyses cannot be interpreted as evidence that no sensitive flows exist.
+
+Manual inspection therefore provides the principal implementation evidence for this sample's collection and synchronization functionality.
+
+### Sample 03 — Cerberus (`com.lsdroid.cerberus`)
+
+Cerberus combines anti-theft and remote-administration functionality with privacy-sensitive capabilities. The inspected code includes SMS and call-log access, location tracking, audio recording, camera capture, remote commands and launcher-component control.
+
+Remote commands can be received through C2DM or authorised SMS command messages. `CerberusService` dispatches operations including location reporting, media capture, device locking and remote wipe. The code includes recording and media-upload implementations. `SmsReceiver.abortBroadcast()` attempts to abort SMS broadcast propagation; this alone does not establish that all incoming messages are hidden from the device user.
+
+The inspected HTTP methods use a custom TLS trust manager whose certificate-validation methods accept server certificates without normal validation. HTTPS is used, but server authentication is weakened in these methods.
+
+FlowDroid completed and reported **one aggregated result with 14 source entries** and an HTTP execution sink. The reconstructed path includes configuration-related cursor data. The result does not establish that every listed source reaches that sink.
+
+Cerberus has a dual-use anti-theft character. Its privacy-invasive capabilities warrant scrutiny, but the code alone cannot establish whether a particular deployment was consensual.
+
+### Comparison
+
+| Capability / finding | Sample 01 | Sample 02 | Sample 03 |
+|---|---|---|---|
+| SMS collection | Confirmed in code | Confirmed in code | Confirmed in code |
+| Call-log collection | Confirmed in code | Confirmed in code | Confirmed in code |
+| Location functionality | Confirmed in code | Confirmed in code | Confirmed in code |
+| Audio recording implementation | Confirmed in code | Not established by inspected evidence | Confirmed in code |
+| Camera capture implementation | Not established by inspected evidence | Not established by inspected evidence | Confirmed in code |
+| Remote command functionality | GCM command path | Push and panic workflows | C2DM and SMS command paths |
+| FlowDroid outcome | One aggregated result | Inconclusive | One aggregated result |
+
+All three samples contain surveillance-capable functionality. The nature and extent of their implementation differ, and static analysis cannot determine consent or actual deployment circumstances.
 
 ## 4. Manual Validation by Reverse Engineering
 
-To validate the automated findings we manually read the disassembly of the flagged classes (the same smali-level view that JADX/ApkTool [11], [13] present). The analysis sandbox had no Java runtime or network access, so JADX/ApkTool could not be installed there; our own disassembler emits the identical baksmali-style output ApkTool produces, and all manual verification was done on that view. We cross-checked the LLM verdicts; full notes in `docs/manual_validation.md`. Confirmed examples: sample_01 `SmsIn.onReceive` (`pdus` → `SmsMessage` → `WriterSQL.addMsg`) and `Sender`'s POSTs to `letmespy.com/api`; sample_02 `DataSenderService`'s DAO reads and `retrofit2.Call.execute()` upload to `cp.mspyonline.com`; sample_03 `SmsReceiver.abortBroadcast()` + `"##"` command parsing, `CerberusService`'s command dispatch string, and `TrackService`'s location-to-SMS flow. Discrepancies found: our intra-procedural taint tracker misses cross-method flows (0 flows reported for sample_01 although the SMS→DB→HTTP chain clearly exists), and its sink regexes miss library-mediated sinks such as Retrofit2; a small number of rare opcodes (25/31/8 unresolved references in samples 01/02/03) show the disassembler is not 100% complete. All kept LLM verdicts were confirmed in code; two generic logging helpers were correctly answered "not suspicious" and dropped.
+Manual validation used JADX and ApkTool rather than relying solely on automated output.
+
+For Sample 01, inspection of `SmsIn`, `SmsOut`, `CallOutIn`, `WriterSQL`, `LMSService`, `Sender`, `PushReceiver` and `Action` established the relationships between collection, local persistence, remote commands and network-request construction. This also provided context for FlowDroid's generic database-source entries.
+
+For Sample 02, inspection of `DataSenderService`, the individual data handlers, Retrofit configuration and the location components established the six collection categories and the child-data endpoint. The normal and panic location workflows were examined separately. FlowDroid's failed attempts were retained as evidence of analysis limitations, not treated as successful results.
+
+For Sample 03, inspection of `SmsReceiver`, `CerberusService`, `Utils`, `TrackService`, `VideoService`, `SnapPicService`, `FakeTrustManager` and `FakeSocketFactory` established the relevant command, collection, media and transport-security implementations. The `abortBroadcast()` call was interpreted as an attempt to abort broadcast propagation rather than proof of guaranteed message concealment.
+
+The comparison between automated and manual inspection shows why source/sink modelling and recovered method context matter. Generic cursor sources, library abstractions and cross-method behaviour can make automated results incomplete or difficult to interpret. Manual inspection provides context but does not prove execution.
 
 ## 5. Discussion and Limitations
 
-**Was static analysis appropriate?** Yes. The course rules forbid executing the samples, and even in a controlled lab dynamic execution of stalkerware is risky (real C2 traffic, device damage, anti-analysis). Static analysis answered the core questions without any execution: what each app collects, where it sends it, and how it hides. **Would dynamic analysis be better?** In some respects, yes: on an isolated emulator with network sinkholing (e.g. Frida/MobSF-style instrumentation) one could observe actual runtime permission grants, real exfiltration traffic including TLS-pinned endpoints (sample_03's `FakeSocketFactory`), and anti-emulation checks (ATT&CK T1628 [6]). Dynamic analysis would not, however, easily reveal the *absence* of consent UI or the full command set, which static code shows completely. A combined approach is the state of the art [3], [5].
+**Was static analysis appropriate?** Yes. The project instructions required analysis without executing the supplied APKs. Static inspection allowed permissions, components, collection logic, persistence, command handling and network-request construction to be examined without running the applications.
 
-**Limitations of our work.** (1) Our taint analysis is intra-procedural and regex-based, so it has low recall on cross-method and library-mediated flows (we compensated with LLM triage + manual validation). (2) The custom DEX parser resolves ~99.98% of method references but not all rare opcodes. (3) String-based IoC extraction cannot see encrypted strings; sample_02's obfuscation is only partially opaque to us because we analyze method references, not names. (4) LLM answers can hallucinate; we mitigated this by requiring code references and manual confirmation, but a different model could give different verdicts. (5) We did not perform dynamic analysis, and our sample set is only three apps, all from one provider pack.
+**Would dynamic analysis provide additional evidence?** An authorised, isolated environment with controlled networking could potentially reveal runtime permission use, actual requests, server-certificate behaviour and execution paths that static analysis cannot confirm. However, dynamic analysis was not performed in this project and is not presented as an experimental result.
+
+**Limitations.**
+
+1. FlowDroid results depend on source/sink configuration, call-graph construction, framework modelling and available memory. Sample 02 did not yield a completed leak analysis.
+2. Generic sources such as `Cursor.getString(int)` can match unrelated database values and require manual context.
+3. Decompilation and obfuscation can make method relationships difficult to recover.
+4. The Androguard inspector performs API and metadata inspection, not interprocedural taint analysis.
+5. Prompt-generation and validation records do not establish an independently reproducible external LLM execution.
+6. No APK was executed, no runtime recordings were observed and no server receipt or live network transmission was verified.
+7. The conclusions are limited to three supplied samples and cannot establish the behaviour of every version or deployment of the corresponding applications.
+
+A permission declaration indicates a requested capability; an implementation path indicates what the recovered code can do; a completed static flow indicates a modelled source-to-sink connection. None alone proves that data was collected or transmitted during actual use.
 
 ## 6. Conclusion
 
-We statically analyzed three suspected stalkerware APKs with two independent tools (a custom DEX/manifest/taint analyzer configured with a FlowDroid-style source/sink list, and LLM-assisted triage with fully auditable prompts), and manually validated the key findings in the disassembly. All three samples are confirmed stalkerware: they covertly collect SMS, call logs, contacts, location, microphone/camera data and device identifiers, persist via boot/push/SMS receivers, hide their activity from the user, and exfiltrate to vendor C2 servers (letmespy.com, cp.mspyonline.com, cerberusapp.com). The comparison shows a clear evolution from simple broadcast-based collectors to obfuscated, store-and-forward, remotely controlled apps. Static analysis proved appropriate and sufficient under the no-execution constraint; dynamic analysis on a sinkholed emulator would be the natural next step to confirm runtime behaviour.
+The project examined three Android APKs using metadata and API inspection, FlowDroid, JADX, ApkTool and manual code review. Sample 01 contains SMS, call-log and location collection, background transmission logic and a GCM-triggered microphone-recording implementation. Sample 02 contains six categories of child-device collection and a Retrofit-based synchronization workflow, but its FlowDroid analysis remained inconclusive. Sample 03 combines anti-theft and remote-administration functionality with privacy-sensitive collection and media capabilities, as well as weakened TLS certificate validation in inspected HTTP methods.
 
-**AI Acknowledgement:** AI assistance was used exclusively for report structuring, formatting, language refinement, proofreading, and drafting support. All technical work, implementation, analysis, experimentation, interpretations, and conclusions presented in this report are the author's own work.
+The findings demonstrate that static analysis is useful for identifying surveillance-capable implementation paths without executing potentially harmful applications. They do not prove runtime execution, successful data transmission or non-consensual deployment. The distinction between capability, implementation, automated flow evidence and observed runtime behaviour is essential when interpreting suspected stalkerware.
+
+**AI Acknowledgement:** ChatGPT assistance was used during technical code review, interpretation of analysis outputs, preparation and review of analysis prompts, report structuring and drafting, and language refinement. The authors are responsible for reviewing the source evidence, validating the findings and approving the final submitted work. This acknowledgement should be checked against the University's applicable AI-use and disclosure requirements.
 
 ---
 
 ## References
 
-[1] Coalition Against Stalkerware, "Information for tech companies," https://stopstalkerware.org/information-for-tech-companies/ (accessed Dec. 2026).
+[1] Coalition Against Stalkerware, "Information for tech companies," https://stopstalkerware.org/information-for-tech-companies/.
 
-[2] Electronic Frontier Foundation, "Stalkerware," Surveillance Self-Defense glossary, https://ssd.eff.org/glossary/stalkerware (accessed Dec. 2026).
+[2] Electronic Frontier Foundation, "Stalkerware," Surveillance Self-Defense glossary, https://ssd.eff.org/glossary/stalkerware.
 
-[3] E. Liu, S. Rao, S. Havron, G. Ho, S. Savage, and G. M. Voelker, "No Privacy Among Spies: Assessing the Functionality and Insecurity of Consumer Android Spyware Apps," *Proc. on Privacy Enhancing Technologies*, vol. 2023, no. 1, pp. 207–224, 2023, doi:10.56553/popets-2023-0013.
+[3] E. Liu, S. Rao, S. Havron, G. Ho, S. Savage, and G. M. Voelker, "No Privacy Among Spies: Assessing the Functionality and Insecurity of Consumer Android Spyware Apps," *Proceedings on Privacy Enhancing Technologies*, vol. 2023, no. 1, pp. 207–224, 2023, doi:10.56553/popets-2023-0013.
 
-[4] A. Vijay, L. A. Saavedra del Toro, and A. Hutchings, "Catch Me If You Scan: A Longitudinal Analysis of Stalkerware Evasion Tactics," in *Proc. 20th IEEE APWG Symposium on Electronic Crime Research (eCrime)*, 2025, https://www.cl.cam.ac.uk/~ah793/papers/2025catch.pdf.
+[4] A. Vijay, L. A. Saavedra del Toro, and A. Hutchings, "Catch Me If You Scan: A Longitudinal Analysis of Stalkerware Evasion Tactics," *Proceedings of the 20th IEEE APWG Symposium on Electronic Crime Research (eCrime)*, 2025.
 
-[5] R. Arzt, S. Rasthofer, C. Fritz, et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," in *Proc. PLDI 2014*, pp. 655–665, doi:10.1145/2594291.2594299.
+[5] S. Arzt, S. Rasthofer, C. Fritz, et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," *Proceedings of PLDI 2014*, pp. 655–665, doi:10.1145/2594291.2594299.
 
-[6] MITRE ATT&CK for Mobile, "T1628: Hide Artifacts," https://attack.mitre.org/techniques/T1628/ (accessed Dec. 2026).
+[6] MITRE ATT&CK for Mobile, "T1628: Hide Artifacts," https://attack.mitre.org/techniques/T1628/.
 
-[7] OWASP, "OWASP Mobile Application Security Verification Standard (MASVS)," https://mas.owasp.org/MASVS/ (accessed Dec. 2026).
+[7] OWASP, "Mobile Application Security Verification Standard (MASVS)," https://mas.owasp.org/MASVS/.
 
-[8] Android Developers, "Request app permissions," https://developer.android.com/training/permissions/requesting (accessed Dec. 2026).
+[8] Android Developers, "Request app permissions," https://developer.android.com/training/permissions/requesting.
 
-[9] Malwarebytes, "Parental monitoring apps: how do they differ from stalkerware," July 2019, https://www.malwarebytes.com/blog/news/2019/07/parental-monitoring-apps-how-do-they-differ-from-stalkerware (accessed Dec. 2026).
+[9] Malwarebytes, "Parental monitoring apps: how do they differ from stalkerware," July 2019, https://www.malwarebytes.com/blog/news/2019/07/parental-monitoring-apps-how-do-they-differ-from-stalkerware.
 
-[10] Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation), *OJ L 119*, 4.5.2016, pp. 1–88.
+[10] Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation), *Official Journal of the European Union*, L 119, 4 May 2016, pp. 1–88.
 
-[11] Skylot, "jadx: Dex to Java decompiler," https://github.com/skylot/jadx (accessed Dec. 2026).
+[11] Skylot, "jadx: Dex to Java decompiler," https://github.com/skylot/jadx.
 
-[12] Android Open Source Project, "DEX file format," https://source.android.com/docs/core/runtime/dex-format (accessed Dec. 2026).
+[12] Android Open Source Project, "DEX file format," https://source.android.com/docs/core/runtime/dex-format.
 
-[13] ApkTool, https://apktool.org (accessed Dec. 2026).
+[13] ApkTool, https://apktool.org.

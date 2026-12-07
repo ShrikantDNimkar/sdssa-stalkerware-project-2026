@@ -1,0 +1,19 @@
+{
+  "assessment_id": "sdssa-llm-audit-v3",
+  "date": "2026-12-07",
+  "model": "GPT-6",
+  "interface": "ChatGPT",
+  "provider_execution": "ChatGPT conversation",
+  "external_api_execution": false,
+  "assessment_type": "LLM-assisted static code review",
+  "samples_assessed": 3,
+  "input_provenance": "Previously inspected JADX/Smali implementation findings and method-level code details recorded during this project conversation.",
+  "validation": "Compared against previously inspected implementation evidence and FlowDroid results.",
+  "limitations": [
+    "No APK was executed or installed.",
+    "No live server communication was performed.",
+    "The assessments are not independent proof of runtime behaviour.",
+    "This was not a fresh independent analysis of complete source files.",
+    "Historical Mistral-labelled outputs could not be independently verified."
+  ]
+}
