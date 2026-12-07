@@ -1,12 +1,19 @@
-# Safety: never commit the stalkerware samples (sample provider rules: no redistribution, no public upload)
+# Safety: never commit the stalkerware samples.
+# Sample provider rules: keep the archive encrypted at rest, do not redistribute, no public upload.
+# See stalkerware_samples_2026/README.txt.
 samples/
-*.apk
 stalkerware_samples_2026/*.apk
+*.apk
+*.apks
+*.aab
+*.xapk
+extracted/
 
 # Regenerable local analysis artifacts (recreate with tools/run_analysis.sh and tools/llm_triage.py)
-__pycache__/
 results/*/smali/
 results/*/*.strings.txt
+analysis/jadx/
+analysis/apktool/
 
 # Python environments and caches
 .venv/
@@ -14,20 +21,16 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Android APK samples and extracted application contents
-samples/
-*.apk
-*.apks
-*.aab
-extracted/
-analysis/jadx/
-analysis/apktool/
-
 # Downloaded analysis tools
 tools/flowdroid/*.jar
 tools/flowdroid/*.zip
 tools/jadx-*/
 tools/apktool.jar
+
+# LaTeX build by-products (report/build)
+*.aux
+*.out
+*.toc
 
 # Temporary and generated files
 *.tmp

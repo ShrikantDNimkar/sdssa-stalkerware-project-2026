@@ -1,5 +1,7 @@
 # LLM-Assisted Static Code Review — Audit v3
 
+> **Correction (7 December 2026):** the FlowDroid context quoted in §3 for Samples 01 and 03 is corrected in [`ERRATA.md`](ERRATA.md). FlowDroid *does* confirm the `replyConnect()` location flow. The model's findings themselves are unchanged.
+
 **Date:** 2026-12-07  
 **Model:** GPT-6  
 **Interface:** ChatGPT  
