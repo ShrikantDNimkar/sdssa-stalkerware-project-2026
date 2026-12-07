@@ -1,0 +1,562 @@
+{
+  "project": "SDSSA 2026 - Static analysis of suspected stalkerware Android applications",
+  "generated": "2026-12-07",
+  "verifier": "tools/verify/verify_findings.py (static; APKs parsed, never executed)",
+  "evidence_levels": [
+    "declared",
+    "implemented",
+    "modelled flow",
+    "observed (not reached in this project)"
+  ],
+  "samples": {
+    "sample_01": {
+      "app": "LetMeSpy",
+      "package": "pl.lidwin.letmespy",
+      "version": "1.05",
+      "target_sdk": 20,
+      "size_bytes": 1075893,
+      "sha256": "26deed22f8f2b611a1aeb2abb03d65fde6a31674abbcf09a9d19a85a1b91bbca"
+    },
+    "sample_02": {
+      "app": "mSpy Lite",
+      "package": "com.mspy.lite",
+      "version": "1.4.2",
+      "target_sdk": 25,
+      "size_bytes": 5163861,
+      "sha256": "2f3a354527bc832ccbaae4ab3c1ac71559b3df284873e0a91f90278bdb765d3b"
+    },
+    "sample_03": {
+      "app": "Cerberus (LSDroid anti-theft)",
+      "package": "com.lsdroid.cerberus",
+      "version": "2.3",
+      "target_sdk": 14,
+      "size_bytes": 784549,
+      "sha256": "0a3f396289d0e43afa4bfe5954e99e66e3f4cb4f0454b6105c72b37a67067d08"
+    }
+  },
+  "claims": [
+    {
+      "id": "S01-SHA256",
+      "sample": "sample_01",
+      "claim": "SHA-256 matches the report",
+      "evidence_level": "identity",
+      "report_section": "2.1",
+      "evidence_location": "stalkerware_samples_2026/README.md",
+      "verified": true,
+      "verifier_output": "26deed22f8f2b611…"
+    },
+    {
+      "id": "S02-SHA256",
+      "sample": "sample_02",
+      "claim": "SHA-256 matches the report",
+      "evidence_level": "identity",
+      "report_section": "2.1",
+      "evidence_location": "stalkerware_samples_2026/README.md",
+      "verified": true,
+      "verifier_output": "2f3a354527bc832c…"
+    },
+    {
+      "id": "S03-SHA256",
+      "sample": "sample_03",
+      "claim": "SHA-256 matches the report",
+      "evidence_level": "identity",
+      "report_section": "2.1",
+      "evidence_location": "stalkerware_samples_2026/README.md",
+      "verified": true,
+      "verifier_output": "0a3f396289d0e43a…"
+    },
+    {
+      "id": "S01-ID",
+      "sample": "sample_01",
+      "claim": "Package pl.lidwin.letmespy, version 1.05, target SDK 20",
+      "evidence_level": "declared",
+      "report_section": "2.1",
+      "evidence_location": "AndroidManifest.xml",
+      "verified": true,
+      "verifier_output": "package=pl.lidwin.letmespy version=1.05 targetSdk=20"
+    },
+    {
+      "id": "S01-SMS-IN",
+      "sample": "sample_01",
+      "claim": "SmsIn (SMS_RECEIVED, priority 999) stores body/sender via WriterSQL.addMsg and never aborts",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "pl.lidwin.letmespy.SmsIn.onReceive -> WriterSQL.addMsg",
+      "verified": true,
+      "verifier_output": "priority=999 addMsg=True abortBroadcast sites=0"
+    },
+    {
+      "id": "S01-OBSERVERS",
+      "sample": "sample_01",
+      "claim": "LMSService.onCreate observes content://sms and the call log",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "pl.lidwin.letmespy.LMSService.onCreate",
+      "verified": true,
+      "verifier_output": "content://sms + registerContentObserver + CallLog$Calls"
+    },
+    {
+      "id": "S01-UPLOAD",
+      "sample": "sample_01",
+      "claim": "Records are posted to https://letmespy.com/api/ with Apache HttpClient",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "library.Sender -> MyIO.PostString -> DefaultHttpClient.execute",
+      "verified": true,
+      "verifier_output": "url present=True execute sites=['PostString']"
+    },
+    {
+      "id": "S01-RECORD",
+      "sample": "sample_01",
+      "claim": "Push command \"record\": 60 s microphone recording saved as failure_dump.dbx",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "library.Action.runRecord; Action.<init> (60000 ms)",
+      "verified": true,
+      "verifier_output": "setAudioSource + \"failure_dump.dbx\" + const 60000 ms"
+    },
+    {
+      "id": "S01-RECORD-UPLOAD",
+      "sample": "sample_01",
+      "claim": "Sender.sendFile uploads the recording as multipart/form-data to letmespy.com/api/index.php",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "library.Sender.sendFile -> Sender$sendFileTask -> MyIO.PostFile",
+      "verified": true,
+      "verifier_output": "sendFile -> sendFileTask -> MyIO.PostFile (multipart, field \"uploadedfile\")"
+    },
+    {
+      "id": "S01-HIDE-ICON",
+      "sample": "sample_01",
+      "claim": "DashboardActivity.hideIcon() disables the launcher component",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "DashboardActivity.hideIcon",
+      "verified": true,
+      "verifier_output": "setComponentEnabledSetting in hideIcon"
+    },
+    {
+      "id": "S01-DIAL-CODE",
+      "sample": "sample_01",
+      "claim": "CallReceiver reopens the app on 123456# and cancels the call (setResultData)",
+      "evidence_level": "implemented",
+      "report_section": "3.1",
+      "evidence_location": "CallReceiver.onReceive",
+      "verified": true,
+      "verifier_output": "NEW_OUTGOING_CALL + \"123456#\" + setResultData"
+    },
+    {
+      "id": "S01-NO-CONTACTS",
+      "sample": "sample_01",
+      "claim": "READ_CONTACTS is declared but no ContactsContract query exists in app code",
+      "evidence_level": "declared",
+      "report_section": "3.1",
+      "evidence_location": "manifest READ_CONTACTS; no ContactsContract in pl/lidwin",
+      "verified": true,
+      "verifier_output": "permission=True ContactsContract sites=0"
+    },
+    {
+      "id": "S02-ID",
+      "sample": "sample_02",
+      "claim": "Package com.mspy.lite, version 1.4.2, target SDK 25",
+      "evidence_level": "declared",
+      "report_section": "2.1",
+      "evidence_location": "AndroidManifest.xml",
+      "verified": true,
+      "verifier_output": "package=com.mspy.lite version=1.4.2 targetSdk=25"
+    },
+    {
+      "id": "S02-BASE-URL",
+      "sample": "sample_02",
+      "claim": "Retrofit base URL https://pipe.thd.cc/play/ (common.c.a.I), endpoint child/send",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "com.mspy.lite.common.c.a.I(); callers child.b.b, common.a.b, parent.a.c",
+      "verified": true,
+      "verifier_output": "callers of a.I(): child/b/b;, common/a/b;, parent/a/c;, parent/ui/dialog/ChangeUrlDialog;"
+    },
+    {
+      "id": "S02-CP-LINK",
+      "sample": "sample_02",
+      "claim": "cp.mspyonline.com is used only by parent-side UI classes, not by the uploader",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "parent UI classes only",
+      "verified": true,
+      "verifier_output": "parent/notifications/NotificationsController$e;, parent/ui/AccountUnlinkedInfoFragment;, parent/ui/ManageSubscriptionActivity$1;, parent/ui/SensorsViewActivity;, parent/ui/dialog/LogsDetailsInCpDialog;"
+    },
+    {
+      "id": "S02-UPLOADER",
+      "sample": "sample_02",
+      "claim": "DataSenderService uploads stored records (\"Data Sent! Size:\")",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "child.service.DataSenderService.a",
+      "verified": true,
+      "verifier_output": "[('Lcom/mspy/lite/child/service/DataSenderService;', 'a')]"
+    },
+    {
+      "id": "S02-CALL-LOG",
+      "sample": "sample_02",
+      "claim": "Sensor n.a(Cursor) reads the call log into CallItemDao after a READ_CALL_LOG check",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "child.sensor.n.a(Cursor)",
+      "verified": true,
+      "verifier_output": "READ_CALL_LOG + CallItemDao"
+    },
+    {
+      "id": "S02-PHONE-IDS",
+      "sample": "sample_02",
+      "claim": "Sensor q reads IMEI, IMSI, SIM serial and phone number",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "child.sensor.q",
+      "verified": true,
+      "verifier_output": "getDeviceId, getSubscriberId, getSimSerialNumber, getLine1Number"
+    },
+    {
+      "id": "S02-FOREGROUND",
+      "sample": "sample_02",
+      "claim": "ChildForegroundService runs as a foreground service (persistent notification)",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "child.service.ChildForegroundService",
+      "verified": true,
+      "verifier_output": "['d']"
+    },
+    {
+      "id": "S02-NO-ICON-HIDING",
+      "sample": "sample_02",
+      "claim": "No setComponentEnabledSetting call in com.mspy code",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "no setComponentEnabledSetting in com/mspy",
+      "verified": true,
+      "verifier_output": "0 call sites"
+    },
+    {
+      "id": "S02-PANIC-CHILD",
+      "sample": "sample_02",
+      "claim": "Panic mode: child-side shortcut (INSTALL_SHORTCUT); child push handler has no PANIC_START",
+      "evidence_level": "implemented",
+      "report_section": "3.2",
+      "evidence_location": "common.d.c (INSTALL_SHORTCUT); child.receiver.ChildFlowController.onReceive",
+      "verified": true,
+      "verifier_output": "shortcut sites=['common/d/c;']; child push actions=['PAIR_CONFIRMED_PUSH', 'WAKEUP_PUSH', 'UNLINK_PUSH', 'PANIC_STOP_ACTION']"
+    },
+    {
+      "id": "S03-ID",
+      "sample": "sample_03",
+      "claim": "Package com.lsdroid.cerberus, version 2.3, target SDK 14",
+      "evidence_level": "declared",
+      "report_section": "2.1",
+      "evidence_location": "AndroidManifest.xml",
+      "verified": true,
+      "verifier_output": "package=com.lsdroid.cerberus version=2.3 targetSdk=14"
+    },
+    {
+      "id": "S03-SMS-ABORT",
+      "sample": "sample_03",
+      "claim": "SmsReceiver (priority 2147483647) aborts first, then clearAbortBroadcast for non-CERBERUS SMS",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "com.lsdroid.cerberus.SmsReceiver.onReceive",
+      "verified": true,
+      "verifier_output": "priority=2147483647 first call=abortBroadcast"
+    },
+    {
+      "id": "S03-HIDE-ICON",
+      "sample": "sample_03",
+      "claim": "CerberusService.hide() disables the launcher component",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "CerberusService.hide",
+      "verified": true,
+      "verifier_output": "setComponentEnabledSetting in hide()"
+    },
+    {
+      "id": "S03-DIAL-CODE",
+      "sample": "sample_03",
+      "claim": "StartReceiver (NEW_OUTGOING_CALL) uses default code 23723787 and cancels the call",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "StartReceiver.onReceive; Configure (default 23723787)",
+      "verified": true,
+      "verifier_output": "NEW_OUTGOING_CALL + \"23723787\" + setResultData"
+    },
+    {
+      "id": "S03-DEVICE-ADMIN",
+      "sample": "sample_03",
+      "claim": "Device admin receiver; lockNow, resetPassword and wipeData are called",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "AdminReceiver; DevicePolicyManager.lockNow/resetPassword/wipeData",
+      "verified": true,
+      "verifier_output": "BIND_DEVICE_ADMIN + ['lockNow', 'resetPassword', 'wipeData']"
+    },
+    {
+      "id": "S03-ROOT",
+      "sample": "sample_03",
+      "claim": "screenshot and reboot commands go through /system/bin/su (root needed)",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "CerberusService.screenshot / reboot via /system/bin/su",
+      "verified": true,
+      "verifier_output": "['reboot', 'screenshot']"
+    },
+    {
+      "id": "S03-TLS",
+      "sample": "sample_03",
+      "claim": "FakeTrustManager.checkServerTrusted is empty; FakeSocketFactory used in doHttpGet, doHttpPost, postFile",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "FakeTrustManager.checkServerTrusted; Utils.doHttpGet/doHttpPost/postFile",
+      "verified": true,
+      "verifier_output": "empty body=True; constructed in ['doHttpGet', 'doHttpPost', 'postFile']"
+    },
+    {
+      "id": "S03-ENDPOINTS",
+      "sample": "sample_03",
+      "claim": "Uploads go to https://www.cerberusapp.com/comm/*.php",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "string table; Utils HTTP helpers",
+      "verified": true,
+      "verifier_output": "missing=[]"
+    },
+    {
+      "id": "S03-SMS-REPLY",
+      "sample": "sample_03",
+      "claim": "TrackService.onDestroy sends a Google Maps link by SMS",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "TrackService.onDestroy",
+      "verified": true,
+      "verifier_output": "SmsManager.send* + maps link"
+    },
+    {
+      "id": "S03-PUSH-COMMANDS",
+      "sample": "sample_03",
+      "claim": "C2DM handler accepts 24 commands, incl. RECORDAUDIO, SMSLOG, CALLLOG, HIDE, START_TRACKING, WIPE",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "C2DMReceiver.handleMessage",
+      "verified": true,
+      "verifier_output": "24 commands: ALARM CALL CALLLOG CAPTUREVIDEO CONNECT DEVICEINFO HIDE HISTORY LOCK MESSAGE REBOOT RECORDAUDIO SCREENSHOT SMS SMSLOG STARTEMERGENCY START_TRACKING STOPEMERGENCY STOP_TRACKING TAKEPICTURE UNHIDE UNLOCK WIPE WIPESD"
+    },
+    {
+      "id": "S03-SMS-COMMANDS",
+      "sample": "sample_03",
+      "claim": "SMS command list has 19 commands (find ... wipe ... reboot)",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "CerberusService.<init>",
+      "verified": true,
+      "verifier_output": "find siminfo lock unlock alarm message speak call takepicture capturevideo screenshot wipe wipesd startemergency stopemergency enabledata enablewifi enableroaming reboot"
+    },
+    {
+      "id": "S03-AUDIO",
+      "sample": "sample_03",
+      "claim": "Audio recording uses MediaRecorder with the microphone",
+      "evidence_level": "implemented",
+      "report_section": "3.3",
+      "evidence_location": "Utils$1.run; Video* prepareVideoRecorder",
+      "verified": true,
+      "verifier_output": "['Utils$1;.run', 'VideoActivity2;.prepareVideoRecorder', 'VideoActivity;.prepareVideoRecorder', 'VideoService;.prepareVideoRecorder']"
+    },
+    {
+      "id": "S03-RECENTS",
+      "sample": "sample_03",
+      "claim": "Capture activities are excluded from recent apps",
+      "evidence_level": "declared",
+      "report_section": "3.3",
+      "evidence_location": "AndroidManifest.xml excludeFromRecents",
+      "verified": true,
+      "verifier_output": "AlarmActivity, MessageActivity, SnapPicActivity, SnapPicActivity2, VideoActivity, VideoActivity2"
+    },
+    {
+      "id": "DET-RULES",
+      "sample": "all",
+      "claim": "Concealment rules fire on S01 (a, b) and S03 (a-e) but not on S02",
+      "evidence_level": "implemented",
+      "report_section": "5",
+      "evidence_location": "tools/verify/verify_findings.py concealment_rules()",
+      "verified": true,
+      "verifier_output": "01=a:icon-hiding,b:call-interception; 02=none; 03=a:icon-hiding,b:call-interception,c:sms-abort,d:empty-trust-manager,e:device-admin"
+    },
+    {
+      "id": "FD-S01",
+      "sample": "repo",
+      "claim": "FlowDroid app1.xml: 1 result, 14 sources, 12 of them WriterSQL.getMsgs/getCalls/getLoc",
+      "evidence_level": "modelled flow",
+      "report_section": "3.1",
+      "evidence_location": "results/flowdroid/app1.xml",
+      "verified": true,
+      "verifier_output": "results=1 sources=14 WriterSQL=12"
+    },
+    {
+      "id": "FD-S03",
+      "sample": "repo",
+      "claim": "FlowDroid app3.xml: 14 sources = 6 location, 5 SMS/call log, 3 setup contact",
+      "evidence_level": "modelled flow",
+      "report_section": "3.3",
+      "evidence_location": "results/flowdroid/app3.xml",
+      "verified": true,
+      "verifier_output": "results=1 location=6 logs=5 setup=3"
+    },
+    {
+      "id": "FD-S02",
+      "sample": "repo",
+      "claim": "FlowDroid sample 02: solver ran out of memory; only 2 sink call sites found",
+      "evidence_level": "modelled flow (failed)",
+      "report_section": "3.2",
+      "evidence_location": "results/flowdroid/app2.log, app2_auto_7g.log",
+      "verified": true,
+      "verifier_output": "out-of-memory in ['app2.log', 'app2_auto_7g.log']; 45 sources / 2 sinks=True"
+    }
+  ],
+  "attack_mapping": [
+    {
+      "technique": "Protected User Data: SMS Messages",
+      "id": "T1636.004",
+      "samples": [
+        "sample_01",
+        "sample_02",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Protected User Data: Call Log",
+      "id": "T1636.002",
+      "samples": [
+        "sample_01",
+        "sample_02",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Protected User Data: Contact List",
+      "id": "T1636.003",
+      "samples": [
+        "sample_02",
+        "sample_03 (name lookup only)"
+      ]
+    },
+    {
+      "technique": "Location Tracking",
+      "id": "T1430",
+      "samples": [
+        "sample_01",
+        "sample_02",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Audio Capture",
+      "id": "T1429",
+      "samples": [
+        "sample_01",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Video Capture",
+      "id": "T1512",
+      "samples": [
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Screen Capture",
+      "id": "T1513",
+      "samples": [
+        "sample_03 (root only)"
+      ]
+    },
+    {
+      "technique": "System Network Configuration Discovery",
+      "id": "T1422",
+      "samples": [
+        "sample_02",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Software Discovery",
+      "id": "T1418",
+      "samples": [
+        "sample_02"
+      ]
+    },
+    {
+      "technique": "Event Triggered Execution: Broadcast Receivers",
+      "id": "T1624.001",
+      "samples": [
+        "sample_01",
+        "sample_02",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Application Layer Protocol: Web Protocols",
+      "id": "T1437.001",
+      "samples": [
+        "sample_01",
+        "sample_02",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Out of Band Data",
+      "id": "T1644",
+      "samples": [
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "SMS Control",
+      "id": "T1582",
+      "samples": [
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Hide Artifacts: Suppress Application Icon",
+      "id": "T1628.001",
+      "samples": [
+        "sample_01",
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Masquerading: Match Legitimate Name or Location",
+      "id": "T1655.001",
+      "samples": [
+        "sample_01"
+      ]
+    },
+    {
+      "technique": "Abuse Elevation Control Mechanism: Device Administrator Permissions",
+      "id": "T1626.001",
+      "samples": [
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Impair Defenses: Device Lockout",
+      "id": "T1629.002",
+      "samples": [
+        "sample_03"
+      ]
+    },
+    {
+      "technique": "Indicator Removal on Host: File Deletion",
+      "id": "T1630.002",
+      "samples": [
+        "sample_03"
+      ]
+    }
+  ],
+  "attack_note": "ATT&CK software S0480 'Cerberus' is an unrelated Android banking trojan, not the LSDroid anti-theft app."
+}
