@@ -1,258 +1,140 @@
-# SDSSA 2026 Group Project — Static Analysis of Suspected Stalkerware Android Applications
+# SDSSA 2026 Group Project: Static Analysis of Suspected Stalkerware Android Applications
 
-**Course:** Static and Dynamic Software Security Analysis (SDSSA), University of Luxembourg, 2026
-**Authors:** Shrikant Dineshchandra Nimkar (025639662E), Eris Mustafa (025640773C)
-**Project brief:** `SDSSA_Project2026.pdf`
+**Course:** Static and Dynamic Software Security Analysis (SDSSA), University of Luxembourg, Winter 2026  
+**Authors:** Shrikant Dineshchandra Nimkar (025639662E), Eris Mustafa (025640773C)  
+**Deliverables:** [`report/report.pdf`](report/report.pdf) (6 pages) · [`presentation/SDSSA_Final_Presentation.pptx`](presentation/SDSSA_Final_Presentation.pptx) (12 slides, 10 minutes, 15 December 2026)
 
-## 1. Project overview
+## 1. Overview
 
-This project investigates three Android APK samples supplied for the 2026 SDSSA group project. The objective is to identify surveillance-capable functionality, examine potential sensitive-data flows, and manually validate selected findings using static analysis.
+We statically analysed three Android APKs from the course sample pack. They turned out to be **LetMeSpy**, **mSpy Lite** and **Cerberus**. We combined four techniques:
 
-The investigation includes:
+1. our own API and manifest tooling
+2. FlowDroid taint analysis
+3. an LLM-assisted method review
+4. manual reverse engineering with JADX and ApkTool
 
-1. APK metadata, permissions, components and API inspection.
-2. Automated source-to-sink analysis using FlowDroid.
-3. LLM-assisted code-review prompt generation and validation records.
-4. Manual inspection using JADX and ApkTool.
+All three apps collect and upload SMS, call logs and location. What separates them is **concealment**:
+
+- LetMeSpy and Cerberus can hide their launcher icon and be reopened with a secret dial code.
+- Cerberus also suppresses its own command SMS and accepts any TLS certificate.
+- The mSpy Lite build we examined runs openly, with a foreground notification.
 
 ### Safety and scope
 
-- APK binaries are not included in this repository.
-- Do not install or execute the supplied samples.
-- Do not upload samples to public multi-scanner services.
-- Follow the sample provider's requirement to keep the original archive encrypted at rest and not redistribute it. The repository's `.gitignore` does not encrypt local files.
-- The investigation is static. No runtime execution, dynamic instrumentation or live server communication was performed.
-- Tool downloads and environment setup used network access; therefore, the analysis environment should not be described as completely offline.
+- APK binaries are kept strictly inside this **private** course repository for academic submission (`stalkerware_samples_2026/`); the sample provider forbids public redistribution (`stalkerware_samples_2026/README.txt`). Do not make this repository public, and do not install or execute the APKs.
+- Do not upload the samples to public multi-scanner services.
+- The sample provider requires the archive to be encrypted at rest and not redistributed. `.gitignore` does not encrypt anything.
+- The analysis is static only. No app was executed, and no vendor server was contacted. Setting up the tools did use network access, so the environment was not fully offline.
 
 ## 2. Repository structure
 
 ```text
 .
-├── analysis/
-│   └── flowdroid/
-│       └── stalkerware-sources-sinks.txt
+├── analysis/flowdroid/stalkerware-sources-sinks.txt   FlowDroid sources and sinks (7 sources, 6 sinks)
 ├── docs/
-│   └── manual_validation.md
+│   ├── manual_validation.md                           manual reverse-engineering notes
+│   ├── project_knowledge.md                           consolidated, evidence-linked project knowledge
+│   └── findings.json                                  machine-readable claims, evidence and check IDs
+├── presentation/SDSSA_Final_Presentation.pptx         final slide deck
 ├── report/
-│   └── report.md
+│   ├── report.md                                      report source (Markdown)
+│   ├── report.pdf                                     submitted report
+│   └── build/                                         Pandoc template and filter used to build the PDF
 ├── results/
-│   ├── custom_static/
-│   ├── flowdroid/
-│   ├── jadx/
-│   ├── llm_audit_v2/
-│   ├── llm_audit_v3/
-│   ├── metadata/
-│   ├── llm_findings.json
-│   └── llm_findings.md
-├── scripts/
-│   ├── apk_inspector.py
-│   ├── llm_triage_fixed.py
-│   └── llm_triage_v21.py
-├── slides/
-│   └── slides.md
-├── stalkerware_samples_2026/
-│   └── README.txt
+│   ├── custom_static/androguard/  Androguard inspector output (one JSON per sample)
+│   ├── flowdroid/        FlowDroid logs and XML (app1, app3 completed; app2_* attempts failed)
+│   ├── sample_0X/        output of tools/apkstatic.py: API census, IoCs, manifest, single-method taint
+│   ├── metadata/         ApkTool manifest decoding log
+│   ├── llm_prompts/      generated prompts, including the Smali code of each method
+│   ├── llm_answers/      earlier answers labelled Mistral Large (provenance not verifiable)
+│   ├── llm_findings.*    summary of those earlier answers
+│   └── llm_audit_v3/     GPT-6 review of three key methods, plus ERRATA.md
+├── scripts/              Androguard inspector and LLM prompt generators
+├── slides/slides.md      text outline of the deck with speaker notes
+├── stalkerware_samples_2026/  sample-provider safety rules (README.txt) and handling notice (README.md); no APKs
 └── tools/
-    ├── apkstatic.py
-    ├── dexlib.py
-    ├── llm_triage.py
-    ├── make_report_pdf.py
-    ├── run_analysis.sh
-    └── sources_sinks.txt
+    ├── verify/           verify_findings.py: re-checks every code-level claim against the APKs (38 checks)
+    └── …                 first-generation tooling (apkstatic.py, dexlib.py, llm_triage.py, report renderers)
 ```
 
-The `tools/` directory contains the earlier custom analysis implementation. The newer analysis work is represented by `scripts/`, `analysis/flowdroid/` and the corresponding result directories.
+`tools/` holds our first-generation analysis code. `scripts/` and `analysis/flowdroid/` are the later work. They are different generations of tooling, not one pipeline.
 
-These are different generations of tooling and should not be treated as one interchangeable pipeline.
+## 3. Methods
 
-## 3. Analysis tools and methodology
-
-| Tool / approach | Purpose | Important limitation |
+| Tool | Purpose | Main limitation |
 |---|---|---|
-| `scripts/apk_inspector.py` with Androguard | APK metadata, SHA-256, permissions, components, DEX method references and API-category inspection | Pattern-based API census; not a taint-analysis engine |
-| FlowDroid 2.15.1 | Android source-to-sink taint analysis using a custom source/sink configuration | Results depend on modelling, call-graph construction, memory and successful analysis completion |
-| JADX 1.5.7 | Java-oriented decompilation and manual method inspection | Decompiled methods can contain errors or incomplete output |
-| ApkTool 3.0.3 | Manifest, resources and Smali-level inspection | Decompiled output is not proof of runtime execution |
-| LLM-assisted review records | Structured prompts and validation/rejection records for selected methods | Prompt generation is not equivalent to model execution or completed model answers |
+| `tools/apkstatic.py` | DEX and manifest parsing, API census, string/IoC extraction, taint within single methods | Cannot follow data across methods: it found 0 flows in LetMeSpy |
+| `scripts/apk_inspector.py` (Androguard 4.1.4) | Metadata, permissions, components, API categories (`results/custom_static/androguard/`) | API matches are leads, not evidence |
+| `tools/verify/verify_findings.py` | Re-checks every code-level claim in the report against the APKs (no execution) | Checks presence of code, not runtime behaviour |
+| FlowDroid 2.15.1 | Taint analysis across methods with our own source/sink file | Limited by memory and by the sink model (no `SmsManager`, OkHttp or Retrofit sinks) |
+| JADX 1.5.7, ApkTool 3.0.3 | Manual validation of every lead | Decompiler output can be wrong |
+| GPT-6 (ChatGPT) | Review of `Action.runRecord`, `n.a(Cursor)`, `CerberusService.replyConnect` | Worked from our notes, not complete source; treated as a consistency check only |
 
-### Custom APK inspector
+We keep four levels of evidence apart:
 
-The current inspector is `scripts/apk_inspector.py`. It uses Androguard to inspect APK metadata and DEX method references.
+1. **declared** (manifest)
+2. **implemented** (a code path)
+3. **modelled flow** (a FlowDroid path)
+4. **observed** (runtime)
 
-Its API categories include messaging, telephony, call logs, contacts, location, audio, camera, content providers, network communication, file access, application inventory, background execution and device-administration controls.
+This project reaches level 3 at most.
 
-This script is an API and metadata inspection utility. It does not implement interprocedural source-to-sink taint analysis. API matches are indicators for further investigation, not proof of malicious behaviour.
+## 4. Results in brief
 
-### FlowDroid
+| | LetMeSpy (`pl.lidwin.letmespy` 1.05) | mSpy Lite (`com.mspy.lite` 1.4.2) | Cerberus (`com.lsdroid.cerberus` 2.3) |
+|---|---|---|---|
+| Collected | SMS (in/out), call log, location; 60 s microphone recording on GCM push | Phone IDs, apps, calls, SMS, location, contacts | SMS/call logs, location, audio, photos, video (on command) |
+| Upload | HTTPS POST to `letmespy.com/api/` | Retrofit to `pipe.thd.cc/play/` → `child/send` | HTTPS POST to `cerberusapp.com/comm/*.php`, plus SMS replies |
+| Commands | GCM: `record`, `volume` | Firebase: pairing, wake-up, unlink, stop panic (panic is started by the child) | SMS (`CERBERUS <password> <cmd>`, 19 commands) and C2DM (24 commands), incl. lock and wipe |
+| Concealment | `hideIcon()`, dial `123456#` to reopen, recording saved as `failure_dump.dbx` | None found; foreground notification, runtime permission prompts | `hide()`, dial `23723787` to reopen, command SMS suppressed (Android < 4.4), device admin |
+| Transport | Default | Default | `FakeTrustManager` accepts any certificate |
+| FlowDroid | 1 result, 14 sources (12 database reads of SMS/calls/location, 2 login fields) | Inconclusive: out of memory at 4.3 GB and 7.5 GB; only 2 sink call sites matched | 1 result, 14 sources (6 location incl. `replyConnect()`, 5 SMS/call-log reads, 3 setup contact) |
 
-FlowDroid 2.15.1 was run separately with the configuration:
+`cp.mspyonline.com` appears in mSpy Lite only as a link to the web control panel from the parent interface. It is not the upload endpoint.
 
-`analysis/flowdroid/stalkerware-sources-sinks.txt`
-
-The configuration includes sources for SMS message fields, location coordinates, content-provider queries and cursor values. Network output methods and HTTP execution methods are configured as sinks.
-
-Broad sources such as `Cursor.getString(int)` can match many kinds of database-derived data. A detected source-to-sink connection therefore requires contextual inspection.
-
-### Manual validation
-
-JADX and ApkTool were used to inspect application methods, manifest declarations, components, collection mechanisms, local persistence, background services, command handling and network request construction.
-
-Manual validation establishes what the recovered code implements. It does not establish that the code executed on a device or that a remote server received data.
-
-### LLM-assisted review
-
-The `results/llm_audit_v3/` directory contains three method-level GPT-6 assessments, assessment metadata and a review summary. The assessments document ChatGPT-assisted static code review of selected methods from all three samples.
-
-The review was based on previously inspected JADX/Smali findings and method-level details. It was not a fresh, independent model execution over the complete source code, nor an external API execution. These records document the scope and provenance of the assistance; they should not be interpreted as independently reproducible LLM experiments.
-
-Historical artefacts in `results/llm_audit_v2/`, `results/llm_prompts/` and related directories are retained for traceability. Prompt files are not equivalent to completed model answers. The repository does not independently establish a reproducible Mistral Large execution, so no such execution is claimed.
-
-
-## 4. Analysis results
-
-### Sample 01 — `pl.lidwin.letmespy`
-
-Manual inspection identified implementation paths for SMS collection, call-log collection, location collection, background operation, remote command handling and microphone recording.
-
-The GCM command-handling path dispatches a recording command to the recording implementation. The recording code writes an audio file and includes a subsequent upload path to the configured service endpoint.
-
-FlowDroid completed and reported one aggregated result containing 14 source entries connected to an HTTP execution sink. Reconstructed paths include database-derived call and location data. Manual inspection provides the context for interpreting the generic cursor sources.
-
-These findings establish surveillance-capable implementation paths, not proof of actual recording or successful transmission.
-
-### Sample 02 — `com.mspy.lite`
-
-Manual inspection identified collection and synchronization handlers for:
-
-- Phone information
-- Installed applications
-- Call logs
-- SMS
-- Location
-- Contacts
-
-The child-data sender uses Retrofit with the base URL `https://pipe.thd.cc/play/` and the `child/send` endpoint. The code also contains normal and panic-mode location handling.
-
-FlowDroid did not produce a valid completed leak-analysis result for this sample. Several attempts encountered memory exhaustion or data-flow-analysis exceptions. The result is **inconclusive**, not evidence that the application has no sensitive-data flows.
-
-### Sample 03 — `com.lsdroid.cerberus`
-
-Manual inspection identified anti-theft and remote-administration functionality alongside privacy-sensitive capabilities. These include SMS and call-log access, location tracking, audio recording, camera capture, remote commands and launcher-component control.
-
-The code also includes a custom TLS trust manager that accepts server certificates without normal certificate validation in the inspected HTTP methods. This weakens server authentication even though HTTPS is used.
-
-FlowDroid completed and reported one aggregated result with 14 source entries and an HTTP execution sink. The reconstructed path includes configuration-related cursor data. The result should not be interpreted as proof that every listed source reaches that sink.
-
-This sample has dual-use anti-theft characteristics. Its privacy-invasive capabilities warrant scrutiny, but static analysis alone cannot determine whether a particular deployment was consensual.
+The report's appendices map these capabilities to MITRE ATT&CK for Mobile (Appendix A) and list network and on-device indicators (Appendix B).
 
 ## 5. Reproduction
 
-### Python environment
-
-The newer APK inspector requires Androguard 4.1.4. From the repository root:
+**Androguard inspector** (one APK per call):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+python3 -m venv .venv && source .venv/bin/activate
 python -m pip install androguard==4.1.4
-```
-
-Verify the dependency:
-
-```bash
-python -m pip show androguard
-```
-
-### Inspect an APK
-
-The inspector accepts one APK per invocation. Use the course-provided APK files locally; they are not included in this repository.
-
-```bash
 python scripts/apk_inspector.py /path/to/sample_01.apk -o results/custom_static/androguard/sample_01.json
-python scripts/apk_inspector.py /path/to/sample_02.apk -o results/custom_static/androguard/sample_02.json
-python scripts/apk_inspector.py /path/to/sample_03.apk -o results/custom_static/androguard/sample_03.json
 ```
 
-The inspector uses Androguard to extract APK metadata, manifest information and DEX method/API-reference statistics. Its API categories are heuristic classifications of references; they do not establish execution or data transmission. It is not a source-to-sink taint analyser. FlowDroid and manual JADX/Smali inspection provide complementary analysis.
-
-
-### FlowDroid
-
-FlowDroid 2.15.1 is a separate Java-based tool. Its JAR is not committed to this repository.
-
-The source/sink configuration is:
-
-`analysis/flowdroid/stalkerware-sources-sinks.txt`
-
-The recorded commands, options, logs and XML outputs for completed or attempted experiments are retained under:
-
-`results/flowdroid/`
-
-Sample 02 attempts that terminated with memory or data-flow exceptions must not be reported as successful leak analyses.
-
-### LLM prompt generation
-
-The prompt generators expose these options:
+**Verify the report's claims** (no dependencies beyond Python 3; nothing is executed):
 
 ```bash
-python scripts/llm_triage_fixed.py --help
-python scripts/llm_triage_v21.py --help
+python3 tools/verify/verify_findings.py --apk-dir /path/to/samples --repo .
 ```
 
-Both support:
+All 38 checks passed on 7 December 2026. Check IDs match `docs/findings.json`.
 
-- `--taint-dir`
-- `--smali-base`
-- `--out-dir`
-- `--max-per-sample`
-- `--max-code-chars`
+**FlowDroid 2.15.1** (JAR not committed): use `analysis/flowdroid/stalkerware-sources-sinks.txt`. Logs from every completed and failed run are in `results/flowdroid/`. The sample 02 runs that stopped on memory limits or exceptions must not be reported as zero-leak results.
 
-They require the corresponding taint JSON and Smali input directories. The scripts generate prompts; they do not themselves execute an external LLM.
+**LLM prompt generation:** `scripts/llm_triage_fixed.py` and `scripts/llm_triage_v21.py` generate prompts (`--taint-dir`, `--smali-base`, `--out-dir`, `--max-per-sample`, `--max-code-chars`). They do not call a model.
 
-### Manual inspection
+**Report PDF:** see [`report/build/README.md`](report/build/README.md). In short, Pandoc with XeLaTeX:
 
-JADX and ApkTool were used for manual validation. Their versions in the recorded analysis environment were:
+```bash
+cd report
+pandoc report.md --from markdown+autolink_bare_uris --lua-filter build/report-filter.lua \
+  --template build/report-template.tex --pdf-engine=xelatex -o report.pdf
+```
 
-- JADX 1.5.7
-- ApkTool 3.0.3
+**Environment:** Ubuntu 24.04.3 Dev Container, Python 3.12.3, Java Temurin 25.0.1, Android SDK mounted at `/opt/android-sdk`, JADX 1.5.7, ApkTool 3.0.3.
 
-The original analysis environment used Ubuntu 24.04.3 in a VS Code Dev Container, Java Temurin 25.0.1 and Python 3.12.3. The Android SDK was mounted from the host at `/opt/android-sdk`.
+## 6. Limitations
 
-The FlowDroid JAR and downloaded analysis binaries are not committed. Obtain the matching versions before attempting reproduction.
+- FlowDroid results depend on the source/sink model, the call graph and memory. One sample did not complete.
+- `Cursor.getString` is a broad source, so each hit needs manual context.
+- Databases, networking libraries and file uploads break or bypass taint tracking.
+- Some behaviour depends on the device (Android version, root), which static analysis cannot settle.
+- A failed or interrupted analysis that reports 0 leaks is not evidence that no flow exists.
+- Surveillance-capable features do not by themselves prove that a particular installation is non-consensual.
 
-## 6. Interpreting results and limitations
+## 7. References
 
-The investigation distinguishes four evidence levels:
-
-1. **Declared capability:** manifest permissions and components.
-2. **Implementation evidence:** code that reads, records, stores or prepares data for transmission.
-3. **Automated flow evidence:** a completed static-analysis path from a configured source to a configured sink.
-4. **Runtime evidence:** observed execution or network transmission.
-
-This project primarily establishes the first three levels. It does not claim runtime evidence.
-
-Important limitations include obfuscation, decompiler errors, incomplete source/sink models, generic database sources, framework and library abstractions, call-graph imprecision and FlowDroid resource constraints.
-
-A zero-result output from a failed or interrupted analysis must not be interpreted as proof that no sensitive flow exists.
-
-The presence of surveillance-capable features does not, by itself, establish non-consensual use or prove that an application is stalkerware in every deployment.
-
-## 7. Project deliverables
-
-- **Report source:** `report/report.md`
-- **Presentation source:** `slides/slides.md`
-- **Analysis scripts:** `scripts/` and the retained earlier implementation in `tools/`
-- **Results and logs:** `results/`
-- **Manual validation notes:** `docs/manual_validation.md`
-
-Generated PDF and PowerPoint deliverables may be maintained separately in the course submission package.
-
-## 8. References
-
-- Original SDSSA 2026 project brief: `SDSSA_Project2026.pdf` (course-provided document).
-- FlowDroid: official project and documentation.
-- Androguard: official documentation.
-- JADX: official project documentation.
-- ApkTool: official project documentation.
-- Android Developers: Android permissions and platform documentation.
+See the reference list in [`report/report.md`](report/report.md).

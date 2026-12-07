@@ -1,3 +1,4 @@
+# Authors: Shrikant Dineshchandra Nimkar (025639662E), Eris Mustafa (025640773C)
 
 #!/usr/bin/env python3
 """Validated LLM prompt generator for SDSSA 2026."""

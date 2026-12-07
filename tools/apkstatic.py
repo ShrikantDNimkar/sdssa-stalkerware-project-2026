@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Authors: Shrikant Dineshchandra Nimkar (025639662E), Eris Mustafa (025640773C)
 """
 apkstatic.py - static analysis pipeline for the SDSSA 2026 stalkerware project.
 

@@ -1,42 +1,27 @@
-# Slides — Stalkerware on Android: static analysis of three suspected samples
+# Slides: Stalkerware on Android, static analysis of three suspected samples
 
-10-minute presentation (15/12/2026, 13:00–15:30). Authors: Shrikant Dineshchandra
-Nimkar (025639662E), Eris Mustafa (025640773C). Native deck: `slides/slides.pptx`
-(10 slides). Speaker notes are embedded in the PPTX notes; outline below.
+10-minute presentation, 15 December 2026. Authors: Shrikant Dineshchandra Nimkar (025639662E), Eris Mustafa (025640773C).  
+Native deck: `presentation/SDSSA_Final_Presentation.pptx` (12 slides, 16:9). The full speaker notes are in the PPTX notes. Timings below add up to about 9 min 50 s.
 
-1. **Title** — Stalkerware on Android: static analysis of three samples.
-   Course, authors, date.
-2. **What is stalkerware** — covert, non-consensual monitoring of a phone;
-   definition (Coalition Against Stalkerware); collects SMS, calls, contacts, GPS,
-   mic, camera, installed apps and uploads to a web panel; differs from parental
-   control (visibility + consent); GDPR / intimate-partner abuse angle.
-3. **Why detection is hard** — same permissions as benign apps; vendor evasion
-   (renaming, hidden icons, changing C2); obfuscation + anti-analysis
-   (MITRE ATT&CK Mobile T1628); public multi-scanners are unsafe, so analysis
-   must be local.
-4. **Samples and safety rules** — sample_01 `pl.lidwin.letmespy` (1.08 MB,
-   sha256 26deed22…), sample_02 `com.mspy.lite` (5.16 MB, 2f3a3545…),
-   sample_03 `com.lsdroid.cerberus` (0.78 MB, 0a3f3962…); never executed,
-   never uploaded anywhere, not redistributed (repo has code + text results only).
-5. **Method** — two independent static tools, one auditable pipeline: (1) custom
-   DEX/AXML parser + FlowDroid-style source/sink taint tracker
-   (`tools/apkstatic.py`, `tools/sources_sinks.txt`); (2) LLM triage with one
-   auditable prompt per suspicious method, answers stored verbatim
-   (`tools/llm_triage.py`); (3) manual validation of the disassembly.
-6. **Results at a glance** — comparison table: data collected, exfiltration
-   channel, stealth/C2 for all three apps.
-7. **sample_01 LetMeSpy** — `SmsIn.onReceive` reads `pdus` → `WriterSQL.addMsg`;
-   call-log reader; `MediaRecorder` mic; receivers on SMS/boot/outgoing-call;
-   POSTs to `https://letmespy.com/api/index.php?v=`.
-8. **sample_02 mSpy Lite** — obfuscated classes; greenDAO DAOs (apps, calls, SMS,
-   location, contacts) uploaded via Retrofit2 to `https://cp.mspyonline.com/`;
-   TelephonyManager device/SIM IDs; package/boot/push receivers.
-9. **sample_03 Cerberus** — `SmsReceiver.abortBroadcast()` hides SMS and parses
-   `##` commands; `CerberusService` dispatches call/wipe/lock/picture/screenshot/
-   reboot…; `TrackService` sends GPS as a maps link by SMS; panel
-   `https://www.cerberusapp.com/comm/*.php`.
-10. **Validation & conclusion** — every finding re-read in the disassembly and
-    confirmed; LLM used only as triage; limitations (intra-procedural taint,
-    Retrofit sink missed by regex, ~30 rare-opcode refs); static analysis was the
-    right call under the no-execution rule; next step: dynamic analysis on a
-    sinkholed emulator. Repo: github.com/ShrikantDNimkar/sdssa-stalkerware-project-2026
+| # | Slide | Key message | Visual | Time |
+|---|---|---|---|---|
+| 1 | **Stalkerware on Android** | Three suspected samples, static analysis only | Phone sending SMS, calls, location and microphone data to a vendor server | 0:20 |
+| 2 | **Same capabilities, different consent** | Parental-control and stalkerware apps share features; concealment is the tell | Definition card, three detection challenges, ✓/✗ comparison | 1:00 |
+| 3 | **Three samples, identified but never executed** | LetMeSpy 1.05, mSpy Lite 1.4.2, Cerberus 2.3; handling rules | Three sample cards (package, version, target SDK, size, hash prefix) | 0:40 |
+| 4 | **Four techniques, one evidence ladder** | Tooling → FlowDroid → LLM review → manual RE; we reach "modelled flow" at most | Numbered technique cards, evidence ladder with a "this project" bracket | 1:00 |
+| 5 | **All three collect the data; concealment sets them apart** | Core collection is shared; hiding, and Cerberus's TLS flaw, differ | Colour-coded capability matrix (9 rows × 3 apps) with legend | 1:00 |
+| 6 | **LetMeSpy: collect, store, upload, and hide** | SMS, calls, location → SQLite → `Sender` → letmespy.com; 60 s recording on push; `hideIcon`, dial `123456#`, `failure_dump.dbx` | Flow diagram marking what FlowDroid saw and what was found by hand; concealment panel | 1:00 |
+| 7 | **mSpy Lite: broad collection, run in the open** | Six sensors → greenDAO → Retrofit → `pipe.thd.cc/play/child/send`; panic mode started by the child; FlowDroid out of memory | Flow diagram, FlowDroid failure box, "runs openly" panel | 0:50 |
+| 8 | **Cerberus: anti-theft remote control that hides well** | SMS and C2DM commands → `CerberusService` → actions → HTTPS POST and SMS replies; TLS check disabled | Command-flow diagram, TLS card, concealment panel | 1:10 |
+| 9 | **FlowDroid confirmed two upload paths and missed one** | 14 sources per result (location, SMS/call logs, other); mSpy Lite failed; model gaps | Native stacked bar chart and stat callouts (7.5 GB, 2 sinks, 0 single-method flows) | 1:00 |
+| 10 | **What following the code by hand taught us** | Databases break taint chains; library sinks are invisible; behaviour depends on the device; LLM answers need checking | 2 × 2 lesson cards with icons | 0:50 |
+| 11 | **Static was the right call; dynamic would complete it** | What static gave, what dynamic adds, what limits it; next step | Three-column comparison and a next-step banner | 0:40 |
+| 12 | **What an app is built to do, and what it hides** | Three takeaways; questions; repository link | Dark closing slide | 0:20 |
+
+## Corrections compared with the earlier deck
+
+- The upload endpoint for mSpy Lite is `https://pipe.thd.cc/play/` + `child/send`. `cp.mspyonline.com` is only a control-panel link.
+- Cerberus does **not** hide every SMS: it releases non-command messages with `clearAbortBroadcast()`, and the abort has no effect from Android 4.4 onwards.
+- No camera surveillance in mSpy Lite (the camera is used for QR pairing), no browser-history access in Cerberus, and no contacts query in LetMeSpy (permission only).
+- Panic mode in mSpy Lite is started by the child, not by a remote command.
+- FlowDroid's Cerberus result includes the `replyConnect()` location flow and the SMS-log and call-log uploads, not only configuration data.

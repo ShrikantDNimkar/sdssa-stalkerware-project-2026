@@ -1,173 +1,230 @@
-# Static Analysis of Suspected Stalkerware Android Applications
-
-**Shrikant Dineshchandra Nimkar (025639662E)** and **Eris Mustafa (025640773C)**
-
-Course: Static and Dynamic Software Security Analysis (SDSSA), University of Luxembourg, Winter 2026
-Project report, 7 December 2026
-
+---
+title: "Static Analysis of Suspected Stalkerware Android Applications"
+author:
+  - Shrikant Dineshchandra Nimkar (025639662E)
+  - Eris Mustafa (025640773C)
+course: "Static and Dynamic Software Security Analysis (SDSSA) · University of Luxembourg · Winter 2026"
+date: "7 December 2026"
+repo: "github.com/ShrikantDNimkar/sdssa-stalkerware-project-2026"
+abstract: |
+  We statically analysed three Android apps from the course sample pack, which we identified as LetMeSpy, mSpy Lite and Cerberus. We used our own tooling, FlowDroid, LLM-assisted review and manual reverse engineering. All three collect SMS, call logs and location and upload them to a vendor server. What separates them is concealment. LetMeSpy and Cerberus can hide their icon and be reopened with a secret dial code. Cerberus also hides its command SMS and accepts any TLS certificate. The mSpy Lite build we examined runs openly. FlowDroid confirmed database-to-network flows in two of the apps but ran out of memory on the third. Manual analysis was needed to connect collection, storage and upload.
 ---
 
-## 1. Introduction and Stalkerware Background
+# 1. Introduction and Background
 
-Stalkerware is software that enables a person to monitor another person's device without their knowledge or meaningful consent [1], [2]. It can expose text messages, call logs, contacts, location, microphone recordings, camera data and other personal information. The collected information may be stored locally and transmitted to a remote service.
+Stalkerware is software that lets one person monitor another person's phone without that person's knowledge or meaningful consent [1], [2]. A typical product reads text messages, call logs, contacts and location, can switch on the microphone or camera, stages the records in a local database or disguised file, and sends them in batches over HTTP/HTTPS or SMS to a vendor web panel. Much of the documented harm happens in abusive relationships, where covert monitoring becomes a means of control [1], [3].
 
-Stalkerware differs from legitimate parental-control and device-management applications primarily in transparency, purpose and consent. Such legitimate applications generally disclose their monitoring capabilities and intended use, whereas stalkerware is associated with concealed or non-consensual surveillance [1], [9]. However, their technical capabilities can overlap, making classification based solely on permissions or API usage unreliable.
+The difference between stalkerware and a legitimate parental-control or anti-theft app lies less in the code than in how the app is deployed. What matters is whether the person being monitored knows about it, agreed to it and can see and remove it [1], [9]. Technically the two categories overlap almost completely, so a list of permissions or APIs cannot tell them apart. A more useful signal is *concealment*: hiding the launcher icon, suppressing messages, disguising files or resisting removal. These features only make sense if the phone's user is not supposed to notice the app [4], [6].
 
-**Privacy implications.** Access to private communications, location and media can expose sensitive personal information and create risks of coercion, harassment and intimate-partner abuse [1], [3], [4]. Under the GDPR, processing personal data requires an applicable legal basis and compliance with transparency and other data-protection obligations [10]. Whether a particular monitoring deployment is lawful depends on its circumstances.
+**Privacy implications.** Under the GDPR, processing personal data needs a legal basis and has to be transparent to the person concerned [10]. Secretly monitoring another adult's private communications is hard to reconcile with either requirement, although lawfulness always depends on the circumstances. The data also ends up on a vendor's server, and Liu et al. found that many consumer spyware apps handle it insecurely [3].
 
-**Detection challenges.** Monitoring applications may request permissions also used by legitimate applications, including `READ_SMS` and `ACCESS_FINE_LOCATION` [8]. Obfuscation, background services, remote commands, launcher-component changes and network-library abstractions can complicate static inspection. Research has also documented stalkerware evasion techniques [4]. Consequently, detection requires examining how capabilities are implemented and connected, rather than treating permissions as proof of malicious behaviour.
+**Detection challenges.** Stalkerware uses the same permissions as ordinary apps, such as `READ_SMS` or `ACCESS_FINE_LOCATION` [8]. It is often obfuscated and spreads its work across services, local databases and networking libraries, so no single method tells the whole story, and vendors evade scanners by renaming packages and re-signing builds [4]. We therefore looked at how the capabilities are connected rather than only at which APIs appear.
 
-## 2. Materials and Methods
+# 2. Materials and Methods
 
-### Samples and safety handling
+## 2.1 Samples and handling
 
-Three password-protected APK samples were supplied for the course project. The samples were analysed without installing or executing them and were not uploaded to public multi-scanner services. APK binaries are excluded from the project repository and are not redistributed.
+The course supplied three APKs with neutral names. We never installed or executed them, never uploaded them to online scanners, and kept them strictly inside our private project repository without redistribution. Identifying the apps was part of the exercise. Table 1 shows what we found; full SHA-256 hashes are in Appendix B. We refer to the samples as S01–S03.
 
-The SHA-256 hashes identify the analysed files:
+| Sample | Identified app (package, version) | Target SDK | Size (bytes) |
+|:-------|:----------------------------------------------------|:-----------|----------:|
+| sample_01 | LetMeSpy (`pl.lidwin.letmespy`, 1.05) | 20 | 1,075,893 |
+| sample_02 | mSpy Lite (`com.mspy.lite`, 1.4.2) | 25 | 5,163,861 |
+| sample_03 | Cerberus (`com.lsdroid.cerberus`, 2.3) | 14 | 784,549 |
 
-| Sample | Size (bytes) | SHA-256 (first 16 hex) | Package |
-|---|---:|---|---|
-| sample_01.apk | 1,075,893 | `26deed22f8f2b611` | `pl.lidwin.letmespy` |
-| sample_02.apk | 5,163,861 | `2f3a354527bc832c` | `com.mspy.lite` |
-| sample_03.apk | 784,549 | `0a3f396289d0e43a` | `com.lsdroid.cerberus` |
+Table: The three samples as identified from their manifests.
 
-### Static analysis tools
+## 2.2 Tools
 
-The analysis used complementary approaches rather than one combined pipeline.
+We combined four techniques, each covering a weakness of another:
 
-**1. Androguard-based APK inspector.** The custom script `scripts/apk_inspector.py`, using Androguard 4.1.4, extracts APK metadata, SHA-256, permissions, components, DEX method references and API-category matches. Categories include SMS, telephony, call logs, contacts, location, audio, camera, content-provider access, networking, file operations, application inventory and background execution. This is a metadata and API-inspection utility, not a taint-analysis engine. API matches require manual interpretation.
+1. **Own tooling.** `tools/apkstatic.py` parses the DEX format [12] and the binary manifest, counts API calls, extracts strings such as URLs and runs a simple taint pass within single methods (output in `results/sample_0X/`). A later Androguard 4.1.4 inspector (`scripts/apk_inspector.py`, output in `results/custom_static/androguard/`) lists metadata, permissions and components. Both tools only produce leads: a call to `getMessageBody()` shows that the call exists, not that its result leaves the phone.
+2. **FlowDroid 2.15.1** [5] tracks taint across methods and Android lifecycle callbacks using IFDS [16], [17]. Our source/sink file (`analysis/flowdroid/stalkerware-sources-sinks.txt`) defines seven sources (SMS body, sender and timestamp, latitude, longitude, `ContentResolver.query` and `Cursor.getString`) and six sinks (`URLConnection` and `OutputStream` writes and Apache `HttpClient.execute`). Baseline runs used SPARK [16], flow-sensitive aliasing, access-path length 5 and callbacks enabled; on S02 we also tested CHA [16], 4.3/7.5 GB heaps and `--nocallbacks`. Because `Cursor.getString` matches any DB read, each hit needs context.
+3. **Manual reverse engineering** with JADX 1.5.7 [11] and ApkTool 3.0.3 [13]. We followed each automated lead from the point where data is collected, through local storage, to the network call.
+4. **LLM-assisted static triage.** Our scripts (`scripts/llm_triage_v21.py`, `tools/llm_triage.py`) extract candidate methods and indicators into JSON prompts (`results/llm_prompts/`). An early 30-item Mistral Large batch (`results/llm_answers/`) was set aside after manual checks caught a slicing bug (`n.a(Cursor)` actually held `n.<init>(Handler)`). We then ran a focused GPT-6 check (`results/llm_audit_v3/`) on `Action.runRecord` (S01), `n.a(Cursor)` (S02) and `CerberusService.replyConnect` (S03) from our JADX/Smali notes as a consistency check, not standalone proof.
 
-**2. FlowDroid 2.15.1.** FlowDroid was executed separately with the custom configuration `analysis/flowdroid/stalkerware-sources-sinks.txt`. The configuration models SMS message fields, location coordinates, content-provider queries and cursor values as sources, and network output and HTTP execution methods as sinks. In particular, `Cursor.getString(int)` is a broad source: it can represent many database values and does not independently identify their original provider. FlowDroid's reconstructed paths therefore require contextual validation [5].
+Everything ran in an Ubuntu 24.04.3 Dev Container with Python 3.12.3 and Java Temurin 25.0.1.
 
-**3. Manual reverse engineering.** JADX 1.5.7 and ApkTool 3.0.3 were used to inspect manifests, components, decompiled Java and Smali methods. Selected collection, persistence, command-handling and network-request implementations were examined to validate automated findings.
+We keep four levels of evidence apart. A **declared** capability is a permission or component in the manifest. An **implemented** capability is a code path that collects, stores or sends data. A **modelled flow** is a completed FlowDroid path from source to sink. An **observed** behaviour is something seen at runtime. This project reaches the third level at most. To make our claims checkable, `tools/verify/verify_findings.py` parses the APKs (without executing them) and re-checks every code-level statement in Sections 3 and 4. All 38 checks pass.
 
-**4. LLM-assisted review.** GPT-6 through ChatGPT was used for method-level security review of three representative implementations: `Action.runRecord(String)` in Sample 01, `n.a(Cursor)` in Sample 02 and `CerberusService.replyConnect()` in Sample 03. The assessments examined data collection, local persistence, transmission mechanisms and security implications. They were based on JADX/Smali findings previously inspected during the project, rather than fresh independent model executions over complete source files. The assessment records, model provenance, findings and limitations are retained under `results/llm_audit_v3/`. Historical Mistral-labelled outputs under `results/llm_audit_v2/` were retained for traceability, but their original model execution could not be independently verified.
+# 3. Results
 
-### Environment and procedure
+## 3.1 Sample 01: LetMeSpy
 
-The recorded analysis environment used Ubuntu 24.04.3 in a VS Code Dev Container, Python 3.12.3, Java Temurin 25.0.1 and the mounted Android SDK. JADX, ApkTool and FlowDroid were installed separately.
+LetMeSpy is a straightforward collector. `SmsIn` listens for incoming SMS at priority 999. It extracts the body, sender and timestamp and writes them to a local SQLite database through `WriterSQL.addMsg`. It does not abort the broadcast, so messages still reach the user. `LMSService` registers content observers on `content://sms` and the call log to catch outgoing messages (`SmsOut`) and call-log changes (`CallOutIn`), and `Locator`/`LocatorPlay` record location. `Sender` later reads the stored records and posts them as form fields to `https://letmespy.com/api/` using Apache `DefaultHttpClient`.
 
-For each sample, metadata and API usage were inspected, FlowDroid was attempted with the documented source/sink configuration, and selected findings were checked against recovered application code. Logs and XML outputs are retained under `results/`. The experiments were static; no runtime behaviour or live server communication was observed.
+A Google Cloud Messaging (GCM) push reaches `PushReceiver`, and `Action.runAction` accepts two commands. `volume` adjusts the audio volume. `record` starts `MediaRecorder` on the microphone for 60 seconds, saves the audio as `failure_dump.dbx`, a name that looks like a crash dump, and uploads it with `Sender.sendFile`. The app can also hide itself. `DashboardActivity.hideIcon()` disables the launcher component, and `CallReceiver` reopens the app when the user dials `123456#`, cancelling the call. `READ_CONTACTS` is declared, but we found no code that queries contacts.
 
-## 3. Results: Static Analysis of the Three Samples
+FlowDroid finished in about 3 seconds and reported one result: 14 sources reaching `DefaultHttpClient.execute` inside `MyIO.PostString`. Twelve of these are `Cursor.getString` reads in `WriterSQL.getMsgs`, `getCalls` and `getLoc`, so stored SMS, calls and locations reach the server through `Sender.sendMsg`, `sendCall` and `sendLoc`. The remaining two are the text fields of the login and registration screens. They come from FlowDroid's built-in UI sources, not from our file, and correspond to ordinary account login. Our single-method tracker found no flows at all, because every path crosses at least five methods.
 
-### Sample 01 — LetMeSpy (`pl.lidwin.letmespy`)
+## 3.2 Sample 02: mSpy Lite
 
-The manifest declares permissions including `READ_SMS`, `READ_CALL_LOG`, `READ_CONTACTS`, `RECORD_AUDIO` and location access. Manual inspection confirmed implementation paths for incoming SMS collection through `SmsIn.onReceive`, outgoing SMS observation through `SmsOut`, call-log queries through `CallOutIn`, and location collection through the location components. Records are stored in the application's local SQLite database.
+mSpy Lite is a single app with a parent mode and a child mode, which are paired by scanning a QR code. This is the only use of the `CAMERA` permission we found. On the child side, six "sensors" collect phone information (IMEI, IMSI, SIM serial and phone number), installed apps, call logs, SMS, location and contacts. For call logs, `n.a(Cursor)` reads the number, type, duration and date into `CallItemDao`. Records are stored in a local greenDAO database. `DataSenderService`, which is scheduled through the GCM network manager, batches them and uploads them with Retrofit to the base URL `https://pipe.thd.cc/play/` and the endpoint `child/send`. The domain `cp.mspyonline.com` also appears, but only as a link to the web control panel from the parent's interface.
 
-The background `LMSService` registers content observers and schedules collection and transmission tasks. The `Sender` class prepares message, call-log and location data for HTTP POST requests to the configured `letmespy.com` API.
+Remote control is limited. Firebase pushes handle pairing confirmation, wake-up, unlinking and stopping panic mode. *Panic mode* itself is started by the child, either from a home-screen shortcut or from a button on the uninstall screen. It then reports location to the parent separately from the normal collection cycle, with different update intervals.
 
-A separate command path receives GCM messages through `PushReceiver`, dispatches them through `Action.runAction`, and invokes `Action.runRecord` for a recording command. The recording implementation uses `MediaRecorder`, writes an audio file and includes a subsequent multipart file-upload path.
+The build is also comparatively transparent. `ChildForegroundService` runs as a foreground service, so Android displays a persistent notification. The sensors check runtime permissions, which apply because the target SDK is 25, and a dedicated activity asks the user to grant them. We found no icon hiding. The code is obfuscated, with class names such as `a`, `b` and `n`.
 
-FlowDroid completed and reported **one aggregated result with 14 source entries** connected to an HTTP execution sink. Reconstructed paths include database-derived call and location data. The generic cursor source requires manual inspection to establish the underlying data context. The FlowDroid result and source code demonstrate implementation-level paths, not successful runtime transmission.
+FlowDroid produced no usable result on S02. At 4.3 GB and 7.5 GB of heap, the solver stopped after 11–14 million forward edges due to bundled libraries (Play Services, Firebase, greenDAO, Retrofit/OkHttp, Adjust). CHA [16] over-approximated virtual targets further and also ran out of memory, as did a single-source run; a component-wise run failed in 42 of 43 components, and `--nocallbacks` removed the entry points. Even a full run would likely miss `child/send`: only two sink sites matched (no OkHttp/Retrofit sinks), Retrofit builds API proxies at runtime, and greenDAO breaks taint chains. Manual inspection is therefore our main evidence for S02.
 
-### Sample 02 — mSpy Lite (`com.mspy.lite`)
+## 3.3 Sample 03: Cerberus
 
-The application contains child-side collection and synchronization handlers for six categories:
+Cerberus is an anti-theft app that can also monitor whoever is holding the phone. It accepts commands in two ways. The first is a C2DM push from the web panel, for example `RECORDAUDIO`, `SMSLOG`, `CALLLOG`, `HIDE`, `START_TRACKING` or `WIPE`. The second is an SMS that starts with `CERBERUS`, followed by the account password (checked against a stored MD5 or SHA-1 hash) and a command. The SMS command list includes `find`, `siminfo`, `lock`, `alarm`, `call`, `takepicture`, `capturevideo`, `screenshot`, `wipe` and `reboot`. Locking and wiping use the device-administration API (`lockNow`, `resetPassword`, `wipeData`). Screenshots and reboots require root. Results go back in two ways: HTTP POSTs to `https://www.cerberusapp.com/comm/*.php` (`sendlocation`, `sendmessage`, `sendpicture`, `sendvideo2`, `sendaudiofile` and others), and SMS replies through `SmsManager.sendMultipartTextMessage`, such as a Google Maps link sent from `TrackService`.
 
-- Phone information, including device and SIM-related information
-- Installed applications
-- Call logs
-- SMS
-- Location
-- Contacts
+Concealment is extensive. `CerberusService.hide()` disables the launcher component. `StartReceiver` reopens the app when the user dials a code (default `23723787`, "CERBERUS" on a keypad) and cancels the call. Capture activities are excluded from the recent-apps list, and device administration has to be revoked before the app can be uninstalled. `SmsReceiver` runs at priority 2147483647 and calls `abortBroadcast()` on every incoming SMS. It then calls `clearAbortBroadcast()` for anything that is not a valid Cerberus command, so only command messages are hidden from the user. Even that works only on old Android versions: from Android 4.4 onwards, aborting `SMS_RECEIVED` no longer stops the default SMS app from receiving the message [14].
 
-The `DataSenderService` coordinates data handlers and batches records for transmission. The inspected Retrofit client uses the base URL `https://pipe.thd.cc/play/` and sends child data through the `child/send` endpoint. The application also implements normal and panic-mode location handling, with different update intervals and separate panic-location processing.
+**Transport security.** `FakeTrustManager.checkServerTrusted()` is empty, and `FakeSocketFactory` is used by all three HTTP helpers (`Utils.doHttpGet`, `doHttpPost`, `postFile`). Every connection to the backend therefore accepts any certificate. An attacker on the network could intercept the login and all uploaded victim data despite HTTPS [7].
 
-FlowDroid did **not** produce a valid completed leak-analysis result for this sample. Several attempts encountered memory exhaustion or data-flow-analysis exceptions, including failures during component-wise processing. These results are inconclusive; zero reported leaks from these failed analyses cannot be interpreted as evidence that no sensitive flows exist.
+FlowDroid finished in about 6 seconds and reported one result: 14 sources reaching `DefaultHttpClient.execute` in `Utils.doHttpPost`. Six are location reads: in `replyConnect()` and in `TrackService`'s periodic update (both sent to `sendlocation.php`), and `TrackService`'s final location (sent to `sendemail.php`). Five are SMS-log and call-log reads in `Utils.viewSmsLog` (including its contact-name lookup) and `viewCallLog`, sent to `sendmessage.php`. Three come from a contact number chosen during setup (sent to `backupconf.php`). FlowDroid therefore independently confirms the location flow that we and the LLM review found in `replyConnect()`. It could not see the SMS replies, because our sink file has no `SmsManager` sinks, nor the media uploads, because files are not modelled as sources.
 
-Manual inspection therefore provides the principal implementation evidence for this sample's collection and synchronization functionality.
+Cerberus is sold for protecting one's own phone. Installed on someone else's phone, the same features (hidden icon, silent commands, audio, camera, call and SMS logs) amount to covert monitoring. The code cannot tell which of the two situations applies.
 
-### Sample 03 — Cerberus (`com.lsdroid.cerberus`)
+## 3.4 Comparison
 
-Cerberus combines anti-theft and remote-administration functionality with privacy-sensitive capabilities. The inspected code includes SMS and call-log access, location tracking, audio recording, camera capture, remote commands and launcher-component control.
+| | Sample 01 LetMeSpy | Sample 02 mSpy Lite | Sample 03 Cerberus |
+|:---------------|:-----------------------------|:-----------------------------|:-----------------------------|
+| SMS | In and out, uploaded | Collected, uploaded | SMS log on command |
+| Call log | Collected, uploaded | Collected, uploaded | On command |
+| Location | Collected, uploaded | Collected; panic mode | On command and tracking |
+| Contacts | Permission only | Collected | Name lookup for logs |
+| Microphone | 60 s recording on push | Not found | Recording on push |
+| Camera | Not found | QR pairing only | Photos, video |
+| Commands | GCM: `record`, `volume` | Firebase: wake-up, unlink | C2DM (24) and SMS (19) commands |
+| Upload | HTTPS POST | HTTPS (Retrofit) | HTTPS POST, SMS replies |
+| **Concealment** | Icon hiding, dial code, disguised file | None found; foreground notification | Icon hiding, dial code, hidden command SMS, device admin |
+| TLS validation | Default | Default | Disabled |
+| FlowDroid | 1 result, 14 sources | Inconclusive (memory) | 1 result, 14 sources |
 
-Remote commands can be received through C2DM or authorised SMS command messages. `CerberusService` dispatches operations including location reporting, media capture, device locking and remote wipe. The code includes recording and media-upload implementations. `SmsReceiver.abortBroadcast()` attempts to abort SMS broadcast propagation; this alone does not establish that all incoming messages are hidden from the device user.
+Table: Capabilities confirmed in code. "Not found" means not found in the inspected code, not proven absent.
 
-The inspected HTTP methods use a custom TLS trust manager whose certificate-validation methods accept server certificates without normal validation. HTTPS is used, but server authentication is weakened in these methods.
+All three apps collect the core stalkerware data. Concealment separates them: LetMeSpy and Cerberus are built to go unnoticed, while the mSpy Lite build behaves like an overt parental-control app. Appendix A maps the capabilities to MITRE ATT&CK for Mobile, and Appendix B lists indicators.
 
-FlowDroid completed and reported **one aggregated result with 14 source entries** and an HTTP execution sink. The reconstructed path includes configuration-related cursor data. The result does not establish that every listed source reaches that sink.
+# 4. Manual Validation by Reverse Engineering
 
-Cerberus has a dual-use anti-theft character. Its privacy-invasive capabilities warrant scrutiny, but the code alone cannot establish whether a particular deployment was consensual.
+For each automated lead we opened the method in JADX, used ApkTool's Smali output where the decompiled Java was unclear, and followed callers and callees until we reached both the collection point and the network call. Table 3 summarises the main checks.
 
-### Comparison
+| Finding | Automated signal | What manual inspection showed | Outcome |
+|:-------------------|:--------------------|:-----------------------------------------|:-------------------|
+| S01 SMS, call, location upload | FlowDroid: DB read → `PostString` | `SmsIn` → `WriterSQL.addMsg` → DB → `Sender` → HTTP | Confirmed; DB step found by hand |
+| S01 audio recording | None (files not modelled) | `PushReceiver` → `runAction` → `runRecord` → `sendFile` | Manual only |
+| S02 data upload | FlowDroid failed | `DataSenderService` → Retrofit `Call.execute`, base URL in `common.c.a` | Manual only |
+| S02 panic mode | Push action names | Started from the child's shortcut or uninstall screen | Child-initiated |
+| S03 location upload | FlowDroid: `replyConnect` → `doHttpPost` | Passive last-known location → `sendlocation.php` | Confirmed by both |
+| S03 SMS hiding | API census: `abortBroadcast` | Abort, then `clearAbortBroadcast` for non-commands | Command SMS only, Android < 4.4 |
 
-| Capability / finding | Sample 01 | Sample 02 | Sample 03 |
-|---|---|---|---|
-| SMS collection | Confirmed in code | Confirmed in code | Confirmed in code |
-| Call-log collection | Confirmed in code | Confirmed in code | Confirmed in code |
-| Location functionality | Confirmed in code | Confirmed in code | Confirmed in code |
-| Audio recording implementation | Confirmed in code | Not established by inspected evidence | Confirmed in code |
-| Camera capture implementation | Not established by inspected evidence | Not established by inspected evidence | Confirmed in code |
-| Remote command functionality | GCM command path | Push and panic workflows | C2DM and SMS command paths |
-| FlowDroid outcome | One aggregated result | Inconclusive | One aggregated result |
+Table: Automated leads and what manual inspection added.
 
-All three samples contain surveillance-capable functionality. The nature and extent of their implementation differ, and static analysis cannot determine consent or actual deployment circumstances.
+Four lessons came out of this. First, **databases break taint chains**: FlowDroid cannot link `SmsMessage.getMessageBody()` to a later `Cursor.getString()` on the same row, so for LetMeSpy it saw only the second half of the flow. Second, **library-mediated sinks are invisible** unless modelled, as the Retrofit upload in Sample 02 shows. Third, **some behaviour depends on the runtime environment**, such as the Android version for SMS hiding or root for screenshots. Fourth, **LLM output has to be checked against the code**: the GPT-6 answers matched our findings, but one historical Sample 02 prompt that claimed to contain `n.a(Cursor)` actually contained `n.<init>(Handler)`, so we discarded its conclusion.
 
-## 4. Manual Validation by Reverse Engineering
+# 5. Discussion and Limitations
 
-Manual validation used JADX and ApkTool rather than relying solely on automated output.
+**Was static analysis appropriate?** Yes. Execution was not allowed, and static analysis covers code paths that only a remote command triggers, such as LetMeSpy's recording or Cerberus's wipe, which a dynamic session could easily miss. Its weak points were just as clear. FlowDroid did not scale to mSpy Lite. Our source/sink model misses SMS sending, modern HTTP libraries and file uploads. Generic sources need context, and obfuscation slowed reading. Nothing we did shows that data actually left a device.
 
-For Sample 01, inspection of `SmsIn`, `SmsOut`, `CallOutIn`, `WriterSQL`, `LMSService`, `Sender`, `PushReceiver` and `Action` established the relationships between collection, local persistence, remote commands and network-request construction. This also provided context for FlowDroid's generic database-source entries.
+**Would dynamic analysis be better?** It would complement static analysis rather than replace it. In an isolated emulator with DNS sinkholing and a TLS-intercepting proxy, we could record real request contents, test whether Cerberus accepts a forged certificate, and see what the user actually notices: notifications, the icon, and SMS visibility on old and new Android versions. Static results tell us what to trigger, for example a crafted `CERBERUS` SMS sent through the emulator console. The limits are anti-emulator checks, dead backends (Google has shut down C2DM), push channels we cannot forge, and the ethics of contacting real stalkerware servers.
 
-For Sample 02, inspection of `DataSenderService`, the individual data handlers, Retrofit configuration and the location components established the six collection categories and the child-data endpoint. The normal and panic location workflows were examined separately. FlowDroid's failed attempts were retained as evidence of analysis limitations, not treated as successful results.
+**Implications for detection.** The concealment features are themselves visible to static analysis, which suggests cheap triage rules for scanners and app-vetting services: (a) a call to `setComponentEnabledSetting` in the app's own code, used to hide the launcher icon; (b) a `NEW_OUTGOING_CALL` receiver that cancels calls with `setResultData`; (c) an `SMS_RECEIVED` receiver that calls `abortBroadcast`; (d) an `X509TrustManager` with an empty `checkServerTrusted`; (e) a `BIND_DEVICE_ADMIN` receiver. MITRE suggests vetting for icon-suppression APIs and `BIND_DEVICE_ADMIN` [6], [15]. On our samples, (a) and (b) fire for LetMeSpy, all five for Cerberus and none for mSpy Lite, matching our manual verdict. Three samples cannot measure accuracy, and (e) also fires for legitimate anti-theft and enterprise apps, so these rules flag apps for review rather than deliver verdicts.
 
-For Sample 03, inspection of `SmsReceiver`, `CerberusService`, `Utils`, `TrackService`, `VideoService`, `SnapPicService`, `FakeTrustManager` and `FakeSocketFactory` established the relevant command, collection, media and transport-security implementations. The `abortBroadcast()` call was interpreted as an attempt to abort broadcast propagation rather than proof of guaranteed message concealment.
+**Limitations.** FlowDroid results depend on the source/sink model, call graph and memory, and its two results are aggregates whose paths we checked by hand. Decompilers can be wrong, the LLM saw our notes rather than complete code, and our conclusions apply to these three builds only.
 
-The comparison between automated and manual inspection shows why source/sink modelling and recovered method context matter. Generic cursor sources, library abstractions and cross-method behaviour can make automated results incomplete or difficult to interpret. Manual inspection provides context but does not prove execution.
+# 6. Conclusion
 
-## 5. Discussion and Limitations
+All three samples collect and upload SMS, call logs and location; LetMeSpy and Cerberus add remote microphone recording, and Cerberus adds the camera, remote lock and wipe. Concealment, not data collection, sets them apart. FlowDroid confirmed two of the three upload paths, and manual reverse engineering connected collection, storage and upload. Static analysis shows what an app is built to do; whether an installation is stalkerware depends on consent, which only its context can answer.
 
-**Was static analysis appropriate?** Yes. The project instructions required analysis without executing the supplied APKs. Static inspection allowed permissions, components, collection logic, persistence, command handling and network-request construction to be examined without running the applications.
+**AI acknowledgement.** Generative AI was used for the LLM static triage in Section 2.2 (GPT-6 reviews in `results/llm_audit_v3/`; early prompts in `results/llm_answers/`) and for drafting, editing and formatting support. All technical analysis, manual inspection, automated APK checks (`tools/verify/verify_findings.py`) and conclusions were verified against the code by the authors.
 
-**Would dynamic analysis provide additional evidence?** An authorised, isolated environment with controlled networking could potentially reveal runtime permission use, actual requests, server-certificate behaviour and execution paths that static analysis cannot confirm. However, dynamic analysis was not performed in this project and is not presented as an experimental result.
+# References
 
-**Limitations.**
+[1] Coalition Against Stalkerware, "Information for tech companies." https://stopstalkerware.org/information-for-tech-companies/
 
-1. FlowDroid results depend on source/sink configuration, call-graph construction, framework modelling and available memory. Sample 02 did not yield a completed leak analysis.
-2. Generic sources such as `Cursor.getString(int)` can match unrelated database values and require manual context.
-3. Decompilation and obfuscation can make method relationships difficult to recover.
-4. The Androguard inspector performs API and metadata inspection, not interprocedural taint analysis.
-5. The GPT-6 review covered three previously inspected method-level findings; it was not a fresh independent analysis of complete source files. Historical Mistral-labelled outputs could not be independently verified. LLM interpretations were checked against available manual-inspection evidence and must not be treated as independent proof of runtime behaviour.
-6. No APK was executed, no runtime recordings were observed and no server receipt or live network transmission was verified.
-7. The conclusions are limited to three supplied samples and cannot establish the behaviour of every version or deployment of the corresponding applications.
+[2] Electronic Frontier Foundation, "Stalkerware," *Surveillance Self-Defense* glossary. https://ssd.eff.org/glossary/stalkerware
 
-A permission declaration indicates a requested capability; an implementation path indicates what the recovered code can do; a completed static flow indicates a modelled source-to-sink connection. None alone proves that data was collected or transmitted during actual use.
+[3] E. Liu, S. Rao, S. Havron, G. Ho, S. Savage, G. M. Voelker and D. McCoy, "No Privacy Among Spies: Assessing the Functionality and Insecurity of Consumer Android Spyware Apps," *PoPETs*, vol. 2023, no. 1, pp. 207–224, 2023. doi:10.56553/popets-2023-0013
 
-## 6. Conclusion
+[4] A. Vijay, L. A. Saavedra and A. Hutchings, "Catch Me If You Scan: A Longitudinal Analysis of Stalkerware Evasion Tactics," in *Proc. APWG Symposium on Electronic Crime Research (eCrime)*, 2025, pp. 1–16. doi:10.1109/eCrime66972.2025.11327931
 
-The project examined three Android APKs using metadata and API inspection, FlowDroid, JADX, ApkTool and manual code review. Sample 01 contains SMS, call-log and location collection, background transmission logic and a GCM-triggered microphone-recording implementation. Sample 02 contains six categories of child-device collection and a Retrofit-based synchronization workflow, but its FlowDroid analysis remained inconclusive. Sample 03 combines anti-theft and remote-administration functionality with privacy-sensitive collection and media capabilities, as well as weakened TLS certificate validation in inspected HTTP methods.
+[5] S. Arzt, S. Rasthofer, C. Fritz et al., "FlowDroid: Precise Context, Flow, Field, Object-sensitive and Lifecycle-aware Taint Analysis for Android Apps," in *Proc. PLDI*, 2014, pp. 259–269. doi:10.1145/2594291.2594299
 
-The findings demonstrate that static analysis is useful for identifying surveillance-capable implementation paths without executing potentially harmful applications. They do not prove runtime execution, successful data transmission or non-consensual deployment. The distinction between capability, implementation, automated flow evidence and observed runtime behaviour is essential when interpreting suspected stalkerware.
+[6] MITRE ATT&CK for Mobile, "T1628: Hide Artifacts." https://attack.mitre.org/techniques/T1628/
 
-**AI Acknowledgement:** ChatGPT assistance was used during technical code review, interpretation of analysis outputs, preparation and review of analysis prompts, report structuring and drafting, and language refinement. The authors are responsible for reviewing the source evidence, validating the findings and approving the final submitted work. This acknowledgement should be checked against the University's applicable AI-use and disclosure requirements.
+[7] OWASP, "Mobile Application Security Verification Standard (MASVS)," MASVS-NETWORK. https://mas.owasp.org/MASVS/
 
----
+[8] Android Developers, "Request app permissions." https://developer.android.com/training/permissions/requesting
 
-## References
+[9] Malwarebytes Labs, "Parental monitoring apps: how do they differ from stalkerware?," July 2019. https://www.malwarebytes.com/blog/news/2019/07/parental-monitoring-apps-how-do-they-differ-from-stalkerware
 
-[1] Coalition Against Stalkerware, "Information for tech companies," https://stopstalkerware.org/information-for-tech-companies/.
+[10] Regulation (EU) 2016/679 (General Data Protection Regulation), *OJ L 119*, 4 May 2016, pp. 1–88.
 
-[2] Electronic Frontier Foundation, "Stalkerware," Surveillance Self-Defense glossary, https://ssd.eff.org/glossary/stalkerware.
+[11] Skylot, "jadx: Dex to Java decompiler." https://github.com/skylot/jadx
 
-[3] E. Liu, S. Rao, S. Havron, G. Ho, S. Savage, and G. M. Voelker, "No Privacy Among Spies: Assessing the Functionality and Insecurity of Consumer Android Spyware Apps," *Proceedings on Privacy Enhancing Technologies*, vol. 2023, no. 1, pp. 207–224, 2023, doi:10.56553/popets-2023-0013.
+[12] Android Open Source Project, "Dalvik executable format." https://source.android.com/docs/core/runtime/dex-format
 
-[4] A. Vijay, L. A. Saavedra del Toro, and A. Hutchings, "Catch Me If You Scan: A Longitudinal Analysis of Stalkerware Evasion Tactics," *Proceedings of the 20th IEEE APWG Symposium on Electronic Crime Research (eCrime)*, 2025.
+[13] ApkTool. https://apktool.org
 
-[5] S. Arzt, S. Rasthofer, C. Fritz, et al., "FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps," *Proceedings of PLDI 2014*, pp. 655–665, doi:10.1145/2594291.2594299.
+[14] S. Main and D. Braun, "Getting Your SMS Apps Ready for KitKat," Android Developers Blog, Oct. 2013. https://android-developers.googleblog.com/2013/10/getting-your-sms-apps-ready-for-kitkat.html
 
-[6] MITRE ATT&CK for Mobile, "T1628: Hide Artifacts," https://attack.mitre.org/techniques/T1628/.
+[15] MITRE ATT&CK for Mobile, "T1626.001: Abuse Elevation Control Mechanism: Device Administrator Permissions." https://attack.mitre.org/techniques/T1626/001/
 
-[7] OWASP, "Mobile Application Security Verification Standard (MASVS)," https://mas.owasp.org/MASVS/.
+[16] J. Klein and E. Rigaut, "Static and Dynamic Software Security Analysis — Course Lectures (Call Graphs and IFDS Taint Analysis)," University of Luxembourg, 2026.
 
-[8] Android Developers, "Request app permissions," https://developer.android.com/training/permissions/requesting.
+[17] Android Developers, "Application Fundamentals." https://developer.android.com/guide/components/fundamentals
 
-[9] Malwarebytes, "Parental monitoring apps: how do they differ from stalkerware," July 2019, https://www.malwarebytes.com/blog/news/2019/07/parental-monitoring-apps-how-do-they-differ-from-stalkerware.
+# Appendix A. Mapping to MITRE ATT&CK for Mobile
 
-[10] Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation), *Official Journal of the European Union*, L 119, 4 May 2016, pp. 1–88.
+Table 4 maps the capabilities we confirmed in code to ATT&CK for Mobile techniques [6], [15]. The mapping is at the "implemented" level of evidence: it says what the code can do, not what was observed. ATT&CK's software entry S0480 "Cerberus" describes an unrelated Android banking trojan, not the LSDroid anti-theft app analysed here.
 
-[11] Skylot, "jadx: Dex to Java decompiler," https://github.com/skylot/jadx.
+| Technique | ID | LetMeSpy | mSpy Lite | Cerberus |
+|:-----------------------------------------------|:-------------|:--------------|:--------------|:------------------|
+| Protected User Data: SMS Messages | T1636.004 | Yes | Yes | On command |
+| Protected User Data: Call Log | T1636.002 | Yes | Yes | On command |
+| Protected User Data: Contact List | T1636.003 | – | Yes | Name lookup |
+| Location Tracking | T1430 | Yes | Yes | Yes |
+| Audio Capture | T1429 | On push | – | On push |
+| Video Capture | T1512 | – | – | Photos, video |
+| Screen Capture | T1513 | – | – | Root only |
+| System Network Configuration Discovery | T1422 | – | IMEI, IMSI, number | IMEI, IMSI, SIM, number |
+| Software Discovery | T1418 | – | Installed apps | – |
+| Event Triggered Execution: Broadcast Receivers | T1624.001 | Boot | Boot | Boot |
+| Application Layer Protocol: Web Protocols | T1437.001 | HTTPS, GCM | HTTPS, Firebase | HTTPS, C2DM |
+| Out of Band Data | T1644 | – | – | SMS commands |
+| SMS Control | T1582 | – | – | Hides command SMS, sends replies |
+| Hide Artifacts: Suppress Application Icon | T1628.001 | Yes | – | Yes |
+| Masquerading: Match Legitimate Name or Location | T1655.001 | Crash-dump file name | – | – |
+| Abuse Elevation Control Mechanism: Device Administrator Permissions | T1626.001 | – | – | Yes |
+| Impair Defenses: Device Lockout | T1629.002 | – | – | `lockNow` |
+| Indicator Removal on Host: File Deletion | T1630.002 | – | – | Factory reset (`wipe`) |
 
-[12] Android Open Source Project, "DEX file format," https://source.android.com/docs/core/runtime/dex-format.
+Table: Capabilities confirmed in code, mapped to ATT&CK for Mobile techniques.
 
-[13] ApkTool, https://apktool.org.
+# Appendix B. Indicators
+
+| Sample | SHA-256 |
+|:----------|:------------------------------------------------------------------|
+| sample_01 | `26deed22f8f2b611a1aeb2abb03d65fde6a31674abbcf09a9d19a85a1b91bbca` |
+| sample_02 | `2f3a354527bc832ccbaae4ab3c1ac71559b3df284873e0a91f90278bdb765d3b` |
+| sample_03 | `0a3f396289d0e43afa4bfe5954e99e66e3f4cb4f0454b6105c72b37a67067d08` |
+
+Table: SHA-256 hashes of the three samples.
+
+| Sample | Network | On the device |
+|:----------|:-----------------------------------------|:-----------------------------------------|
+| S01 LetMeSpy | `https://letmespy.com/api/` (form POST); `…/api/index.php?v=` (multipart upload of recordings) | Dial code `123456#`; recording file `failure_dump.dbx`; GCM commands `record`, `volume` |
+| S02 mSpy Lite | `https://pipe.thd.cc/play/` (Retrofit: `child/send`, `child/startPanic`, `child/requestPair`); `https://cp.mspyonline.com/` (control-panel link only) | Persistent foreground notification; "Panic" home-screen shortcut |
+| S03 Cerberus | `https://www.cerberusapp.com/comm/` + `sendlocation`, `sendmessage`, `sendpicture`, `sendvideo2`, `sendaudiofile`, `sendemail`, `backupconf` (`.php`); SMS replies to the commanding number | Dial code `23723787`; SMS prefix `CERBERUS`; device-admin receiver; `FakeTrustManager` |
+
+Table: Network and on-device indicators. Package names are in Table 1.
+
+# Appendix C. Automated Re-checks
+
+`tools/verify/verify_findings.py` re-checks the report against the course APKs and our FlowDroid output. It uses a small DEX and binary-manifest parser (`tools/verify/apkread.py`) and never installs or runs a sample:
+
+```
+python3 tools/verify/verify_findings.py --apk-dir <folder with sample_0X.apk> --repo .
+```
+
+On 7 December 2026 all 38 checks passed. They cover the three hashes and package identities, and the following findings:
+
+- **S01:** SMS capture without abort, content observers, the HTTP upload, the 60 s recording and its multipart upload, icon hiding, the `123456#` dial code, and the absence of contact queries.
+- **S02:** the Retrofit base URL, the control-panel link, the uploader, the call-log sensor, the phone identifiers, the foreground service, the absence of icon hiding, and panic mode being started by the child.
+- **S03:** abort-then-release SMS handling, icon hiding, the `23723787` dial code, device-admin calls, root-only commands, the empty trust manager, endpoints, SMS replies, the 24 push and 19 SMS commands, audio recording, and recents exclusion.
+- **FlowDroid:** the source breakdowns for S01 and S03, and the out-of-memory runs for S02.
+- **Detection rules:** the five concealment rules of Section 5.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Authors: Shrikant Dineshchandra Nimkar (025639662E), Eris Mustafa (025640773C)
 
 import argparse
 import hashlib
