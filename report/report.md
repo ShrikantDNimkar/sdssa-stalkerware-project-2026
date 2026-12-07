@@ -41,7 +41,7 @@ The analysis used complementary approaches rather than one combined pipeline.
 
 **3. Manual reverse engineering.** JADX 1.5.7 and ApkTool 3.0.3 were used to inspect manifests, components, decompiled Java and Smali methods. Selected collection, persistence, command-handling and network-request implementations were examined to validate automated findings.
 
-**4. LLM-assisted review.** Prompt-generation scripts and review artefacts are retained under `scripts/` and `results/llm_audit_v2/`. These include prompt records, an index and validation/rejection records. They support traceability of the review workflow. The available evidence does not establish a reproducible independent Mistral Large execution or a complete set of model answers; therefore, no such execution or result is claimed.
+**4. LLM-assisted review.** GPT-6 through ChatGPT was used for method-level security review of three representative implementations: `Action.runRecord(String)` in Sample 01, `n.a(Cursor)` in Sample 02 and `CerberusService.replyConnect()` in Sample 03. The assessments examined data collection, local persistence, transmission mechanisms and security implications. They were based on JADX/Smali findings previously inspected during the project, rather than fresh independent model executions over complete source files. The assessment records, model provenance, findings and limitations are retained under `results/llm_audit_v3/`. Historical Mistral-labelled outputs under `results/llm_audit_v2/` were retained for traceability, but their original model execution could not be independently verified.
 
 ### Environment and procedure
 
@@ -128,7 +128,7 @@ The comparison between automated and manual inspection shows why source/sink mod
 2. Generic sources such as `Cursor.getString(int)` can match unrelated database values and require manual context.
 3. Decompilation and obfuscation can make method relationships difficult to recover.
 4. The Androguard inspector performs API and metadata inspection, not interprocedural taint analysis.
-5. Prompt-generation and validation records do not establish an independently reproducible external LLM execution.
+5. The GPT-6 review covered three previously inspected method-level findings; it was not a fresh independent analysis of complete source files. Historical Mistral-labelled outputs could not be independently verified. LLM interpretations were checked against available manual-inspection evidence and must not be treated as independent proof of runtime behaviour.
 6. No APK was executed, no runtime recordings were observed and no server receipt or live network transmission was verified.
 7. The conclusions are limited to three supplied samples and cannot establish the behaviour of every version or deployment of the corresponding applications.
 

@@ -1,0 +1,665 @@
+[main] WARN soot.jimple.infoflow.methodSummary.data.provider.LazySummaryProvider - Lazy loading summaries from a jar/zip file might throw a ClosedChannelException. Use the EagerSummaryProvider instead.
+[main] INFO soot.jimple.infoflow.methodSummary.taintWrappers.SummaryTaintWrapper - Initializing summary taint wrapper with summaries for 347 classes...
+[main] INFO soot.jimple.infoflow.cmd.MainClass - Analyzing app /workspaces/static-sootup-lab/SDSSA-Stalkerware-Project/samples/sample_01.apk (1 of 1)...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Initializing Soot...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Loading dex files...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - ARSC file parsing took 0.009042417 seconds
+[main] INFO soot.jimple.infoflow.memory.MemoryWarningSystem - Registered a memory warning system for 3,686.4 MiB
+[main] INFO soot.jimple.infoflow.android.entryPointCreators.AndroidEntryPointCreator - Creating Android entry point for 12 components...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Constructing the callgraph...
+[main] WARN soot.dexpler.DexBody - <com.google.android.gms.gcm.GoogleCloudMessaging: java.lang.String register(java.lang.String[])>: Last statement is neither a throw, return or goto statement. This is likely the result of a packer.
+[main] INFO soot.jimple.infoflow.android.callbacks.DefaultCallbackAnalyzer - Collecting callbacks in DEFAULT mode...
+[main] INFO soot.jimple.infoflow.android.callbacks.DefaultCallbackAnalyzer - Callback analysis done.
+[main] INFO soot.jimple.infoflow.android.entryPointCreators.AndroidEntryPointCreator - Creating Android entry point for 12 components...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Constructing the callgraph...
+[main] INFO soot.jimple.infoflow.android.callbacks.DefaultCallbackAnalyzer - Running incremental callback analysis for 12 components...
+[main] INFO soot.jimple.infoflow.android.callbacks.DefaultCallbackAnalyzer - Incremental callback analysis done.
+[main] INFO soot.jimple.infoflow.android.entryPointCreators.AndroidEntryPointCreator - Creating Android entry point for 12 components...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Constructing the callgraph...
+[main] INFO soot.jimple.infoflow.android.callbacks.DefaultCallbackAnalyzer - Running incremental callback analysis for 0 components...
+[main] INFO soot.jimple.infoflow.android.callbacks.DefaultCallbackAnalyzer - Incremental callback analysis done.
+[main] INFO soot.jimple.infoflow.memory.MemoryWarningSystem - Shutting down the memory warning system...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Callback analysis terminated normally
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Entry point calculation done.
+[main] INFO soot.jimple.infoflow.android.source.AccessPathBasedSourceSinkManager - Created a SourceSinkManager with 7 sources, 6 sinks, and 30 callback methods.
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Collecting callbacks and building a callgraph took 1 seconds
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Running data flow analysis on samples/sample_01.apk with 7 sources and 6 sinks...
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Implicit flow tracking is NOT enabled
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Exceptional flow tracking is enabled
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Running with a maximum access path length of 5
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Using path-agnostic result collection
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Recursive access path shortening is enabled
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Taint analysis enabled: true
+[main] INFO soot.jimple.infoflow.InfoflowConfiguration - Using alias algorithm FlowSensitive
+[main] INFO soot.jimple.infoflow.memory.MemoryWarningSystem - Registered a memory warning system for 3,686.4 MiB
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Callgraph construction took 0 seconds
+[main] INFO soot.jimple.infoflow.codeOptimization.InterproceduralConstantValuePropagator - Removing side-effect free methods is disabled
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Dead code elimination took 0.048795167 seconds
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Callgraph has 1776 edges
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Starting Taint Analysis
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Using context- and flow-sensitive solver
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Using context- and flow-sensitive solver
+[main] INFO soot.jimple.infoflow.memory.FlowDroidTimeoutWatcher - FlowDroid timeout watcher started
+[main] WARN soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Running with limited join point abstractions can break context-sensitive path builders
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Looking for sources and sinks...
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Source lookup done, found 18 sources and 8 sinks.
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Taint wrapper hits: 5702
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Taint wrapper misses: 50093
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - IFDS problem with 187678 forward and 73614 backward edges solved in 1 seconds, processing 2 results...
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Current memory consumption: 218 MB
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Memory consumption after cleanup: 96 MB
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$ShutdownBatchPathBuilder - Path Reconstruction has used 2.05E-5 seconds
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$ShutdownBatchPathBuilder - Running path reconstruction batch 1 with 2 elements
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$RepeatableContextSensitivePathBuilder - Obtainted 2 connections between sources and sinks
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$RepeatableContextSensitivePathBuilder - Path Reconstruction has used 3.375E-6 seconds
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$RepeatableContextSensitivePathBuilder - Building path 1...
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$RepeatableContextSensitivePathBuilder - Path Reconstruction has used 0.0047475 seconds
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$RepeatableContextSensitivePathBuilder - Building path 2...
+[FlowDroid Timeout Watcher] INFO soot.jimple.infoflow.memory.FlowDroidTimeoutWatcher - FlowDroid timeout watcher terminated
+[main] INFO soot.jimple.infoflow.data.pathBuilders.DefaultPathBuilderFactory$ShutdownBatchPathBuilder - Single batch has used 0.64063 seconds
+[main] INFO soot.jimple.infoflow.memory.MemoryWarningSystem - Shutting down the memory warning system...
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Memory consumption after path building: 138 MB
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Path reconstruction took 1 seconds
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - The sink $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16) in method <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)> was called with values from the following sources:
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(1) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(1)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Call: java.lang.String number> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Call: java.lang.String number>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_n", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(1) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(1)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4.<pl.lidwin.letmespy.library.Loc: java.lang.String lon> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLocPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $i0 = specialinvoke this.<pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>($r1)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Loc: java.lang.String lon>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("l_lon", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(2) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Call: java.lang.String name> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Call: java.lang.String name>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_na", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(5) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Call: java.lang.String type> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Call: java.lang.String type>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_t", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r1 = virtualinvoke this.<pl.lidwin.letmespy.LoginActivity: android.view.View findViewById(int)>(2131034132) in method <pl.lidwin.letmespy.LoginActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r1 = virtualinvoke this.<pl.lidwin.letmespy.LoginActivity: android.view.View findViewById(int)>(2131034132)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (android.widget.EditText) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> this.<pl.lidwin.letmespy.LoginActivity: android.widget.EditText edtPassword> = $r2
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <dummyMainClass: android.app.Activity dummyMainMethod_pl_lidwin_letmespy_LoginActivity(android.content.Intent)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r3.<pl.lidwin.letmespy.LoginActivity$1: void <init>(pl.lidwin.letmespy.LoginActivity)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$1: void <init>(pl.lidwin.letmespy.LoginActivity)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> this.<pl.lidwin.letmespy.LoginActivity$1: pl.lidwin.letmespy.LoginActivity this$0> = $r0
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$1: void <init>(pl.lidwin.letmespy.LoginActivity)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <dummyMainClass: android.app.Activity dummyMainMethod_pl_lidwin_letmespy_LoginActivity(android.content.Intent)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r3.<pl.lidwin.letmespy.LoginActivity$1: void onClick(android.view.View)>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$1: void onClick(android.view.View)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r1 = this.<pl.lidwin.letmespy.LoginActivity$1: pl.lidwin.letmespy.LoginActivity this$0>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$1: void onClick(android.view.View)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r1.<pl.lidwin.letmespy.LoginActivity: void loginUser()>()
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = this.<pl.lidwin.letmespy.LoginActivity: android.widget.EditText edtPassword>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r1 = virtualinvoke $r0.<android.widget.EditText: android.text.Editable getText()>()
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.text.Editable: java.lang.String toString()>()
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r7.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("password", $r3)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r6.<java.util.List: boolean add(java.lang.Object)>($r7)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5[0] = $r6
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity: void loginUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r8.<pl.lidwin.letmespy.LoginActivity$loginUserTask: android.os.AsyncTask execute(java.lang.Object[])>($r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$loginUserTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$loginUserTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.LoginActivity$loginUserTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$loginUserTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.LoginActivity$loginUserTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = virtualinvoke $r3.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r1 = virtualinvoke this.<pl.lidwin.letmespy.RegisterActivity: android.view.View findViewById(int)>(2131034132) in method <pl.lidwin.letmespy.RegisterActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r1 = virtualinvoke this.<pl.lidwin.letmespy.RegisterActivity: android.view.View findViewById(int)>(2131034132)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (android.widget.EditText) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> this.<pl.lidwin.letmespy.RegisterActivity: android.widget.EditText edtPassword> = $r2
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void onCreate(android.os.Bundle)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <dummyMainClass: android.app.Activity dummyMainMethod_pl_lidwin_letmespy_RegisterActivity(android.content.Intent)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r4.<pl.lidwin.letmespy.RegisterActivity$1: void <init>(pl.lidwin.letmespy.RegisterActivity)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$1: void <init>(pl.lidwin.letmespy.RegisterActivity)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> this.<pl.lidwin.letmespy.RegisterActivity$1: pl.lidwin.letmespy.RegisterActivity this$0> = $r0
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$1: void <init>(pl.lidwin.letmespy.RegisterActivity)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <dummyMainClass: android.app.Activity dummyMainMethod_pl_lidwin_letmespy_RegisterActivity(android.content.Intent)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r4.<pl.lidwin.letmespy.RegisterActivity$1: void onClick(android.view.View)>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$1: void onClick(android.view.View)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r1 = this.<pl.lidwin.letmespy.RegisterActivity$1: pl.lidwin.letmespy.RegisterActivity this$0>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$1: void onClick(android.view.View)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r1.<pl.lidwin.letmespy.RegisterActivity: void registerUser()>()
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = this.<pl.lidwin.letmespy.RegisterActivity: android.widget.EditText edtPassword>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r1 = virtualinvoke $r0.<android.widget.EditText: android.text.Editable getText()>()
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.text.Editable: java.lang.String toString()>()
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r9.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("password", $r3)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r8.<java.util.List: boolean add(java.lang.Object)>($r9)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r7[0] = $r8
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity: void registerUser()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r10.<pl.lidwin.letmespy.RegisterActivity$registerUserTask: android.os.AsyncTask execute(java.lang.Object[])>($r7)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$registerUserTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$registerUserTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.RegisterActivity$registerUserTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$registerUserTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.RegisterActivity$registerUserTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = virtualinvoke $r3.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(2) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Msg: java.lang.String message> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Msg: java.lang.String message>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_m", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(3) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(3)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Msg: java.lang.String timestamp> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Msg: java.lang.String timestamp>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_d", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(4) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Msg: java.lang.String type> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Msg: java.lang.String type>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_t", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(2) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4.<pl.lidwin.letmespy.library.Loc: java.lang.String lat> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLocPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $i0 = specialinvoke this.<pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>($r1)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Loc: java.lang.String lat>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("l_lat", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(4) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Call: java.lang.String duration> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Call: java.lang.String duration>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_du", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(1) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(1)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Msg: java.lang.String number> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Msg[] getMsgs()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendMsgPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Msg: java.lang.String number>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_n", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendMsg(pl.lidwin.letmespy.library.Msg)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(3) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(3)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4.<pl.lidwin.letmespy.library.Loc: java.lang.String timestamp> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Loc getLoc()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLocPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $i0 = specialinvoke this.<pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>($r1)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Loc: java.lang.String timestamp>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("l_d", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendLoc(pl.lidwin.letmespy.library.Loc)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - - $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(3) in method <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	on Path: 
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = interfaceinvoke $r1.<android.database.Cursor: java.lang.String getString(int)>(3)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5.<pl.lidwin.letmespy.library.Call: java.lang.String timestamp> = $r3
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4[$i2] = $r5
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.WriterSQL: pl.lidwin.letmespy.library.Call[] getCalls()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> return $r4
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = $r1[$i1]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: int sendCallPacket()>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke this.<pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>($r0)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r5 = $r0.<pl.lidwin.letmespy.library.Call: java.lang.String timestamp>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r8.<org.apache.http.message.BasicNameValuePair: void <init>(java.lang.String,java.lang.String)>("m_d", $r5)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> interfaceinvoke $r7.<java.util.List: boolean add(java.lang.Object)>($r8)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6[0] = $r7
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender: void sendCall(pl.lidwin.letmespy.library.Call)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<pl.lidwin.letmespy.library.Sender$sendLogTask: android.os.AsyncTask execute(java.lang.Object[])>($r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r2 = (java.util.List[]) $r1
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.Object doInBackground(java.lang.Object[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r0 = virtualinvoke this.<pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>($r2)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r6 = $r0[0]
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.Sender$sendLogTask: java.lang.String doInBackground(java.util.List[])>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = virtualinvoke $r8.<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>("https://letmespy.com/api/", $r6)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> specialinvoke $r10.<org.apache.http.client.entity.UrlEncodedFormEntity: void <init>(java.util.List,java.lang.String)>($r1, "UTF-8")
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r4 = (org.apache.http.HttpEntity) $r10
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> virtualinvoke $r9.<org.apache.http.client.methods.HttpPost: void setEntity(org.apache.http.HttpEntity)>($r4)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r16 = (org.apache.http.client.methods.HttpUriRequest) $r9
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 	 -> <pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - 		 -> $r3 = virtualinvoke $r12.<org.apache.http.impl.client.DefaultHttpClient: org.apache.http.HttpResponse execute(org.apache.http.client.methods.HttpUriRequest)>($r16)
+[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - Data flow solver took 2 seconds. Maximum memory consumption: 218 MB
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Found 1 leaks from 14 sources

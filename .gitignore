@@ -7,3 +7,29 @@ stalkerware_samples_2026/*.apk
 __pycache__/
 results/*/smali/
 results/*/*.strings.txt
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Android APK samples and extracted application contents
+samples/
+*.apk
+*.apks
+*.aab
+extracted/
+analysis/jadx/
+analysis/apktool/
+
+# Downloaded analysis tools
+tools/flowdroid/*.jar
+tools/flowdroid/*.zip
+tools/jadx-*/
+tools/apktool.jar
+
+# Temporary and generated files
+*.tmp
+*.log~
+.DS_Store

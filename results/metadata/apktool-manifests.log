@@ -1,0 +1,136 @@
+
+================================================
+===== DECODING MANIFEST: samples/sample_01.apk =====
+================================================
+I: Using Apktool 3.0.3 on sample_01.apk with 8 threads
+I: Copying raw classes.dex...
+I: Loading resource table...
+I: Decoding value resources...
+I: Decoding file resources...
+I: Loading resource table from file: /home/vscode/.local/share/apktool/framework/1.apk
+I: Generating values XMLs...
+I: Decoding AndroidManifest.xml with resources...
+I: Copying original files...
+I: Copying unknown files...
+
+===== MANIFEST METADATA: APP 1 =====
+2:<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.lidwin.letmespy">
+3:    <uses-permission android:name="android.permission.INTERNET"/>
+4:    <uses-permission android:name="android.permission.READ_SMS"/>
+5:    <uses-permission android:name="android.permission.RECEIVE_SMS"/>
+6:    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+7:    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS"/>
+8:    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+9:    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+10:    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+11:    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+12:    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+13:    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+14:    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+16:    <uses-permission android:name="pl.lidwin.letmespy.permission.C2D_MESSAGE"/>
+17:    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+18:    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+19:    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+20:    <application android:allowBackup="true" android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:theme="@style/AppTheme">
+
+================================================
+===== DECODING MANIFEST: samples/sample_02.apk =====
+================================================
+I: Using Apktool 3.0.3 on sample_02.apk with 8 threads
+I: Copying raw classes.dex...
+I: Loading resource table...
+I: Decoding value resources...
+I: Loading resource table from file: /home/vscode/.local/share/apktool/framework/1.apk
+I: Decoding file resources...
+I: Generating values XMLs...
+I: Decoding AndroidManifest.xml with resources...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+
+===== MANIFEST METADATA: APP 2 =====
+2:<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mspy.lite" platformBuildVersionCode="25" platformBuildVersionName="7.1.1">
+3:    <uses-permission android:name="android.permission.INTERNET"/>
+4:    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+5:    <uses-permission android:name="android.permission.READ_SMS"/>
+6:    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+7:    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+8:    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+9:    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+10:    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+11:    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+12:    <uses-permission android:name="android.permission.VIBRATE"/>
+13:    <uses-permission android:name="android.permission.CAMERA"/>
+14:    <uses-permission android:name="com.android.vending.BILLING"/>
+15:    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+16:    <uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT"/>
+17:    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+18:    <uses-feature android:name="android.hardware.screen.landscape" android:required="false"/>
+19:    <uses-feature android:name="android.hardware.screen.portrait" android:required="false"/>
+20:    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+21:    <uses-feature android:glEsVersion="0x20000" android:required="true"/>
+22:    <uses-feature android:name="android.hardware.camera.front" android:required="false"/>
+23:    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+24:    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
+25:    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+27:    <uses-permission android:name="com.mspy.lite.permission.C2D_MESSAGE"/>
+28:    <application android:allowBackup="false" android:icon="@mipmap/app_icon" android:label="@string/app_name" android:name="com.mspy.lite.ParentalApplication" android:supportsRtl="false" android:theme="@style/AppTheme">
+
+================================================
+===== DECODING MANIFEST: samples/sample_03.apk =====
+================================================
+I: Using Apktool 3.0.3 on sample_03.apk with 8 threads
+I: Copying raw classes.dex...
+I: Loading resource table...
+I: Decoding value resources...
+I: Loading resource table from file: /home/vscode/.local/share/apktool/framework/1.apk
+I: Decoding file resources...
+I: Generating values XMLs...
+I: Decoding AndroidManifest.xml with resources...
+I: Copying original files...
+I: Copying assets...
+I: Copying unknown files...
+
+===== MANIFEST METADATA: APP 3 =====
+2:<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="internalOnly" package="com.lsdroid.cerberus">
+4:    <uses-permission android:name="com.lsdroid.cerberus.permission.C2D_MESSAGE"/>
+5:    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+6:    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+7:    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+8:    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+9:    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+10:    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+11:    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+12:    <uses-permission android:name="android.permission.MODIFY_PHONE_STATE"/>
+13:    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+14:    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+15:    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+16:    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+17:    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+18:    <uses-permission android:name="android.permission.INTERNET"/>
+19:    <uses-permission android:name="android.permission.SEND_SMS"/>
+20:    <uses-permission android:name="android.permission.RECEIVE_SMS"/>
+21:    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+22:    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+23:    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+24:    <uses-permission android:name="com.android.vending.BILLING"/>
+25:    <uses-permission android:name="android.permission.CAMERA"/>
+26:    <uses-permission android:name="com.latedroid.juicedefender.permission.CONTROL_JUICEDEFENDER"/>
+27:    <uses-permission android:name="com.latedroid.juicedefender.permission.TOGGLE_MOBILE_DATA"/>
+28:    <uses-permission android:name="android.permission.READ_SMS"/>
+29:    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+30:    <uses-permission android:name="android.permission.CALL_PHONE"/>
+31:    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS"/>
+32:    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+33:    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+34:    <uses-permission android:name="android.permission.VIBRATE"/>
+35:    <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+36:    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+37:    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+38:    <uses-feature android:name="android.hardware.location.network" android:required="false"/>
+39:    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
+40:    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+41:    <uses-feature android:name="android.hardware.screen.portrait" android:required="false"/>
+42:    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+43:    <uses-feature android:name="android.hardware.location" android:required="false"/>
+44:    <application android:icon="@drawable/icon" android:label="@string/app_name">
