@@ -1,0 +1,4226 @@
+{
+  "apk_file": "sample_01.apk",
+  "sha256": "26deed22f8f2b611a1aeb2abb03d65fde6a31674abbcf09a9d19a85a1b91bbca",
+  "package": "pl.lidwin.letmespy",
+  "version_name": "1.05",
+  "version_code": "5",
+  "permissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.GET_ACCOUNTS",
+    "android.permission.INTERNET",
+    "android.permission.PROCESS_OUTGOING_CALLS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.READ_CONTACTS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.READ_SMS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.WAKE_LOCK",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "com.google.android.c2dm.permission.RECEIVE",
+    "pl.lidwin.letmespy.permission.C2D_MESSAGE"
+  ],
+  "activities": [
+    "pl.lidwin.letmespy.AddActivity",
+    "pl.lidwin.letmespy.AuthorizeActivity",
+    "pl.lidwin.letmespy.DashboardActivity",
+    "pl.lidwin.letmespy.LoginActivity",
+    "pl.lidwin.letmespy.LunchActivity",
+    "pl.lidwin.letmespy.PhoneActivity",
+    "pl.lidwin.letmespy.RegisterActivity"
+  ],
+  "services": [
+    "pl.lidwin.letmespy.LMSService"
+  ],
+  "receivers": [
+    "pl.lidwin.letmespy.CallReceiver",
+    "pl.lidwin.letmespy.PushReceiver",
+    "pl.lidwin.letmespy.SmsIn",
+    "pl.lidwin.letmespy.StartReceiver"
+  ],
+  "providers": [],
+  "dex_files": [
+    "classes.dex"
+  ],
+  "dex_analysis": {
+    "dex_files_analyzed": [
+      "classes.dex"
+    ],
+    "classes_scanned": 1615,
+    "methods_scanned": 11447,
+    "methods_with_code": 9832,
+    "invoke_instructions_scanned": 34557,
+    "unique_api_signatures": 212,
+    "unique_call_sites": 346,
+    "category_occurrences": {
+      "Application inventory": 64,
+      "Audio recording": 9,
+      "Background execution": 16,
+      "Content provider access": 20,
+      "Device and administration controls": 2,
+      "File access": 124,
+      "Location": 125,
+      "Network communication": 8,
+      "SMS access and messaging": 4,
+      "Telephony and SIM identity": 3
+    },
+    "findings": [
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NavUtils;",
+        "method": "getParentActivityName",
+        "method_descriptor": "(Landroid/content/Context; Landroid/content/ComponentName;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NavUtils;",
+        "method": "getParentActivityName",
+        "method_descriptor": "(Landroid/content/Context; Landroid/content/ComponentName;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getActivityInfo(Landroid/content/ComponentName; I)Landroid/content/pm/ActivityInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationCompatSideChannelService;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/app/Service;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationCompatSideChannelService;",
+        "method": "checkPermission",
+        "method_descriptor": "(I Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/support/v4/app/NotificationCompatSideChannelService;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationCompatSideChannelService;",
+        "method": "checkPermission",
+        "method_descriptor": "(I Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackagesForUid(I)[Ljava/lang/String;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+        "method": "updateListenerMap",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationManagerCompat$SideChannelManager;",
+        "method": "updateListenerMap",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->queryIntentServices(Landroid/content/Intent; I)Ljava/util/List;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationManagerCompat;",
+        "method": "getEnabledListenerPackages",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/util/Set;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/NotificationManagerCompat;",
+        "method": "getEnabledListenerPackages",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/util/Set;",
+        "instruction": "invoke-static",
+        "api": "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingActivityIcon",
+        "method_descriptor": "()Landroid/graphics/drawable/Drawable;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingActivityIcon",
+        "method_descriptor": "()Landroid/graphics/drawable/Drawable;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getActivityIcon(Landroid/content/ComponentName;)Landroid/graphics/drawable/Drawable;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingApplicationIcon",
+        "method_descriptor": "()Landroid/graphics/drawable/Drawable;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingApplicationIcon",
+        "method_descriptor": "()Landroid/graphics/drawable/Drawable;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getApplicationIcon(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingApplicationLabel",
+        "method_descriptor": "()Ljava/lang/CharSequence;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingApplicationLabel",
+        "method_descriptor": "()Ljava/lang/CharSequence;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String; I)Landroid/content/pm/ApplicationInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/ShareCompat$IntentReader;",
+        "method": "getCallingApplicationLabel",
+        "method_descriptor": "()Ljava/lang/CharSequence;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getApplicationLabel(Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/TaskStackBuilder;",
+        "method": "addNextIntentWithParentStack",
+        "method_descriptor": "(Landroid/content/Intent;)Landroid/support/v4/app/TaskStackBuilder;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/TaskStackBuilder;",
+        "method": "addNextIntentWithParentStack",
+        "method_descriptor": "(Landroid/content/Intent;)Landroid/support/v4/app/TaskStackBuilder;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Intent;->resolveActivity(Landroid/content/pm/PackageManager;)Landroid/content/ComponentName;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/TaskStackBuilder;",
+        "method": "addParentStack",
+        "method_descriptor": "(Landroid/app/Activity;)Landroid/support/v4/app/TaskStackBuilder;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/app/TaskStackBuilder;",
+        "method": "addParentStack",
+        "method_descriptor": "(Landroid/app/Activity;)Landroid/support/v4/app/TaskStackBuilder;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Intent;->resolveActivity(Landroid/content/pm/PackageManager;)Landroid/content/ComponentName;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "buildPath",
+        "method_descriptor": "(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "buildPath",
+        "method_descriptor": "(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalCacheDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompatKitKat;->getExternalCacheDirs(Landroid/content/Context;)[Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalCacheDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompatFroyo;->getExternalCacheDir(Landroid/content/Context;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalCacheDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalCacheDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompat;->buildPath(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalFilesDirs",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompatKitKat;->getExternalFilesDirs(Landroid/content/Context; Ljava/lang/String;)[Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalFilesDirs",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompatFroyo;->getExternalFilesDir(Landroid/content/Context; Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalFilesDirs",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getExternalFilesDirs",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompat;->buildPath(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getObbDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompatKitKat;->getObbDirs(Landroid/content/Context;)[Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getObbDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompatHoneycomb;->getObbDir(Landroid/content/Context;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getObbDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompat;",
+        "method": "getObbDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/ContextCompat;->buildPath(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompatFroyo;",
+        "method": "getExternalCacheDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getExternalCacheDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompatFroyo;",
+        "method": "getExternalFilesDir",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompatHoneycomb;",
+        "method": "getObbDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getObbDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompatKitKat;",
+        "method": "getExternalCacheDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getExternalCacheDirs()[Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompatKitKat;",
+        "method": "getExternalFilesDirs",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)[Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getExternalFilesDirs(Ljava/lang/String;)[Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/ContextCompatKitKat;",
+        "method": "getObbDirs",
+        "method_descriptor": "(Landroid/content/Context;)[Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getObbDirs()[Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "<clinit>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "buildPath",
+        "method_descriptor": "(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "getUriForFile",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/io/File;)Landroid/net/Uri;",
+        "instruction": "invoke-interface",
+        "api": "Landroid/support/v4/content/FileProvider$PathStrategy;->getUriForFile(Ljava/io/File;)Landroid/net/Uri;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->resolveContentProvider(Ljava/lang/String; I)Landroid/content/pm/ProviderInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/ProviderInfo;->loadXmlMetaData(Landroid/content/pm/PackageManager; Ljava/lang/String;)Landroid/content/res/XmlResourceParser;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/content/FileProvider;->buildPath(Ljava/io/File; [Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 4
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;->addRoot(Ljava/lang/String; Ljava/io/File;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getFilesDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getCacheDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "parsePathStrategy",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/content/FileProvider$PathStrategy;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "delete",
+        "method_descriptor": "(Landroid/net/Uri; Ljava/lang/String; [Ljava/lang/String;)I",
+        "instruction": "invoke-interface",
+        "api": "Landroid/support/v4/content/FileProvider$PathStrategy;->getFileForUri(Landroid/net/Uri;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "delete",
+        "method_descriptor": "(Landroid/net/Uri; Ljava/lang/String; [Ljava/lang/String;)I",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "getType",
+        "method_descriptor": "(Landroid/net/Uri;)Ljava/lang/String;",
+        "instruction": "invoke-interface",
+        "api": "Landroid/support/v4/content/FileProvider$PathStrategy;->getFileForUri(Landroid/net/Uri;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "getType",
+        "method_descriptor": "(Landroid/net/Uri;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getName()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "openFile",
+        "method_descriptor": "(Landroid/net/Uri; Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;",
+        "instruction": "invoke-interface",
+        "api": "Landroid/support/v4/content/FileProvider$PathStrategy;->getFileForUri(Landroid/net/Uri;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "openFile",
+        "method_descriptor": "(Landroid/net/Uri; Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/ParcelFileDescriptor;->open(Ljava/io/File; I)Landroid/os/ParcelFileDescriptor;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "query",
+        "method_descriptor": "(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+        "instruction": "invoke-interface",
+        "api": "Landroid/support/v4/content/FileProvider$PathStrategy;->getFileForUri(Landroid/net/Uri;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "query",
+        "method_descriptor": "(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getName()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider;",
+        "method": "query",
+        "method_descriptor": "(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->length()J",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/LocalBroadcastManager;",
+        "method": "executePendingBroadcasts",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/BroadcastReceiver;->onReceive(Landroid/content/Context; Landroid/content/Intent;)V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/LocalBroadcastManager;",
+        "method": "registerReceiver",
+        "method_descriptor": "(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter;)V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/support/v4/content/LocalBroadcastManager$ReceiverRecord;-><init>(Landroid/content/IntentFilter; Landroid/content/BroadcastReceiver;)V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/LocalBroadcastManager;",
+        "method": "sendBroadcast",
+        "method_descriptor": "(Landroid/content/Intent;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/LocalBroadcastManager;",
+        "method": "sendBroadcast",
+        "method_descriptor": "(Landroid/content/Intent;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Intent;->resolveTypeIfNeeded(Landroid/content/ContentResolver;)Ljava/lang/String;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/WakefulBroadcastReceiver;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/media/TransportMediatorJellybeanMR2$3;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/support/v4/media/TransportMediatorJellybeanMR2;)V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/media/TransportMediatorJellybeanMR2;",
+        "method": "windowAttached",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter;)Landroid/content/Intent;",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/media/TransportMediatorJellybeanMR2;",
+        "method": "windowDetached",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/os/EnvironmentCompat;",
+        "method": "getStorageState",
+        "method_descriptor": "(Ljava/io/File;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/os/EnvironmentCompatKitKat;->getStorageState(Ljava/io/File;)Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/os/EnvironmentCompat;",
+        "method": "getStorageState",
+        "method_descriptor": "(Ljava/io/File;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getCanonicalPath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/os/EnvironmentCompat;",
+        "method": "getStorageState",
+        "method_descriptor": "(Ljava/io/File;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/os/EnvironmentCompatKitKat;",
+        "method": "getStorageState",
+        "method_descriptor": "(Ljava/io/File;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Landroid/os/Environment;->getStorageState(Ljava/io/File;)Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/print/PrintHelperKitkat$1;",
+        "method": "onWrite",
+        "method_descriptor": "([Landroid/print/PageRange; Landroid/os/ParcelFileDescriptor; Landroid/os/CancellationSignal; Landroid/print/PrintDocumentAdapter$WriteResultCallback;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/FileOutputStream;-><init>(Ljava/io/FileDescriptor;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/print/PrintHelperKitkat$2;",
+        "method": "onWrite",
+        "method_descriptor": "([Landroid/print/PageRange; Landroid/os/ParcelFileDescriptor; Landroid/os/CancellationSignal; Landroid/print/PrintDocumentAdapter$WriteResultCallback;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/FileOutputStream;-><init>(Ljava/io/FileDescriptor;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/print/PrintHelperKitkat;",
+        "method": "loadBitmap",
+        "method_descriptor": "(Landroid/net/Uri; Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/print/PrintHelperKitkat;",
+        "method": "loadBitmap",
+        "method_descriptor": "(Landroid/net/Uri; Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "<init>",
+        "method_descriptor": "(Ljava/io/File;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getPath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "<init>",
+        "method_descriptor": "(Ljava/io/File;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "sync",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "delete",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "failWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/util/AtomicFile;->sync(Ljava/io/FileOutputStream;)Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "failWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileOutputStream;->close()V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "failWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "failWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->renameTo(Ljava/io/File;)Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "finishWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-static",
+        "api": "Landroid/support/v4/util/AtomicFile;->sync(Ljava/io/FileOutputStream;)Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "finishWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileOutputStream;->close()V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "finishWrite",
+        "method_descriptor": "(Ljava/io/FileOutputStream;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "openRead",
+        "method_descriptor": "()Ljava/io/FileInputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->exists()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "openRead",
+        "method_descriptor": "()Ljava/io/FileInputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "openRead",
+        "method_descriptor": "()Ljava/io/FileInputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->renameTo(Ljava/io/File;)Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "openRead",
+        "method_descriptor": "()Ljava/io/FileInputStream;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "readFully",
+        "method_descriptor": "()[B",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/support/v4/util/AtomicFile;->openRead()Ljava/io/FileInputStream;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "readFully",
+        "method_descriptor": "()[B",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileInputStream;->available()I",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "readFully",
+        "method_descriptor": "()[B",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileInputStream;->read([B I I)I",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "readFully",
+        "method_descriptor": "()[B",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileInputStream;->close()V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "startWrite",
+        "method_descriptor": "()Ljava/io/FileOutputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->exists()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "startWrite",
+        "method_descriptor": "()Ljava/io/FileOutputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->renameTo(Ljava/io/File;)Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "startWrite",
+        "method_descriptor": "()Ljava/io/FileOutputStream;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "startWrite",
+        "method_descriptor": "()Ljava/io/FileOutputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "startWrite",
+        "method_descriptor": "()Ljava/io/FileOutputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getParentFile()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/util/AtomicFile;",
+        "method": "startWrite",
+        "method_descriptor": "()Ljava/io/FileOutputStream;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->mkdir()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "method": "g",
+        "method_descriptor": "(Landroid/content/Context;)Lcom/google/android/gms/common/a;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "method": "g",
+        "method_descriptor": "(Landroid/content/Context;)Lcom/google/android/gms/common/a;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/auth/GoogleAuthUtil;",
+        "method": "getTokenWithNotification",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String; Landroid/os/Bundle; Ljava/lang/String; Landroid/os/Bundle;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Landroid/content/ContentResolver;->validateSyncExtrasBundle(Landroid/os/Bundle;)V",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "getOpenSourceSoftwareLicenseInfo",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "getOpenSourceSoftwareLicenseInfo",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "getRemoteResource",
+        "method_descriptor": "(Landroid/content/Context;)Landroid/content/res/Resources;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "getRemoteResource",
+        "method_descriptor": "(Landroid/content/Context;)Landroid/content/res/Resources;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getResourcesForApplication(Ljava/lang/String;)Landroid/content/res/Resources;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "isGooglePlayServicesAvailable",
+        "method_descriptor": "(Landroid/content/Context;)I",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "isGooglePlayServicesAvailable",
+        "method_descriptor": "(Landroid/content/Context;)I",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "isGooglePlayServicesAvailable",
+        "method_descriptor": "(Landroid/content/Context;)I",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String; I)Landroid/content/pm/ApplicationInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "isGooglePlayServicesAvailable",
+        "method_descriptor": "(Landroid/content/Context;)I",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager$NameNotFoundException;->printStackTrace()V",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "n",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "n",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String; I)Landroid/content/pm/ApplicationInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "o",
+        "method_descriptor": "(Landroid/content/Context;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/common/GooglePlayServicesUtil;",
+        "method": "o",
+        "method_descriptor": "(Landroid/content/Context;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ca;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/internal/bu; Lcom/google/android/gms/internal/cd; Landroid/location/Location;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/ca;->a(Ljava/util/HashMap; Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ca;",
+        "method": "a",
+        "method_descriptor": "(Ljava/util/HashMap; Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getAccuracy()F",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ca;",
+        "method": "a",
+        "method_descriptor": "(Ljava/util/HashMap; Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getTime()J",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ca;",
+        "method": "a",
+        "method_descriptor": "(Ljava/util/HashMap; Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLatitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ca;",
+        "method": "a",
+        "method_descriptor": "(Ljava/util/HashMap; Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLongitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/cd;->a(Landroid/content/pm/PackageManager; Ljava/lang/String;)Landroid/content/pm/ResolveInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;",
+        "categories": [
+          "Telephony and SIM identity"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/cd;->a(Landroid/content/pm/PackageManager;)Ljava/lang/String;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/cd;->a(Landroid/content/Context; Landroid/net/ConnectivityManager; Landroid/content/pm/PackageManager;)I",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/telephony/TelephonyManager;->getNetworkType()I",
+        "categories": [
+          "Telephony and SIM identity"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/telephony/TelephonyManager;->getPhoneType()I",
+        "categories": [
+          "Telephony and SIM identity"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Landroid/net/ConnectivityManager; Landroid/content/pm/PackageManager;)I",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/ci;->a(Landroid/content/pm/PackageManager; Ljava/lang/String; Ljava/lang/String;)Z",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/pm/PackageManager; Ljava/lang/String;)Landroid/content/pm/ResolveInfo;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent; I)Landroid/content/pm/ResolveInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/pm/PackageManager;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/cd;->a(Landroid/content/pm/PackageManager; Ljava/lang/String;)Landroid/content/pm/ResolveInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cd;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/pm/PackageManager;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ci$a;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ci;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/pm/PackageManager; Ljava/lang/String; Ljava/lang/String;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->checkPermission(Ljava/lang/String; Ljava/lang/String;)I",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ci;",
+        "method": "h",
+        "method_descriptor": "(Landroid/content/Context;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ci;",
+        "method": "h",
+        "method_descriptor": "(Landroid/content/Context;)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent; I)Landroid/content/pm/ResolveInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ci;",
+        "method": "i",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter;)Landroid/content/Intent;",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cj;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Landroid/webkit/WebSettings;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getCacheDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cj;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Landroid/webkit/WebSettings;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cj;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Landroid/webkit/WebSettings;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getAbsolutePath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cj;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Landroid/webkit/WebSettings;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getDatabasePath(Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cm;",
+        "method": "l",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cm;",
+        "method": "l",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver; Ljava/lang/String;)Ljava/lang/String;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey$a;",
+        "method": "handleMessage",
+        "method_descriptor": "(Landroid/os/Message;)V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/location/Location;-><init>(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey$a;",
+        "method": "handleMessage",
+        "method_descriptor": "(Landroid/os/Message;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/LocationListener;->onLocationChanged(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "getLastLocation",
+        "method_descriptor": "()Landroid/location/Location;",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/ex;->cl()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "removeAllListeners",
+        "method_descriptor": "()V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/ex;->a(Lcom/google/android/gms/location/a;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "removeLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationListener;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/ex;->a(Lcom/google/android/gms/location/a;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/ex;->a(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ey$b;-><init>(Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/ex;->a(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a; Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey;",
+        "method": "setMockLocation",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/ex;->setMockLocation(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/ActivityRecognitionResult; Landroid/os/Parcel; I)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResult;->getVersionCode()I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;",
+        "method": "createFromParcel",
+        "method_descriptor": "(Landroid/os/Parcel;)Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "instruction": "invoke-direct/range",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResult;-><init>(I Ljava/util/List; J J)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;",
+        "method": "createFromParcel",
+        "method_descriptor": "(Landroid/os/Parcel;)Ljava/lang/Object;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;->createFromParcel(Landroid/os/Parcel;)Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;",
+        "method": "newArray",
+        "method_descriptor": "(I)[Ljava/lang/Object;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;->newArray(I)[Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivityCreator;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/DetectedActivity; Landroid/os/Parcel; I)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/DetectedActivity;->getVersionCode()I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivityCreator;",
+        "method": "createFromParcel",
+        "method_descriptor": "(Landroid/os/Parcel;)Lcom/google/android/gms/location/DetectedActivity;",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/DetectedActivity;-><init>(I I I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivityCreator;",
+        "method": "createFromParcel",
+        "method_descriptor": "(Landroid/os/Parcel;)Ljava/lang/Object;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/DetectedActivityCreator;->createFromParcel(Landroid/os/Parcel;)Lcom/google/android/gms/location/DetectedActivity;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivityCreator;",
+        "method": "newArray",
+        "method_descriptor": "(I)[Ljava/lang/Object;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/DetectedActivityCreator;->newArray(I)[Lcom/google/android/gms/location/DetectedActivity;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequestCreator;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Landroid/os/Parcel; I)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->getVersionCode()I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequestCreator;",
+        "method": "createFromParcel",
+        "method_descriptor": "(Landroid/os/Parcel;)Lcom/google/android/gms/location/LocationRequest;",
+        "instruction": "invoke-direct/range",
+        "api": "Lcom/google/android/gms/location/LocationRequest;-><init>(I I J J Z J I F)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequestCreator;",
+        "method": "createFromParcel",
+        "method_descriptor": "(Landroid/os/Parcel;)Ljava/lang/Object;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequestCreator;->createFromParcel(Landroid/os/Parcel;)Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequestCreator;",
+        "method": "newArray",
+        "method_descriptor": "(I)[Ljava/lang/Object;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequestCreator;->newArray(I)[Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/maps/GoogleMap;",
+        "method": "getMyLocation",
+        "method_descriptor": "()Landroid/location/Location;",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/maps/internal/IGoogleMapDelegate;->getMyLocation()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/plus/PlusShare$Builder;",
+        "method": "cV",
+        "method_descriptor": "()Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/plus/PlusShare$Builder;",
+        "method": "cV",
+        "method_descriptor": "()Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String; I)Landroid/content/pm/ApplicationInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/wallet/EnableWalletOptimizationReceiver;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/CallOutIn;",
+        "method": "logCallLog",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/CallOutIn;",
+        "method": "logCallLog",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual/range",
+        "api": "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/CallReceiver;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/DashboardActivity;",
+        "method": "hideIcon",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lpl/lidwin/letmespy/DashboardActivity;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/DashboardActivity;",
+        "method": "hideIcon",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V",
+        "categories": [
+          "Application inventory",
+          "Device and administration controls"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/DashboardActivity;",
+        "method": "showIcon",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lpl/lidwin/letmespy/DashboardActivity;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/DashboardActivity;",
+        "method": "showIcon",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName; I I)V",
+        "categories": [
+          "Application inventory",
+          "Device and administration controls"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/LMSService;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/app/Service;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/LMSService;",
+        "method": "getAppVersion",
+        "method_descriptor": "(Landroid/content/Context;)I",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/LMSService;",
+        "method": "getAppVersion",
+        "method_descriptor": "(Landroid/content/Context;)I",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/LMSService;",
+        "method": "onCreate",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lpl/lidwin/letmespy/LMSService;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/LMSService;",
+        "method": "onCreate",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri; Z Landroid/database/ContentObserver;)V",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/PackageChangeReceiver;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/PushReceiver;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsIn;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsIn;",
+        "method": "onReceive",
+        "method_descriptor": "(Landroid/content/Context; Landroid/content/Intent;)V",
+        "instruction": "invoke-static",
+        "api": "Landroid/telephony/SmsMessage;->createFromPdu([B)Landroid/telephony/SmsMessage;",
+        "categories": [
+          "SMS access and messaging"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsIn;",
+        "method": "onReceive",
+        "method_descriptor": "(Landroid/content/Context; Landroid/content/Intent;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/telephony/SmsMessage;->getMessageBody()Ljava/lang/String;",
+        "categories": [
+          "SMS access and messaging"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsIn;",
+        "method": "onReceive",
+        "method_descriptor": "(Landroid/content/Context; Landroid/content/Intent;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/telephony/SmsMessage;->getOriginatingAddress()Ljava/lang/String;",
+        "categories": [
+          "SMS access and messaging"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsIn;",
+        "method": "onReceive",
+        "method_descriptor": "(Landroid/content/Context; Landroid/content/Intent;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/telephony/SmsMessage;->getTimestampMillis()J",
+        "categories": [
+          "SMS access and messaging"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsOut;",
+        "method": "querySMS",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/SmsOut;",
+        "method": "querySMS",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual/range",
+        "api": "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/StartReceiver;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/content/BroadcastReceiver;-><init>()V",
+        "categories": [
+          "Background execution"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "getStorageExtDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "getStorageExtDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "getStorageExtDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->exists()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "getStorageExtDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->mkdirs()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "getStorageIntDir",
+        "method_descriptor": "(Landroid/content/Context;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getFilesDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-direct",
+        "api": "Lpl/lidwin/letmespy/library/Action;->getStorageExtDir(Landroid/content/Context;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getAbsolutePath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/media/MediaRecorder;-><init>()V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->setAudioSource(I)V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->setOutputFormat(I)V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->setOutputFile(Ljava/lang/String;)V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->setAudioEncoder(I)V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->prepare()V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->start()V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "runRecord",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-direct",
+        "api": "Lpl/lidwin/letmespy/library/Action;->getStorageIntDir(Landroid/content/Context;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "stopRecording",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->stop()V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Action;",
+        "method": "stopRecording",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/media/MediaRecorder;->release()V",
+        "categories": [
+          "Audio recording"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Locator;",
+        "method": "getLocation",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Landroid/location/Criteria;-><init>()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Locator;",
+        "method": "getLocation",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/LocationManager;->getBestProvider(Landroid/location/Criteria; Z)Ljava/lang/String;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Locator;",
+        "method": "getLocation",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual/range",
+        "api": "Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String; J F Landroid/location/LocationListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Locator;",
+        "method": "onLocationChanged",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLatitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Locator;",
+        "method": "onLocationChanged",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLongitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->connect()V",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileInputStream;->available()I",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileInputStream;->read([B I I)I",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileInputStream;->close()V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/MyIO;",
+        "method": "PostString",
+        "method_descriptor": "(Ljava/lang/String; Ljava/util/List;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Lorg/apache/http/impl/client/DefaultHttpClient;->execute(Lorg/apache/http/client/methods/HttpUriRequest;)Lorg/apache/http/HttpResponse;",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Sender$sendFileTask;",
+        "method": "onPostExecute",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Sender$sendFileTask;",
+        "method": "onPostExecute",
+        "method_descriptor": "(Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Sender$sendLogTask;",
+        "method": "doInBackground",
+        "method_descriptor": "([Ljava/util/List;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Sender$sendLogTask;",
+        "method": "doInBackground",
+        "method_descriptor": "([Ljava/util/List;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Sender;",
+        "method": "sendFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/Sender;",
+        "method": "sendFile",
+        "method_descriptor": "(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;",
+        "method": "addRoot",
+        "method_descriptor": "(Ljava/lang/String; Ljava/io/File;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getCanonicalFile()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;",
+        "method": "getFileForUri",
+        "method_descriptor": "(Landroid/net/Uri;)Ljava/io/File;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;",
+        "method": "getFileForUri",
+        "method_descriptor": "(Landroid/net/Uri;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getCanonicalFile()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;",
+        "method": "getFileForUri",
+        "method_descriptor": "(Landroid/net/Uri;)Ljava/io/File;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getPath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;",
+        "method": "getUriForFile",
+        "method_descriptor": "(Ljava/io/File;)Landroid/net/Uri;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getCanonicalPath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/FileProvider$SimplePathStrategy;",
+        "method": "getUriForFile",
+        "method_descriptor": "(Ljava/io/File;)Landroid/net/Uri;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getPath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 3
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ah$1;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/internal/cq; Ljava/util/Map;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ah$1;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/internal/cq; Ljava/util/Map;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent; I)Landroid/content/pm/ResolveInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/cl;",
+        "method": "ac",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->getResponseCode()I",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ct;",
+        "method": "b",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)Landroid/webkit/WebResourceResponse;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->connect()V",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ct;",
+        "method": "b",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)Landroid/webkit/WebResourceResponse;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ct;",
+        "method": "shouldInterceptRequest",
+        "method_descriptor": "(Landroid/webkit/WebView; Ljava/lang/String;)Landroid/webkit/WebResourceResponse;",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ct;",
+        "method": "shouldInterceptRequest",
+        "method_descriptor": "(Landroid/webkit/WebView; Ljava/lang/String;)Landroid/webkit/WebResourceResponse;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getName()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/a;->asBinder()Landroid/os/IBinder;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a; Ljava/lang/String;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a; Ljava/lang/String;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/a;->asBinder()Landroid/os/IBinder;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/a;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/a;->asBinder()Landroid/os/IBinder;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a$a;",
+        "method": "setMockLocation",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ex$a;->cl()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequestCreator;->createFromParcel(Landroid/os/Parcel;)Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 3
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/a$a;->D(Landroid/os/IBinder;)Lcom/google/android/gms/location/a;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 3
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ex$a;->a(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ex$a;->a(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ex$a;->a(Lcom/google/android/gms/location/a;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ex$a;->setMockLocation(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ex$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ex$a;->a(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/a; Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$a;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/internal/ez; Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener; I [Ljava/lang/String;)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationStatusCodes;->Z(I)I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$a;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener;->onAddGeofencesResult(I [Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$a;",
+        "method": "a",
+        "method_descriptor": "(Ljava/lang/Object;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez$a;->a(Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$d;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/internal/ez; I Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener; I Landroid/app/PendingIntent;)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationStatusCodes;->Z(I)I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$d;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/internal/ez; I Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener; I [Ljava/lang/String;)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationStatusCodes;->Z(I)I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$d;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;->onRemoveGeofencesByPendingIntentResult(I Landroid/app/PendingIntent;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$d;",
+        "method": "a",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;->onRemoveGeofencesByRequestIdsResult(I [Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$d;",
+        "method": "a",
+        "method_descriptor": "(Ljava/lang/Object;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez$d;->a(Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "method": "<clinit>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;-><init>()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/location/DetectedActivity; J J)V",
+        "instruction": "invoke-direct/range",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResult;-><init>(Ljava/util/List; J J)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "method": "extractResult",
+        "method_descriptor": "(Landroid/content/Intent;)Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResult;->hasResult(Landroid/content/Intent;)Z",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "method": "getActivityConfidence",
+        "method_descriptor": "(I)I",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/DetectedActivity;->getType()I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "method": "getActivityConfidence",
+        "method_descriptor": "(I)I",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/DetectedActivity;->getConfidence()I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/ActivityRecognitionResult;",
+        "method": "writeToParcel",
+        "method_descriptor": "(Landroid/os/Parcel; I)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/ActivityRecognitionResultCreator;->a(Lcom/google/android/gms/location/ActivityRecognitionResult; Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivity;",
+        "method": "<clinit>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/DetectedActivityCreator;-><init>()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivity;",
+        "method": "getType",
+        "method_descriptor": "()I",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/DetectedActivity;->W(I)I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivity;",
+        "method": "toString",
+        "method_descriptor": "()Ljava/lang/String;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/DetectedActivity;->getType()I",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/DetectedActivity;",
+        "method": "writeToParcel",
+        "method_descriptor": "(Landroid/os/Parcel; I)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/DetectedActivityCreator;->a(Lcom/google/android/gms/location/DetectedActivity; Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "addGeofences",
+        "method_descriptor": "(Ljava/util/List; Landroid/app/PendingIntent; Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->addGeofences(Ljava/util/List; Landroid/app/PendingIntent; Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "getLastLocation",
+        "method_descriptor": "()Landroid/location/Location;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->getLastLocation()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "removeGeofences",
+        "method_descriptor": "(Landroid/app/PendingIntent; Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->removeGeofences(Landroid/app/PendingIntent; Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "removeGeofences",
+        "method_descriptor": "(Ljava/util/List; Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->removeGeofences(Ljava/util/List; Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "removeLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->removeLocationUpdates(Lcom/google/android/gms/location/LocationListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationClient;",
+        "method": "setMockLocation",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->setMockLocation(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "<clinit>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/LocationRequestCreator;-><init>()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "create",
+        "method_descriptor": "()Lcom/google/android/gms/location/LocationRequest;",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/LocationRequest;-><init>()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "setFastestInterval",
+        "method_descriptor": "(J)Lcom/google/android/gms/location/LocationRequest;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->h(J)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "setInterval",
+        "method_descriptor": "(J)Lcom/google/android/gms/location/LocationRequest;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->h(J)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "setPriority",
+        "method_descriptor": "(I)Lcom/google/android/gms/location/LocationRequest;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->X(I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "setSmallestDisplacement",
+        "method_descriptor": "(F)Lcom/google/android/gms/location/LocationRequest;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->a(F)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "toString",
+        "method_descriptor": "()Ljava/lang/String;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->Y(I)Ljava/lang/String;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/LocationRequest;",
+        "method": "writeToParcel",
+        "method_descriptor": "(Landroid/os/Parcel; I)V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequestCreator;->a(Lcom/google/android/gms/location/LocationRequest; Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/a$a$a;",
+        "method": "onLocationChanged",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/a$a;",
+        "method": "<init>",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/a$a;->attachInterface(Landroid/os/IInterface; Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/a$a;",
+        "method": "D",
+        "method_descriptor": "(Landroid/os/IBinder;)Lcom/google/android/gms/location/a;",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/a$a$a;-><init>(Landroid/os/IBinder;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/location/a$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/a$a;->onLocationChanged(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/maps/internal/IGoogleMapDelegate$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/maps/internal/IGoogleMapDelegate$a;->getMyLocation()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/maps/internal/IGoogleMapDelegate$a;",
+        "method": "onTransact",
+        "method_descriptor": "(I Landroid/os/Parcel; Landroid/os/Parcel; I)Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->writeToParcel(Landroid/os/Parcel; I)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "<init>",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/LocationClient;-><init>(Landroid/content/Context; Lcom/google/android/gms/common/GooglePlayServicesClient$ConnectionCallbacks; Lcom/google/android/gms/common/GooglePlayServicesClient$OnConnectionFailedListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "writeFirstLocation",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationClient;->getLastLocation()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "writeFirstLocation",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLatitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "writeFirstLocation",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLongitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "Connect",
+        "method_descriptor": "()V",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->create()Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "Connect",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->setPriority(I)Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "Connect",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->setInterval(J)Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "Connect",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationRequest;->setFastestInterval(J)Lcom/google/android/gms/location/LocationRequest;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "Connect",
+        "method_descriptor": "()V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationClient;->connect()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "locatorConnected",
+        "method_descriptor": "()Z",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationClient;->isConnected()Z",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "onConnected",
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/location/LocationClient;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "onLocationChanged",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLatitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "onLocationChanged",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->getLongitude()D",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lpl/lidwin/letmespy/library/LocatorPlay;",
+        "method": "onLocationChanged",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/location/Location;->distanceTo(Landroid/location/Location;)F",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/CursorLoader;",
+        "method": "loadInBackground",
+        "method_descriptor": "()Landroid/database/Cursor;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Landroid/support/v4/content/CursorLoader;",
+        "method": "loadInBackground",
+        "method_descriptor": "()Landroid/database/Cursor;",
+        "instruction": "invoke-virtual/range",
+        "api": "Landroid/content/ContentResolver;->query(Landroid/net/Uri; [Ljava/lang/String; Ljava/lang/String; [Ljava/lang/String; Ljava/lang/String;)Landroid/database/Cursor;",
+        "categories": [
+          "Content provider access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/bz;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Lcom/google/android/gms/internal/al; Lcom/google/android/gms/internal/bu;)Lcom/google/android/gms/internal/bw;",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/internal/al;->a(J)Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/bz;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Lcom/google/android/gms/internal/al; Lcom/google/android/gms/internal/bu;)Lcom/google/android/gms/internal/bw;",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/ca;->a(Lcom/google/android/gms/internal/bu; Lcom/google/android/gms/internal/cd; Landroid/location/Location;)Ljava/lang/String;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/bz;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)Lcom/google/android/gms/internal/bw;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->getResponseCode()I",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/bz;",
+        "method": "a",
+        "method_descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String;)Lcom/google/android/gms/internal/bw;",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;",
+        "categories": [
+          "Network communication"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey$b;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/location/a$a;-><init>()V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey$b;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ey$a;-><init>(Lcom/google/android/gms/location/LocationListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ey$b;",
+        "method": "<init>",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ey$a;-><init>(Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$b;",
+        "method": "onAddGeofencesResult",
+        "method_descriptor": "(I [Ljava/lang/String;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ez$a;-><init>(Lcom/google/android/gms/internal/ez; Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener; I [Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$b;",
+        "method": "onRemoveGeofencesByPendingIntentResult",
+        "method_descriptor": "(I Landroid/app/PendingIntent;)V",
+        "instruction": "invoke-direct/range",
+        "api": "Lcom/google/android/gms/internal/ez$d;-><init>(Lcom/google/android/gms/internal/ez; I Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener; I Landroid/app/PendingIntent;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez$b;",
+        "method": "onRemoveGeofencesByRequestIdsResult",
+        "method_descriptor": "(I [Ljava/lang/String;)V",
+        "instruction": "invoke-direct/range",
+        "api": "Lcom/google/android/gms/internal/ez$d;-><init>(Lcom/google/android/gms/internal/ez; I Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener; I [Ljava/lang/String;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "addGeofences",
+        "method_descriptor": "(Ljava/util/List; Landroid/app/PendingIntent; Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ez$b;-><init>(Lcom/google/android/gms/location/LocationClient$OnAddGeofencesResultListener; Lcom/google/android/gms/internal/ez;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "getLastLocation",
+        "method_descriptor": "()Landroid/location/Location;",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ey;->getLastLocation()Landroid/location/Location;",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "removeGeofences",
+        "method_descriptor": "(Landroid/app/PendingIntent; Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ez$b;-><init>(Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener; Lcom/google/android/gms/internal/ez;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "removeGeofences",
+        "method_descriptor": "(Ljava/util/List; Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener;)V",
+        "instruction": "invoke-direct",
+        "api": "Lcom/google/android/gms/internal/ez$b;-><init>(Lcom/google/android/gms/location/LocationClient$OnRemoveGeofencesResultListener; Lcom/google/android/gms/internal/ez;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "removeLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ey;->removeLocationUpdates(Lcom/google/android/gms/location/LocationListener;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ey;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Landroid/app/PendingIntent;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ez;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "requestLocationUpdates",
+        "method_descriptor": "(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ey;->requestLocationUpdates(Lcom/google/android/gms/location/LocationRequest; Lcom/google/android/gms/location/LocationListener; Landroid/os/Looper;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/ez;",
+        "method": "setMockLocation",
+        "method_descriptor": "(Landroid/location/Location;)V",
+        "instruction": "invoke-virtual",
+        "api": "Lcom/google/android/gms/internal/ey;->setMockLocation(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getCacheDir()Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getDir(Ljava/lang/String; I)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-static",
+        "api": "Ljava/io/File;->createTempFile(Ljava/lang/String; Ljava/lang/String; Ljava/io/File;)Ljava/io/File;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileOutputStream;->write([B I I)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/FileOutputStream;->close()V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getAbsolutePath()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->getName()Ljava/lang/String;",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-virtual",
+        "api": "Ljava/io/File;->delete()Z",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 2
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/f;",
+        "method": "e",
+        "method_descriptor": "(Landroid/content/Context;)V",
+        "instruction": "invoke-direct",
+        "api": "Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V",
+        "categories": [
+          "File access"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/r;",
+        "method": "M",
+        "method_descriptor": "()Z",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/r;",
+        "method": "M",
+        "method_descriptor": "()Z",
+        "instruction": "invoke-static",
+        "api": "Lcom/google/android/gms/internal/ci;->a(Landroid/content/pm/PackageManager; Ljava/lang/String; Ljava/lang/String;)Z",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/r;",
+        "method": "c",
+        "method_descriptor": "(Lcom/google/android/gms/internal/v;)Lcom/google/android/gms/internal/bu$a;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/internal/r;",
+        "method": "c",
+        "method_descriptor": "(Lcom/google/android/gms/internal/v;)Lcom/google/android/gms/internal/bu$a;",
+        "instruction": "invoke-virtual",
+        "api": "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String; I)Landroid/content/pm/PackageInfo;",
+        "categories": [
+          "Application inventory"
+        ],
+        "occurrences": 1
+      },
+      {
+        "dex_file": "classes.dex",
+        "class": "Lcom/google/android/gms/maps/GoogleMap$12;",
+        "method": "d",
+        "method_descriptor": "(Lcom/google/android/gms/dynamic/b;)V",
+        "instruction": "invoke-interface",
+        "api": "Lcom/google/android/gms/maps/GoogleMap$OnMyLocationChangeListener;->onMyLocationChange(Landroid/location/Location;)V",
+        "categories": [
+          "Location"
+        ],
+        "occurrences": 1
+      }
+    ]
+  }
+}

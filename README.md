@@ -40,6 +40,7 @@ The investigation includes:
 │   ├── flowdroid/
 │   ├── jadx/
 │   ├── llm_audit_v2/
+│   ├── llm_audit_v3/
 │   ├── metadata/
 │   ├── llm_findings.json
 │   └── llm_findings.md
@@ -100,9 +101,12 @@ Manual validation establishes what the recovered code implements. It does not es
 
 ### LLM-assisted review
 
-The `results/llm_audit_v2/` directory contains prompt records, an index and validation/rejection records.
+The `results/llm_audit_v3/` directory contains three method-level GPT-6 assessments, assessment metadata and a review summary. The assessments document ChatGPT-assisted static code review of selected methods from all three samples.
 
-These artefacts support traceability of the review process. Prompt files are not equivalent to completed model answers. The repository does not establish an independently reproducible Mistral Large execution, so no such execution is claimed here.
+The review was based on previously inspected JADX/Smali findings and method-level details. It was not a fresh, independent model execution over the complete source code, nor an external API execution. These records document the scope and provenance of the assistance; they should not be interpreted as independently reproducible LLM experiments.
+
+Historical artefacts in `results/llm_audit_v2/`, `results/llm_prompts/` and related directories are retained for traceability. Prompt files are not equivalent to completed model answers. The repository does not independently establish a reproducible Mistral Large execution, so no such execution is claimed.
+
 
 ## 4. Analysis results
 
@@ -162,20 +166,16 @@ python -m pip show androguard
 
 ### Inspect an APK
 
-The inspector accepts one APK per invocation:
+The inspector accepts one APK per invocation. Use the course-provided APK files locally; they are not included in this repository.
 
 ```bash
-python scripts/apk_inspector.py samples/sample_01.apk \
-  -o results/custom_static/sample_01_inspection.json
-
-python scripts/apk_inspector.py samples/sample_02.apk \
-  -o results/custom_static/sample_02_inspection.json
-
-python scripts/apk_inspector.py samples/sample_03.apk \
-  -o results/custom_static/sample_03_inspection.json
+python scripts/apk_inspector.py /path/to/sample_01.apk -o results/custom_static/androguard/sample_01.json
+python scripts/apk_inspector.py /path/to/sample_02.apk -o results/custom_static/androguard/sample_02.json
+python scripts/apk_inspector.py /path/to/sample_03.apk -o results/custom_static/androguard/sample_03.json
 ```
 
-The commands above are examples for reproducing the metadata/API inspection. Use the actual course-provided sample files locally; do not commit them.
+The inspector uses Androguard to extract APK metadata, manifest information and DEX method/API-reference statistics. Its API categories are heuristic classifications of references; they do not establish execution or data transmission. It is not a source-to-sink taint analyser. FlowDroid and manual JADX/Smali inspection provide complementary analysis.
+
 
 ### FlowDroid
 
